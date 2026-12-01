@@ -1,0 +1,55 @@
+\babel@toc {english}{}\relax 
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {2.1}{\ignorespaces The physical-qubit estimate for factoring RSA-2048, 2021 to 2026. The figures are not measurements of a machine. They are the output of a cost model under stated assumptions.\relax }}{8}{table.caption.4}%
+\contentsline {table}{\numberline {2.2}{\ignorespaces The four quantities that get confused with one another. A plan built on the first row is a plan about accounting.\relax }}{11}{table.caption.7}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {3.1}{\ignorespaces The three post-quantum standards, all published on 13 August 2024. The split is not a matter of taste: FIPS 205 exists because the first two rest on a mathematical belief that could in principle be overturned.\relax }}{13}{table.caption.8}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces The four terms of approval in NIST IR 8547, quoted from the document. The third and fourth are where the operational difficulty lives.\relax }}{14}{table.caption.9}%
+\contentsline {table}{\numberline {3.3}{\ignorespaces Table 2 of NIST IR 8547, the quantum-vulnerable digital signature families and their transition dates. The key-establishment families are handled in the same document and on the earlier date.\relax }}{15}{table.caption.10}%
+\contentsline {table}{\numberline {3.4}{\ignorespaces The Internet standards that make the NIST standards deployable. Without the last two, there is no way to put a post-quantum signature in a certificate that a browser will accept.\relax }}{17}{table.caption.12}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {4.1}{\ignorespaces The RSA challenge record in 2026. The naming is a trap: the number after the letters is the number of \emph {bits} in RSA-896 and the number of \emph {digits} in RSA-270, and they are different numbers. Both were factored within ten weeks, both with an AI coding agent in the loop.\relax }}{19}{table.caption.13}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces What the RSA-896 record changes, by what is in the estate. The record's practical significance is as a cost measurement, not as a break.\relax }}{22}{table.caption.15}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {5.1}{\ignorespaces The four papers, as titled in the repository. The first is the attack paper; the other three strengthen the theoretical position of lattices in general.\relax }}{25}{table.caption.16}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {6.1}{\ignorespaces What the formalisation contains, in the repository's own classification. The programs are about a thousand lines defining a quantum word RAM, in \texttt {CryptoDefs/}.\relax }}{31}{table.caption.18}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {7.1}{\ignorespaces The Cryptography Incident Review Group's recommendations, 30 November 2026. Recommendations 1 and 2 are about deployment. The last two are about what the field does next, and they have the longest lead times of anything in this book.\relax }}{37}{table.caption.20}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {8.1}{\ignorespaces The evidence base, in order. Two families have died; the lattice family has survived fifteen years of continuous analysis without a practical break.\relax }}{45}{table.caption.22}%
+\contentsline {table}{\numberline {8.2}{\ignorespaces Four kinds of cryptanalytic news, and what each does to a plan. Only the first changes the calendar, and it is the rarest.\relax }}{46}{table.caption.23}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {9.1}{\ignorespaces The four censuses, and what each one is a sample of. Two are measurements of deployed systems, one is a measurement of published artefacts, and one is a survey of people.\relax }}{50}{table.caption.24}%
+\contentsline {table}{\numberline {9.2}{\ignorespaces CryptoCensus, SBSeg 2026. Every figure is from the paper's own abstract and results tables.\relax }}{51}{table.caption.25}%
+\contentsline {table}{\numberline {9.3}{\ignorespaces The 2026 internet-wide post-quantum readiness measurement, arXiv 2606.16473. The last three rows are the ones that matter for a migration plan.\relax }}{52}{table.caption.26}%
+\contentsline {table}{\numberline {9.4}{\ignorespaces Forescout and Vedere Labs, June 2026. The operational-technology row is the one with a physical consequence: these are devices that act on the world, and they are the least ready.\relax }}{52}{table.caption.27}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {10.1}{\ignorespaces Why the certificate lags the key exchange. A lattice signature could not go into a certificate for fourteen months after the standard existed, because the identifiers to put it there did not.\relax }}{57}{table.caption.30}%
+\contentsline {table}{\numberline {10.2}{\ignorespaces The size consequences, from FIPS 203 and 204. A composite certificate with a two-signature chain is measured in kilobytes rather than hundreds of bytes, and it is presented on every connection.\relax }}{58}{table.caption.31}%
+\contentsline {table}{\numberline {10.3}{\ignorespaces The certificate gap, disaggregated. The row in the middle is the one an organisation can act on by itself, and it is usually the largest by key count.\relax }}{60}{table.caption.32}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {11.1}{\ignorespaces The landscape, stated plainly. Two lines are deployable, and the rest of the table is the schedule an organisation is actually living with.\relax }}{63}{table.caption.33}%
+\contentsline {table}{\numberline {11.2}{\ignorespaces The four layers, and how far each has got. The implementation matrix is a secondary compilation and is offered as an indication of coverage, not as a specification.\relax }}{64}{table.caption.34}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {12.1}{\ignorespaces What each combination actually survives. The last row is empty in the standards today, and it is the row with the longest lead time.\relax }}{69}{table.caption.36}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {13.1}{\ignorespaces The model's inputs. The plan is $T_s$ and $Y$; the exposure is $X$; the adversary is $T_q$.\relax }}{72}{table.caption.37}%
+\contentsline {table}{\numberline {13.2}{\ignorespaces The two deterministic planning rules. The second is stricter and, the paper notes, "often infeasible for long $X$".\relax }}{74}{table.caption.38}%
+\contentsline {table}{\numberline {13.3}{\ignorespaces Table 6 of the paper: the comparative Monte Carlo result for $X = 10$ years and $Y = 6$ years under the midline Q-day distribution. Four years of delay in the start date moves the expected exposed fraction of the window from 37 per cent to 54 per cent.\relax }}{74}{table.caption.39}%
+\contentsline {table}{\numberline {13.4}{\ignorespaces Table 7: the same two strategies under three Q-day scenarios. The order of the rows does not change --- a later start is worse under every scenario --- but the size of the penalty does, and a slower Q-day does not make delay free.\relax }}{75}{table.caption.40}%
+\contentsline {table}{\numberline {13.5}{\ignorespaces Table 8: sensitivity to the confidentiality window, with $Y = 6$. The longer the data has to stay secret, the more of it is exposed and the later the start has to be to make any difference.\relax }}{75}{table.caption.41}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {14.1}{\ignorespaces The inventory's six fields. The first two are easy, the third is work, the fourth is the argument, and the last two are the difference between a list and a plan.\relax }}{79}{table.caption.43}%
+\contentsline {table}{\numberline {14.2}{\ignorespaces Why the perimeter goes first: the wrapper is exposed, the payload usually is not, and the perimeter is the part with the fewest dependencies.\relax }}{82}{table.caption.44}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {15.1}{\ignorespaces Where agility has to live, and what being stuck at each one looks like.\relax }}{86}{table.caption.45}%
+\contentsline {table}{\numberline {15.2}{\ignorespaces What agility buys, expressed as the time to change. These are the numbers that go into the migration duration $Y$, and $Y$ is in the exposure model.\relax }}{88}{table.caption.47}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {16.1}{\ignorespaces The approved and selected post-quantum portfolio at the end of 2026. Four schemes are standardised or selected, and two of the four families are lattices.\relax }}{92}{table.caption.48}%
+\contentsline {table}{\numberline {16.2}{\ignorespaces The two post-quantum families that died classically in 2022. Both had tiny keys, which was their advertised advantage.\relax }}{93}{table.caption.49}%
+\contentsline {table}{\numberline {16.3}{\ignorespaces The cost of the diversity the review group asks for. NIST ran a fourth round of the key-establishment competition specifically to find a non-lattice option, and three code-based candidates went forward.\relax }}{94}{table.caption.50}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {18.1}{\ignorespaces Six things, in order. The first two are free and can start this quarter; the last is the one with the longest lead time and the one that is easiest to postpone and hardest to recover.\relax }}{102}{table.caption.52}%

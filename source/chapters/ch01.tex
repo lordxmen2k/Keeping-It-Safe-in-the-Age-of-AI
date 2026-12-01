@@ -1,6 +1,10 @@
 % =====================================================================
 %  Chapter 1 — Five clocks
 % =====================================================================
+\part{The Field at 30 November 2026}
+\thispagestyle{opener}
+%% The five clocks, the records, and what NIST standardised.
+
 \chapter{Five clocks}
 \label{ch:clocks}
 
@@ -8,14 +12,14 @@
 
 The word \emph{deadline} suggests a date on a calendar, and the way the
 quantum threat has been discussed for twenty years has been a search for
-that date. When does the cryptographically relevant quantum computer
-arrive? When does RSA fall? When does the harvest-now-decrypt-later
+that date. When does the cryptographically relevant quantum computer\idx{Quantum computer, cryptographically relevant}\idx{CRQC}
+arrive? When does RSA fall? When does the harvest-now\idx{Harvest now, decrypt later}-decrypt-later
 adversary start reading?
 
 But a deadline, in the sense that matters to somebody who has to act, is
 not a date at all. It is the moment at which the cost of acting exceeds
 the cost of not acting. And the cost of acting is not one number either:
-it is the sum of an inventory nobody has taken, a procurement cycle nobody
+it is the sum of an inventory\idx{Inventory, cryptographic} nobody has taken, a procurement cycle nobody
 has started, a set of systems that will break when the algorithms change,
 and a compliance argument that has to be made to somebody who will not
 read it.
@@ -32,18 +36,18 @@ The result is a book with a position, and the position is worth stating
 plainly before any evidence is presented:
 
 \begin{quote}
-\rule{\textwidth}{0.4pt}
+\rule{\linewidth}{0.4pt}
 
 \textbf{Five clocks run against an organisation's keys. The quantum clock
 is the slowest of them. In the second half of 2026 the binding clock
 changed twice, and neither change involved a quantum computer.}
 
-\rule{\textwidth}{0.4pt}
+\rule{\linewidth}{0.4pt}
 \end{quote}
 
 This is not a claim that the quantum threat is imaginary, or that
 post-quantum migration is unnecessary, or that the standards are wrong.
-NIST's schedule, the hybrid construction, the census and the cost model
+NIST's schedule, the hybrid\idx{Hybrid key exchange} construction, the census\idx{Census} and the cost model
 are all still exactly what they were in October. The claim is narrower and
 more useful: **a migration plan whose only deadline is the quantum one
 will be late**, because the things that actually determine the date a
@@ -54,47 +58,21 @@ laptop.
 
 \section{The five clocks}
 
-\begin{table}[htbp]
-\centering
-\small
-\begin{tabularx}{\textwidth}{@{}p{1.25in}p{1.5in}X p{1.1in}@{}}
+\footnotesize
+\begin{longtable}{@{}p{1.0in}p{1.15in}p{1.45in}p{0.95in}@{}}
 \toprule
-\textbf{Clock} & \textbf{Set by} & \textbf{Where it stood on 30 November 2026} &
-\textbf{Source} \\
-\midrule
-Cryptanalytic & The cost of discovering an attack & A factoring record set on
-19 September 2026; a quasi-polynomial quantum algorithm for module lattices
-published on 30 November 2026 & Ch.~4--7 \\
-\addlinespace
-Quantum & The arrival of a fault-tolerant machine & The physical-qubit
-estimate for factoring RSA-2048 fell from about twenty million in 2021 to
-under a million in 2025 to about a hundred thousand in 2026 & Ch.~2 \\
-\addlinespace
-Standards & NIST's published schedule & Quantum-vulnerable public-key
-cryptography deprecated after 2030, disallowed after 2035 & Ch.~3 \\
-\addlinespace
-Deployment & What is actually running & Key establishment is
-half-migrated; certificates have not started & Ch.~8--9 \\
-\addlinespace
-Cost & The exposure window & Starting the migration in 2030 rather than
-2026 raises the expected exposed fraction of a ten-year confidentiality
-window from 0.37 to 0.54 & Ch.~11 \\
+
 \bottomrule
-\end{tabularx}
-\caption{The five clocks. Each is set by something outside the
-organisation's control, and each moves on its own schedule. The book
-takes them in that order, because the argument is that the list itself is
-the finding.}
-\label{tab:clocks}
-\end{table}
+\end{longtable}
+
 
 The rows are not independent of one another, and it is worth saying how
 they interact before the evidence is laid out.
 
 The \textbf{standards clock} is the one everybody quotes. NIST IR 8547,
 final on 27 October 2026, gives the schedule: quantum-vulnerable
-public-key cryptography deprecated after 2030 and disallowed after 2035,
-with key establishment to be adopted by federal agencies by 31 December
+public-key cryptography deprecated\idx{Deprecated, NIST sense} after 2030 and disallowed\idx{Disallowed, NIST sense} after 2035,
+with key establishment\idx{Key establishment} to be adopted by federal agencies by 31 December
 2030 and signatures by 31 December 2031. It is a firm date, and it is the
 date most organisations have written on their plan.
 
@@ -109,7 +87,7 @@ it is not a quantum problem.
 
 The \textbf{cost clock} converts all of this into a number. Gupta and
 Mittal's model, in \emph{Cybersecurity} in 2026, asks how much of a
-confidentiality window is exposed by the day a cryptographically relevant
+confidentiality window\idx{Confidentiality window} is exposed by the day a cryptographically relevant
 quantum computer arrives, given a migration that starts in a particular
 year and takes a particular time. The answer for a ten-year
 confidentiality window and a six-year migration is that starting in 2026
@@ -157,9 +135,9 @@ results fourteen days earlier.
 
 The distinction that matters for a book is this. The result is a genuine
 advance in the theory, and it is not an attack on anything that exists.
-The papers say so themselves: "The algorithms are galactic: the bounds on
+The papers say so themselves: "The algorithms are galactic\idx{Galactic}: the bounds on
 their running times are asymptotic, and the algorithms are not practical
-for the parameter sets of ML-KEM and ML-DSA." The review group says the
+for the parameter sets of ML-KEM\idx{ML-KEM} and ML-DSA\idx{ML-DSA}." The review group says the
 same in stronger words: "the scale of the new attack is galactic", and
 "At present, when applied to NIST's structured-lattice standards
 (currently ML-KEM and ML-DSA), Anthropic's attack algorithm requires

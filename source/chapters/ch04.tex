@@ -1,6 +1,10 @@
 % =====================================================================
 %  Chapter 4 — RSA-896
 % =====================================================================
+\part{The Cryptanalytic Clock}
+\thispagestyle{opener}
+%% What the cost of an attack did in one quarter.
+
 \chapter{RSA-896}
 \label{ch:rsa896}
 
@@ -9,7 +13,7 @@
 On 3 September 2026, Eric Lu of Cognition factored RSA-260: a 260-digit,
 862-bit challenge number from the RSA Laboratories list that had been
 outstanding for six years. On 19 September 2026, sixteen days later,
-Stephen A. Weis of Anthropic factored RSA-896: a 270-digit, 896-bit
+Stephen A. Weis\idx{Weis, Stephen} of Anthropic factored RSA-896: a 270-digit, 896-bit
 number, the largest RSA challenge number ever factored in public.
 
 Both records were made with the help of an artificial-intelligence coding
@@ -18,12 +22,12 @@ agent. Neither involved a new idea in cryptanalysis.
 \begin{table}[htbp]
 \centering
 \small
-\begin{tabularx}{\textwidth}{@{}l l l l X@{}}
+\begin{tabularx}{\textwidth}{@{}p{0.8in}p{0.5in}p{0.6in}p{0.95in}X@{}}
 \toprule
 \textbf{Number} & \textbf{Bits} & \textbf{Digits} & \textbf{Date} & \textbf{Who, and how} \\
 \midrule
 RSA-250 & 829 & 250 & 28 February 2020 & Boudot, Gaudry, Guillevic,
-Heninger, Thom\acute{e} and Zimmermann \\
+Heninger, Thom\'e and Zimmermann \\
 \addlinespace
 RSA-260 & 862 & 260 & 3 September 2026 & Eric Lu, Cognition \\
 \addlinespace
@@ -112,7 +116,7 @@ that frontier laboratories had broken encryption.
 
 \textbf{RSA-1024 is.} And this is the part that has practical
 consequences, because RSA-1024 was still in use in 2026 --- it has been
-deprecated by NIST since 2013 and it is still there, and "vulnerable to
+deprecated\idx{Deprecated, NIST sense} by NIST since 2013 and it is still there, and "vulnerable to
 many actors with data center-level fleets of GPUs" is a statement about
 the present, not about the future.
 
@@ -145,7 +149,7 @@ sorted by \\
 \addlinespace
 RSA-1024 keys & The risk has changed. A key that was a curiosity in 2020
 is now within reach of a well-resourced adversary, and the reason is
-compute, not mathematics. This is the case where a census matters
+compute, not mathematics. This is the case where a census\idx{Census} matters
 today rather than in 2030 \\
 \addlinespace
 Certificates on internal services & Often RSA-1024 or RSA-2048 with a

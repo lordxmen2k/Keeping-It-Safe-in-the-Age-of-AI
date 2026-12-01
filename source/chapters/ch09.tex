@@ -1,244 +1,262 @@
 % =====================================================================
-%  Chapter 9 — The signature gap
+%  Chapter 8 — The census of vulnerable systems
 % =====================================================================
-\chapter{The signature gap}
-\label{ch:siggap}
+\part{The census}
+\thispagestyle{opener}
+%% What is deployed, and what the measurements say about it.
 
-\section{Why the two halves of TLS are not in the same place}
+\chapter{The census of vulnerable systems}
+\label{ch:census}
 
-The measurement in Chapter~\ref{ch:census} contains a single sentence
-that a migration plan cannot ignore: 49.3 per cent of 32,011 domains
-negotiate a hybrid post-quantum key exchange, and 0 per cent serve a
-post-quantum certificate.
+\section{Four measurements of four different things}
 
-The two numbers are about the same handshake. One of them has moved and
-the other has not, and the reason is not that certificates are harder. It
-is that a certificate is not a signature.
+The single most useful thing published in 2026 about the state of the
+migration was not a standard and not a schedule. It was a set of
+measurements of what is actually running.
 
-\section{What a certificate is}
+Four of them matter, and the discipline this book imposes on them is to
+keep them apart, because they measure four different universes and their
+headline numbers are not comparable with one another.
 
-A certificate is a signature over an identity statement, with four other
-things attached to it, and the other four are why it has not moved.
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{1.35in}p{1.2in}X@{}}
+\toprule
+\textbf{Source} & \textbf{Universe} & \textbf{What it measures} \\
+\midrule
+CryptoCensus, SBSeg 2026 & Container images on Docker Hub & 11,962 images
+pulled from a crawl of 12,716,568 repositories, with 4,211,380
+certificates and key files extracted and classified \\
+\addlinespace
+Measurement study of PQ readiness, arXiv 2606.16473 & Domains on the
+public web & 32,011 domains across banking, government, defence and
+cloud, with the negotiated TLS parameters and the certificates analysed \\
+\addlinespace
+Forescout and Vedere Labs, June 2026 & Internet-wide and enterprise
+devices & Over 160 million SSH hosts scanned, plus enterprise network
+telemetry across IT, IoT, IoMT and operational technology \\
+\addlinespace
+Sectigo, October 2026 & Organisations & 500 senior IT and cybersecurity
+leaders, surveyed by Censuswide between 2 and 21 July 2026 \\
+\bottomrule
+\end{tabularx}
+\caption{The four censuses, and what each one is a sample of. Two are
+measurements of deployed systems, one is a measurement of published
+artefacts, and one is a survey of people.}
+\label{tab:census}
+\end{table}
 
-\textbf{It is a statement about a name.} The certificate says that this
-public key belongs to this host. A post-quantum signature changes the
-arithmetic of the proof, not the semantics of the statement, and every
-client that validates a certificate has to accept the new algorithm
-identifier.
+\section{CryptoCensus: four million assets, none of them post-quantum}
 
-\textbf{It is a claim about a chain.} The certificate is signed by an
-issuer, which is signed by another issuer, and the root is compiled into
-a trust store that is distributed by a browser or an operating system.
-A post-quantum signature at the leaf level is useless unless the whole
-chain --- or at least the root --- is post-quantum, and the root is the
-part with a ten-year life and a cross-vendor compatibility requirement.
+Kapelinski and Kreutz's study, presented at the Brazilian Symposium on
+Cybersecurity in 2026, is the most complete census\idx{Census} of cryptographic
+posture ever taken, and its central number is unambiguous.
 
-\textbf{It has a validity period and a revocation path.} A certificate
-that cannot be revoked is a certificate that has to be short-lived, and
-short-lived certificates are an operational commitment: renewal has to be
-automated, and every automated renewal is a continuously-available
-signing key.
+From a crawl of 12,716,568 repositories, with every repository given
+the same chance of selection, they pulled 11,962 images and catalogued
+4,211,380 certificates and key files.
 
-\textbf{It is verified by every client, every time.} A server presents
-its certificate on every connection. A larger signature is a larger
-handshake, multiplied by every connection the server handles.
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{2.6in}X@{}}
+\toprule
+\textbf{Measure} & \textbf{Value} \\
+\midrule
+Public-key assets extracted & 4,211,380 \\
+Quantum-vulnerable & 100 per cent \\
+Post-quantum & 0 \\
+Images containing a library that supports post-quantum algorithms & 801
+of 11,962, or 6.7 per cent (95 per cent CI 6.3--7.2) \\
+Images containing a post-quantum key or certificate & 0 \\
+Non-trust-store certificates & 518,668 \\
+Non-trust-store key files & 178,455 \\
+Of which private keys or SSH host keys & 37,077 \\
+Non-trust-store certificates signed with SHA-1 or MD5 & 43 per cent \\
+Non-trust-store RSA keys under 2048 bits & 40,720 \\
+Private keys recurring across distinct images in operational paths & 36 \\
+\bottomrule
+\end{tabularx}
+\caption{CryptoCensus, SBSeg 2026. Every figure is from the paper's own
+abstract and results tables.}
+\label{tab:cryptocensus}
+\end{table}
+
+Two lines in that table deserve the reader's attention.
+
+The first is the third and fifth rows together. 801 images --- about one
+in fifteen --- ship a library that knows how to do post-quantum
+cryptography, and not one of them contains a post-quantum key or
+certificate. The support is installed and the capability is unused. That
+is what a transition looks like before it starts: the libraries are in
+the dependency graph, and nothing else is.
+
+The second is the sixth and seventh rows, which are a different subject
+entirely and are frequently missed in the summaries of this work. The
+classical cryptography in these images is not merely pre-quantum; it is
+also weak. 43 per cent of the certificates outside trust-store paths are
+signed with SHA-1 or MD5, and 40,720 RSA keys are under 2048 bits.
+Thirty-six private keys recur across distinct images in operational paths,
+which means the same key is in the same path in more than one place, and
+an adversary who finds it once finds it several times.
+
+\section{The web: half-migrated key exchange, unmigrated certificates}
+
+The 32,011-domain measurement, published as arXiv 2606.16473, is the
+closest thing to a census of the deployed public web, and its shape is
+the same as CryptoCensus's.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{2.6in}X@{}}
+\toprule
+\textbf{Measure} & \textbf{Value} \\
+\midrule
+Domains measured & 32,011 \\
+Still on TLS 1.2 & 15.70 per cent, concentrated in banking and government \\
+Negotiating a hybrid\idx{Hybrid key exchange} post-quantum key exchange & 49.3 per cent \\
+Still entirely classical key exchange & 50.7 per cent \\
+Serving a hybrid or post-quantum certificate & 0 per cent \\
+Certificates signed with RSA & 56.9 per cent \\
+Certificates signed with ECDSA & 43.1 per cent \\
+\bottomrule
+\end{tabularx}
+\caption{The 2026 internet-wide post-quantum readiness measurement,
+arXiv 2606.16473. The last three rows are the ones that matter for a
+migration plan.}
+\label{tab:domains}
+\end{table}
+
+The second-to-last row is the finding that reorganises a plan: at the
+time of measurement, no domain on that sample served a post-quantum
+certificate, and every one of them was signed with a classical algorithm.
+The key exchange --- the part that protects the session --- is half
+migrated. The certificate --- the part that establishes who you are
+talking to --- had not started.
+
+\section{SSH, and the devices nobody measures}
+
+Forescout's Vedere Labs team scanned more than 160 million SSH hosts and
+combined the result with enterprise network telemetry, and the numbers
+are in the same shape.
+
+PQC-capable SSH servers grew 72 per cent year on year, from 11.5 million
+to over 19 million, and are 11.8 per cent of all SSH servers on the
+internet. Nearly 90 per cent have no post-quantum key exchange at all.
+The most widely deployed PQC key exchange is SNTRUP761X25519, the default
+in OpenSSH 9.0 through 9.9, on about 13.7 million hosts, or 8.53 per
+cent. The eleven most popular key exchange algorithms across those 160
+million hosts are all classical Diffie--Hellman or elliptic-curve
+variants.
+
+On the TLS side, TLS 1.3 --- the only version positioned to carry
+post-quantum key exchange --- grew from 19 per cent to 30 per cent of
+identified servers, overtaking TLS 1.1 to become the second most popular
+version, while TLS 1.2 held at 43 per cent.
+
+The enterprise numbers are worse than the internet ones, and the
+breakdown by device class is the part that should worry an industrial
+operator: PQC-capable TLS is 8 per cent of IT devices, 5.6 per cent of
+IoT and IoMT devices, and 0.8 per cent of operational technology. Two
+thirds of operational-technology devices carry a critical risk score and
+no post-quantum capability on TLS at the same time.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{1.7in}r r@{}}
+\toprule
+\textbf{Where} & \textbf{PQC-capable SSH} & \textbf{PQC-capable TLS} \\
+\midrule
+Internet, SSH servers & 11.8 per cent & --- \\
+Internet, TLS servers & --- & 30 per cent (TLS 1.3) \\
+Enterprise IT devices & --- & 8 per cent \\
+Enterprise IoT and IoMT & --- & 5.6 per cent \\
+Enterprise operational technology & --- & 0.8 per cent \\
+\bottomrule
+\end{tabularx}
+\caption{Forescout and Vedere Labs, June 2026. The operational-technology
+row is the one with a physical consequence: these are devices that act on
+the world, and they are the least ready.}
+\label{tab:forescout}
+\end{table}
+
+\section{Organisations, not estates}
+
+The Sectigo survey is the fourth measurement and the only one of people
+rather than systems, and it should be read with the caution that applies
+to every survey.
+
+Of 500 senior IT and cybersecurity decision-makers, surveyed by
+Censuswide between 2 and 21 July 2026: 38 per cent had fully assessed
+their systems for quantum vulnerability, up from 14 per cent in the 2025
+edition; 62 per cent had a complete, up-to-date inventory\idx{Inventory, cryptographic} of their public
+SSL/TLS certificates, more than double 2025's 28 per cent; 78 per cent
+said today's public key infrastructure would need major structural changes
+to support post-quantum cryptography; and 61 per cent were very or
+extremely concerned about short certificate lifespans.
+
+The gap between 62 per cent holding a certificate inventory and 38 per
+cent having assessed quantum exposure is the shape of the problem in one
+number: the certificate inventory is the public part, and the quantum
+assessment is the part that covers the private keys, the SSH keys, the
+VPNs, the signed software, the stored data and everything inside a
+vendor's product.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.95\textwidth]{../figures/fig_siggap.pdf}
-\caption{The two halves of the handshake and their position. The key
-exchange is negotiated per connection by the client and the server, and
-nothing outside the connection depends on the choice. The certificate is
-bound by the trust store, the compatibility requirements of every client
-that has ever connected, and a validity period that a change of algorithm
-cannot shorten.}
-\label{fig:siggap}
+\includegraphics[width=0.95\textwidth]{../figures/fig_census.pdf}
+\caption{The four censuses, side by side, on the only two measures they
+can share: whether key establishment\idx{Key establishment} has been replaced and whether
+certificates have. The gap is the same shape in every universe that can
+be measured, and the operational-technology estate is the furthest back.}
+\label{fig:census}
 \end{figure}
 
-\section{How far behind the certificate is}
+\section{What the four agree on}
 
-The gap is not a failure of engineering. It is a sequence of dates, and
-reading them in order explains the measurement.
+Read together, the four censuses say the same thing four times, and it is
+worth stating because it is the fact the migration plan is built on.
 
-\begin{table}[htbp]
-\centering
-\small
-\begin{tabularx}{\textwidth}{@{}p{1.5in}X@{}}
-\toprule
-\textbf{When} & \textbf{What happened} \\
-\midrule
-13 August 2024 & FIPS 204 finalises ML-DSA. There is no way to put it in
-an X.509 certificate, because there are no algorithm identifiers for it \\
-\addlinespace
-August 2026 & RFC 10024 standardises hybrid key agreement for TLS~1.3.
-Key exchange can be deployed now, and is \\
-\addlinespace
-October 2025 & RFC 9881 defines the ML-DSA algorithm identifiers for
-Internet X.509. The certificate problem becomes solvable \\
-\addlinespace
-November 2026 & RFC 10073 defines composite ML-DSA for Internet X.509,
-so that a certificate can carry both a lattice and a classical signature
-under a policy that requires both \\
-\addlinespace
-21 May 2026 & The Certification Authorities' Forum minutes record Chrome
-150 shipping ML-DSA private trust anchors, and an ML-DSA X.509 pilot at
-Microsoft \\
-\addlinespace
-22 October 2026 & The Certification Authorities' Forum moves the
-"Allow ML-DSA" ballot out of its tracking list --- that is, the work is
-no longer a question mark for the working group \\
-\bottomrule
-\end{tabularx}
-\caption{Why the certificate lags the key exchange. A lattice signature
-could not go into a certificate for fourteen months after the standard
-existed, because the identifiers to put it there did not.}
-\label{tab:certlag}
-\end{table}
-
-The fourteen-month gap between the standard and the identifiers is the
-whole explanation, and it is not an indictment of anybody. It is what
-happens when a cryptographic algorithm has to be made to fit inside a
-format designed for a different one, with compatibility constraints
-that nobody in the world can waive.
-
-\begin{seamnote}{Why the identifiers take so long}
-A certificate is a fixed structure with a signature algorithm identifier
-in it, and that identifier is an object identifier that the IANA registry
-must carry. Adding one is easy. Adding one that every existing
-validator will accept, on every existing chain, with a policy that
-defines what "accepted" means when there are two signatures and either
-could be the one that counts --- that is a specification problem, and
-specification problems with compatibility constraints take about a year.
-
-The composite is the part that took the longest, and it is the part that
-matters, because a certificate with two signatures and no rule about
-which one to check is a certificate every client implements differently.
-\end{seamnote}
-
-\section{The size of the problem, in bytes}
-
-A composite certificate is larger, and the size lands on the critical
-path.
-
-\begin{table}[htbp]
-\centering
-\small
-\begin{tabularx}{\textwidth}{@{}p{2.1in}r r r@{}}
-\toprule
-\textbf{Component} & \textbf{Bytes} & \textbf{Compared} & \textbf{Where it lands} \\
-\midrule
-ML-DSA-65 public key & 1,952 & vs 64 for Ed25519 & In every certificate and
-every handshake \\
-\addlinespace
-ML-DSA-65 signature & 3,309 & vs 64 for Ed25519 & In every certificate and
-every handshake \\
-\addlinespace
-Ed25519 public key & 32 & & \\
-\addlinespace
-Ed25519 signature & 64 & & \\
-\addlinespace
-SLH-DSA-SHA2-128s signature & 7,856 & & Only where the lifetime
-outlives the migration \\
-\addlinespace
-ML-KEM-768 ciphertext & 1,088 & & Once per handshake \\
-\bottomrule
-\end{tabularx}
-\caption{The size consequences, from FIPS 203 and 204. A composite
-certificate with a two-signature chain is measured in kilobytes rather
-than hundreds of bytes, and it is presented on every connection.}
-\label{tab:sizes}
-\end{table}
-
-This is why the Certification Authorities' Forum's decision to shorten
-public TLS certificate validity periods cuts both ways. Short lifetimes
-make a large certificate less costly to rotate --- a 3,309-byte signature
-is fine if you re-issue every few weeks --- and they make it harder to
-run, because renewal has to be automated and the signing key has to be
-continuously available.
-
-The Certigo survey is the evidence for the second half: 61 per cent of
-those surveyed were very or extremely concerned about short certificate
-lifespans, which is a reasonable response to being handed a 47-day
-renewal obligation.
-
-\section{Where the gap is actually closable}
-
-There is one part of the estate where the certificate problem is much
-easier than it is on the public web, and it is the part that matters
-most to the organisations this book is for.
-
-\textbf{A private PKI has no compatibility constraint.} There is no
-browser trust store to update, no public root programme, no requirement
-that a certificate conform to a public baseline. An organisation that
-issues its own certificates to its own services can put a composite
-signature on them in 2027 and there is nobody to ask for permission.
-
-This is the asymmetry that should shape a plan. The public web's
-certificate problem is a multi-year, multi-party standards negotiation
-that an organisation does not control. A private trust domain's
-certificate problem is an afternoon with RFC 10073 and a key store.
-
-\begin{table}[htbp]
-\centering
-\small
-\begin{tabularx}{\textwidth}{@{}p{1.5in}X X@{}}
-\toprule
-\textbf{Part of the estate} & \textbf{What the certificate gap means there} &
-\textbf{What to do} \\
-\midrule
-Public web, customer-facing & Controlled by the CA/Browser Forum process.
-A 2027 plan is a plan to be ready when the browser is & Plan the
-composite; do not expect to be first \\
-\addlinespace
-Partner integrations, supplier links & Each partner is a separate
-negotiation, and the certificate is usually the blocker & Ask, with the
-composite in hand, early \\
-\addlinespace
-Internal services, service mesh, private CA & Entirely under your control,
-and the certificate can carry a composite signature immediately & Move
-this first; it is the cheapest migration in the estate \\
-\addlinespace
-Code signing, firmware, containers & Different problem, different
-standard, and the same 30 November news applies & Inventory separately;
-the "certificate" gap does not describe it \\
-\bottomrule
-\end{tabularx}
-\caption{The certificate gap, disaggregated. The row in the middle is the
-one an organisation can act on by itself, and it is usually the largest
-by key count.}
-\label{tab:certgap}
-\end{table}
+\begin{quote}
+The key establishment in most deployed systems has begun to be replaced,
+and the certificates have not. And a large fraction of the estate has
+never been looked at.
+\end{quote}
 
 \begin{commonmyths}
-\item \textbf{``Certificates are harder than key exchange, so they are
-further behind.''} They are behind for a specific reason: there was no
-way to put a lattice signature in an X.509 certificate until October 2025.
-The gap is a specification gap, and specification gaps close.
-\item \textbf{``The public web will never have post-quantum
-certificates.''} Chrome 150 shipped ML-DSA private trust anchors in
-2026 and the Certification Authorities' Forum has moved the ML-DSA
-question out of its tracking list. The question is when, not whether.
-\item \textbf{``Short certificate lifetimes solve the size problem.''}
-They help, and they create a renewal obligation that many organisations
-cannot meet with the key custody they currently have.
-\item \textbf{``A private CA can ignore the certificate problem.''} It
-cannot ignore it; it can solve it early. The gap there is the
-organisation's own inertia, not somebody else's standards process.
+\item \textbf{``Half the web is post-quantum, so we are halfway
+there.''} Half the web does hybrid key exchange. Zero per cent of the
+sample serves a post-quantum certificate. Those are different halves of
+different systems, and the second one is the one that establishes
+identity.
+\item \textbf{``Container images are not representative of the
+enterprise.''} Correct, and the enterprise measurement is worse: 0.8 per
+cent of operational-technology devices.
+\item \textbf{``Thirty-eight per cent of organisations have assessed
+their quantum exposure, so the census is a minority problem.''} Thirty-
+eight per cent is a survey of what people say they have done. The
+measurements in this chapter are of what exists. Both are worth having,
+and they are not the same kind of evidence.
+\item \textbf{``The census is bad news.''} It is bad news about the past
+and good news about the present. The reason an organisation can plan
+this at all is that the exposure is measurable, and nobody had measured
+it until 2026.
 \end{commonmyths}
 
 \begin{keytakeaways}
-\item A certificate is a signature plus four other things --- a name, a
-chain to a trust anchor, a validity period with a revocation path, and a
-client-side verification requirement --- and the other four are what
-have held it back.
-\item A lattice signature could not go into an X.509 certificate until
-RFC 9881 in October 2025, and the composite form needed RFC 10073 in
-November 2026.
-\item The composite is measured in kilobytes and is presented on every
-connection, so short lifetimes help and renewal automation is required.
-\item The public web is a multi-party standards negotiation. The private
-trust domain is not, and that is where the earliest migration is
-available.
-\item The measure to take now is not "when will browsers do it" but "what
-in my estate can I do this quarter, without asking anyone".
+\item Four independent censuses, four different universes, one shape:
+key establishment is migrating and certificates are not.
+\item CryptoCensus: 4,211,380 public-key assets in container images,
+100 per cent quantum-vulnerable and none post-quantum, with 801 images
+carrying a post-quantum library and no post-quantum key.
+\item The web measurement: 49.3 per cent of 32,011 domains negotiate
+hybrid key exchange and none serve a post-quantum certificate.
+\item SSH and operational technology are further behind than the web, and
+operational technology is the part with physical consequences.
+\item The survey and the measurements disagree in an informative way:
+the certificate inventory is the public half, and the quantum assessment
+is the half that covers everything else.
 \end{keytakeaways}

@@ -1,0 +1,33 @@
+\babel@toc {english}{}\relax 
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {1.1}{\ignorespaces The five clocks, and how far each moved in 2026. The two that moved are the ones an organisation can act on, and the one that did not move is the one everybody has been watching.\relax }}{4}{figure.caption.3}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {2.1}{\ignorespaces The physical-qubit estimate for factoring RSA-2048, 2021 to 2026, on a logarithmic scale. The three points are not measurements of machines; each is a cost model under stated assumptions. The 2026 point assumes a physical error rate of $10^{-3}$ and a different error-correcting code family from the two before it, which is why the assumptions are printed beside the points.\relax }}{10}{figure.caption.5}%
+\contentsline {figure}{\numberline {2.2}{\ignorespaces What exists against what would be required. The requirement, about a thousand error-corrected logical qubits for RSA-2048, comes from Gidney's 2025 estimate. The count of logical qubits that exist in the world is in the low dozens, and the honest comparison is between a requirement and a count, not between a record and a deadline.\relax }}{11}{figure.caption.6}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces The schedule as NIST states it, with the two federal deadlines and the deprecation and disallowance dates for the quantum-vulnerable families. The gap between the 2030 key-establishment date and the 2035 disallowance date is the window in which the signature problem has to be solved, and it is the reason Chapter~\ref {ch:siggap} exists.\relax }}{16}{figure.caption.11}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces The challenge record, with the two 2026 records marked. The vertical axis is the modulus size in bits; the two 2026 entries are the largest ever factored in public. The relevant comparison is not with the records but with the size of a key actually in use: RSA-2048 is still unfactored and is not on this chart.\relax }}{20}{figure.caption.14}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Asymptotic against practical. The improvement is in the shape of the running-time bound, not in the bound at any deployable size. The practical region is marked, and the standards' parameter sets sit inside it, on the side of the curve where the known attacks are still the best ones.\relax }}{27}{figure.caption.17}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {6.1}{\ignorespaces The formalisation, from the papers to the checker. The papers carry the printed theorem numbers; \texttt {PaperDefs} states them under those numbers; \texttt {CryptoDefs} defines the quantum word RAM the algorithms run on and the complexity classes; \texttt {Comparator} checks the Lean statements against the papers; \texttt {lake build} checks the programs.\relax }}{33}{figure.caption.19}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {7.1}{\ignorespaces The sequence, 16 to 30 November 2026: the results shared with outside reviewers and the government; the papers, the formalisation and the assessment published on the same evening. Fourteen days of review is a short window for a result of this kind, and a long one compared with the norm for a security disclosure.\relax }}{39}{figure.caption.21}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {9.1}{\ignorespaces The four censuses, side by side, on the only two measures they can share: whether key establishment has been replaced and whether certificates have. The gap is the same shape in every universe that can be measured, and the operational-technology estate is the furthest back.\relax }}{53}{figure.caption.28}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {10.1}{\ignorespaces The two halves of the handshake and their position. The key exchange is negotiated per connection by the client and the server, and nothing outside the connection depends on the choice. The certificate is bound by the trust store, the compatibility requirements of every client that has ever connected, and a validity period that a change of algorithm cannot shorten.\relax }}{56}{figure.caption.29}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {12.1}{\ignorespaces The hybrid key exchange. Two independent agreements produce two independent secrets; the session key is derived from both. An adversary who breaks one has learned nothing, because the other half is still unknown to them.\relax }}{67}{figure.caption.35}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {14.1}{\ignorespaces The order of operations. Each step is cheap relative to the one after it, and each produces the evidence the next step needs. The sequence is arranged so that the two steps with the longest lead times --- the second family and the agility --- are started while the measurement steps are still running.\relax }}{80}{figure.caption.42}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {15.1}{\ignorespaces The three layers and the time each takes to change. The protocol layer is measured in a configuration push, the trust layer in a renewal cycle, and the application layer in whatever it takes to ship a release to every dependent system. The exposure model prices the last one.\relax }}{88}{figure.caption.46}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {18.1}{\ignorespaces The deadline map. The horizontal axis is the year; each band is a class of data, and the shaded region is the interval in which a confidentiality window is partly exposed if the migration has not finished. The quantum clock sets the right-hand edge. The deployment clock sets whether the left-hand edge can be moved at all.\relax }}{101}{figure.caption.51}%

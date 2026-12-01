@@ -1,0 +1,680 @@
+% =====================================================================
+%  BACK MATTER — The Quantum Deadline
+% =====================================================================
+
+\backmatter
+
+% ---- What's Next ----------------------------------------------------------
+\chapter*{What's Next}
+\addcontentsline{toc}{chapter}{What's Next}
+\markboth{What's Next}{What's Next}
+\thispagestyle{plain}
+
+The likely shape of the next two years is not a breakthrough and not a
+deadline. It is a sequence of small, boring, cumulative changes that each
+look like a footnote until the day they add up.
+
+The first is the certificate. RFC 9881 gave ML-DSA a place in an X.509
+certificate in October 2025, RFC 10073 gave the composite in November 2026,
+and the browser vendors are shipping the trust anchors. What happens next
+is that the ordinary web starts carrying lattice signatures, and the
+argument that hybrid key exchange is enough stops being true --- because the
+moment a lattice signature is in the certificate, the classical half of the
+certificate is the part an adversary with a quantum computer will forge.
+
+The second is the inventory, and it is the one this book would bet on. The
+measurement work in Part~III was published by people who could not get
+access to anybody's estate; they measured what was public. The organisations
+with the private estates have not published anything, and the first ones
+to do so will move the field, because they will be reporting on the part
+that the four censuses in Chapter~\ref{ch:census} cannot see.
+
+The third is the second family. HQC will be standardised, FN-DSA will be
+published, and the signature on-ramp will produce a fifth or sixth scheme.
+None of those is a lattice result, and the timing is a decade, and the
+recommendation from the review group was to start the work now rather than
+in 2030.
+
+\begin{quote}
+\textbf{Three things worth watching.} A certificate authority that issues
+composite certificates by default, because at that point the hybrid stops
+being a decision and becomes the default. The first published census of a
+private estate's quantum exposure, which will either confirm or embarrass
+the numbers in Chapter~\ref{ch:census}. And the first structured-lattice
+result that improves the \emph{constant factors} rather than the asymptotics,
+because that is the one that would move a deadline.
+\end{quote}
+
+What would not move the situation is another headline about a frontier
+laboratory and encryption. There will be more of them, and most of them
+will be like this one: real, checkable, and irrelevant to the systems
+running today. The useful question is always the same, and it is the
+question this book has tried to answer with sources rather than with
+adjectives. Which clock binds first, and what does it cost to wait for the
+answer to arrive?
+
+% ---- Glossary --------------------------------------------------------------
+\chapter*{Glossary}
+\addcontentsline{toc}{chapter}{Glossary}
+\markboth{Glossary}{Glossary}
+\thispagestyle{plain}
+
+\noindent\small
+Every term below is defined here in the sense in which this book uses it.
+Terms are defined as the book uses them and not in general.
+
+\vspace{8pt}
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,labelsep=0pt,
+  font=\sffamily\bfseries\small,itemsep=5pt]
+
+\item[Agility] The ability to change an algorithm without changing the
+systems around it. A property of a design, not a feature of a product.
+See Chapter~\ref{ch:agility}.
+
+\item[Composite signature] One signature made with more than one
+algorithm, or a certificate carrying more than one signature, verified
+under a policy that says which combinations count.
+
+\item[Confidentiality window] The period during which data must remain
+secret. The variable $X$ in the exposure model, and the field on which a
+migration plan has to be sorted.
+
+\item[CRQC] A cryptographically relevant quantum computer: one large and
+accurate enough to break today's public-key cryptography.
+
+\item[Cryptanalytic clock] The clock set by the cost of discovering an
+attack, as distinct from the cost of running one.
+
+\item[Deprecated] In NIST IR 8547, an algorithm that may still be used but
+carries a security risk, and whose continued use the data owner has to
+justify in writing.
+
+\item[Disallowed] In NIST IR 8547, an algorithm that may no longer be used
+for the stated purpose.
+
+\item[Exposure fraction] The fraction of a confidentiality window that was
+still protected by vulnerable cryptography on the day the quantum computer
+arrived.
+
+\item[FIPS] A NIST publication series for standards used in federal
+practice.
+
+\item[FIPS 203] The ML-KEM standard: key establishment, published 13
+August 2024.
+
+\item[FIPS 204] The ML-DSA standard: signatures, published 13 August 2024.
+
+\item[FIPS 205] The SLH-DSA standard: hash-based signatures, published
+13 August 2024.
+
+\item[Galactic] The authors' word for an algorithm that is asymptotically
+fast and too slow for any realistic input size.
+
+\item[General number field sieve] The best known classical method for
+factoring large integers. Its cost is sub-exponential in the modulus size,
+which is why the 2026 factorisation changed the cost rather than the
+algorithm.
+
+\item[Harvest now, decrypt later] The practice of recording encrypted
+traffic today to decrypt it when the key can be broken. The reason a
+migration schedule is set by data lifetimes rather than by hardware.
+
+\item[Hybrid] A construction that requires two independent primitives to
+succeed, so that breaking one does not break the whole.
+
+\item[Implicit rejection] The mechanism by which ML-KEM decapsulation
+returns a plausible but wrong secret for an invalid ciphertext instead of
+an error, so that an attacker learns nothing from the difference.
+
+\item[Key establishment] The operation of agreeing a secret key with a
+peer. Replaced by ML-KEM.
+
+\item[Legacy use] In NIST IR 8547, the use of an algorithm only to process
+already-protected information: decrypting old ciphertext, verifying old
+signatures. The category with no exit.
+
+\item[Logical qubit] An error-corrected qubit. The unit in which the
+requirement for factoring RSA-2048 is stated: about a thousand.
+
+\item[Module lattice] A lattice of vectors in a module over a polynomial
+ring. The structure behind ML-KEM and ML-DSA, and the source of the
+structure the 30 November results exploit.
+
+\item[ML-KEM] The post-quantum key encapsulation mechanism of FIPS 203,
+formerly CRYSTALS-Kyber.
+
+\item[ML-DSA] The post-quantum signature scheme of FIPS 204, formerly
+CRYSTALS-Dilithium.
+
+\item[Physical qubit] An un-error-corrected qubit. The unit in which the
+2026 cost estimates are stated, and the unit in which the accounting
+improved.
+
+\item[Post-quantum] Secure against a cryptographically relevant quantum
+computer. A claim about a future adversary, and the standards are careful
+about the wording.
+
+\item[Q-day] The year a cryptographically relevant quantum computer
+arrives. The variable $T_q$ in the exposure model.
+
+\item[Quantum clock] The clock set by the arrival of a fault-tolerant
+machine. The slowest of the five.
+
+\item[RFC 10024] The Internet standard for hybrid post-quantum key
+agreement in TLS 1.3, published August 2026.
+
+\item[RFC 9881] The algorithm identifiers for ML-DSA in Internet X.509,
+published October 2025.
+
+\item[RFC 10073] Composite ML-DSA for Internet X.509, published November
+2026.
+
+\item[Root certificate] The self-signed certificate at the top of a trust
+chain. The one artefact whose lifetime is unbounded, and the one that
+needs a scheme whose security does not rest on a conjecture.
+
+\item[Seeded] A deterministic signature scheme produces the same signature
+for the same message and key.
+
+\item[Signature] A proof of origin that is verifiable by anyone holding
+the public key.
+
+\item[SLH-DSA] The hash-based signature standard of FIPS 205, formerly
+SPHINCS+, whose security reduces to preimage resistance.
+
+\item[Threshold] The number of years during which a migration runs. The
+variable $Y$ in the exposure model, and the one an organisation can
+influence most directly after the start date.
+
+\item[Transparency log] An append-only public log of certificates, which
+lets a third party check that a certificate existed and was not revoked.
+Standardised as RFC 6962 and RFC 9162.
+
+\item[Trust anchor] The public key that a verification chain ends at. In
+this book's usage, the root certificate an organisation forges for itself.
+
+\item[Unfactored] A number for which no factorisation is publicly known.
+RSA-2048, at the end of 2026, is unfactored.
+
+\item[Zero-day] A vulnerability that is exploited before a patch exists.
+Not used in this book.
+\end{description}
+\clearpage
+
+% ---- Notes and References --------------------------------------------------
+\chapter*{Notes and References}
+\addcontentsline{toc}{chapter}{Notes and References}
+\markboth{Notes and References}{Notes and References}
+\thispagestyle{plain}
+
+\noindent\small
+Every factual claim in this book is traced to one of the sources below. The
+convention is stated here so that a reader can tell what kind of support a
+claim has. \textbf{[read]} means the full text was read, in the original.
+\textbf{[primary document]} means an institutional document read at the
+publisher's own page. \textbf{[record]} means the bibliographic record was
+confirmed but the full text was not read, and no load-bearing claim rests
+on it. \textbf{[secondary]} means a vendor or trade source, used only for
+dated status facts and labelled as such at the point of use. A vendor
+page, a news item or an explainer is never used as support for a technical
+claim.
+
+\vspace{10pt}
+\noindent\textbf{A. The standards.}\par
+\vspace{2pt}
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
+  labelsep=0pt,font=\sffamily\bfseries\small,itemsep=4pt]
+
+\item[National Institute of Standards and Technology (13 August 2024)]
+\emph{FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard}.
+\url{https://doi.org/10.6028/NIST.FIPS.203}. \textbf{[primary document]} ---
+the parameter sets of Table 2, the sizes of Table 3, the decapsulation
+failure definition, and the implicit rejection of \S7.4.
+
+\item[National Institute of Standards and Technology (13 August 2024)]
+\emph{FIPS 204: Module-Lattice-Based Digital Signature Standard}.
+\url{https://doi.org/10.6028/NIST.FIPS.204}. \textbf{[primary document]} ---
+the ML-DSA parameter sets and the sizes of Table 2.
+
+\item[National Institute of Standards and Technology (13 August 2024)]
+\emph{FIPS 205: Stateless Hash-Based Digital Signature Standard}.
+\url{https://doi.org/10.6028/NIST.FIPS.205}. \textbf{[primary document]} ---
+the twelve parameter sets of Table 2 and the \S11 security-strength claim.
+
+\item[National Institute of Standards and Technology (13 August 2024)]
+\emph{FIPS 197: Advanced Encryption Standard}.
+\url{https://doi.org/10.6028/NIST.FIPS.197}.
+\textbf{[primary document]} --- AES, and the Grover margin.
+
+\item[National Institute of Standards and Technology]
+\emph{SP 800-57 Part 1 Rev. 5: Key Management}.
+\url{https://doi.org/10.6028/NIST.SP.800-57pt1r5}.
+\textbf{[primary document]} --- the security strength categories.
+
+\item[National Institute of Standards and Technology]
+\emph{SP 800-131A Rev. 3 (initial public draft)}.
+\url{https://doi.org/10.6028/NIST.SP.800-131Ar3.ipd}.
+\textbf{[primary document]} --- the transition tables.
+
+\item[National Institute of Standards and Technology (27 October 2026)]
+\emph{IR 8547: Transition to Post-Quantum Cryptography Standards}.
+\url{https://doi.org/10.6028/NIST.IR.8547}. \textbf{[primary document]} ---
+the deprecation and disallowance dates, the four terms of approval, the
+security categories of Table 1, the signature families of Table 2, the
+recommendation of ML-KEM-768 as the default parameter set, and the
+statement that NIST has no current plans to select any additional KEMs.
+\end{description}
+
+\vspace{8pt}
+\noindent\textbf{B. The results of 30 November 2026.}\par
+\vspace{2pt}
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
+  labelsep=0pt,font=\sffamily\bfseries\small,itemsep=4pt]
+
+\item[Anthropic (November 2026)] \emph{Galactic quasi-polynomial quantum
+algorithms for integral and module lattices}. Paper 1 of four, in the
+\texttt{formal-math} repository.
+\url{https://github.com/anthropics/formal-math}. \textbf{[read]} ---
+283 pages, with the abstract's statement that the algorithms "are not
+practical for the parameter sets of ML-KEM and ML-DSA", and the
+definition of "galactic" in the body.
+
+\item[Anthropic (November 2026)] \emph{Approximate search SVP reduces to SIS
+and SIVP and, quantumly, to LWE and GapSVP}. Paper 2.
+\textbf{[read]} --- 114 pages.
+
+\item[Anthropic (November 2026)] \emph{A converse of the dual attack, and
+a quantum equivalence of SIVP and LWE at small noise rates}. Paper 3.
+\textbf{[read]} --- 95 pages.
+
+\item[Anthropic (November 2026)] \emph{Public-key encryption from GapSVP
+within $\widetilde{O}(n)$, classically: an adaptive reduction to decision LWE in
+dimension kn with exponential modulus}. Paper 4.
+\textbf{[read]} --- 49 pages.
+
+\item[Anthropic (30 November 2026)] \emph{Four papers on lattices: a Lean 4
+formalization}. Repository README and \texttt{PaperDefs}, \texttt{CryptoDefs},
+\texttt{Challenge}. \textbf{[read]} --- the counts of statements and
+theorems, the statement that no conjecture and no published theorem is
+assumed, the logarithmic-factor qualification, the two unformalised remarks,
+the conditional remark, and the single admitted gap.
+
+\item[Anthropic (30 November 2026)] Statement on the release, published on
+X. \textbf{[read]} --- the "no practical, real-world consequences" sentence,
+the lowering of long-term confidence in structured lattices, the
+recommendation to continue the transition using hybrid and agile systems,
+and the account of the disclosure to outside cryptographers and the United
+States government.
+
+\item[Cryptography Incident Review Group (30 November 2026)] \emph{Initial
+Assessment of Anthropic's Findings on Lattice Cryptography}.
+\url{https://cirg.org/statements/1/}. \textbf{[read]} --- the date of the
+private sharing, the assessment of the NIST standards, the six
+recommendations, and the note that the group views the other findings as
+meaningful evidence for unstructured lattices.
+\end{description}
+
+\vspace{8pt}
+\noindent\textbf{C. The factoring records.}\par
+\vspace{2pt}
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
+  labelsep=0pt,font=\sffamily\bfseries\small,itemsep=4pt]
+
+\item[Weis, S. A. (19 September 2026)] \emph{RSA-896}.
+\url{https://saweis.net/posts/rsa-896}. \textbf{[read]} --- the factors,
+the compute, the sieve parameters, the phase breakdown, the wall-clock
+duration, and the conclusion quoted in Chapter~\ref{ch:rsa896}.
+
+\item[Wikipedia contributors] \emph{RSA numbers}. \textbf{[record]} --- the
+challenge list, the fact of the 2026 factorisations, and the naming
+convention that Chapter~\ref{ch:rsa896} warns about.
+
+\item[Castryck, W., and Decru, T. (2022)] The classical key-recovery
+attack on SIDH, which removed the isogeny family from the NIST process.
+\textbf{[record]} --- the year and the family; the technique is not
+described in this book.
+
+\item[Beullens, W. (2022)] The practical attack on Rainbow.
+\textbf{[record]} --- the year and the family.
+\end{description}
+
+\vspace{8pt}
+\noindent\textbf{D. The census.}\par
+\vspace{2pt}
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
+  labelsep=0pt,font=\sffamily\bfseries\small,itemsep=4pt]
+
+\item[Kapelinski, C., and Kreutz, D. (2026)] \emph{CryptoCensus:
+Cryptographic Posture and Post-Quantum Readiness of Docker Hub}. 26th
+Simpósio Brasileiro de Cibersegurança, SBSeg 2026.
+\textbf{[read]} --- 11,962 images, 4,211,380 public-key assets, the 801
+images with post-quantum libraries and no post-quantum key, and the
+weak-cryptography findings.
+
+\item[] \emph{Measurement Study of Post-Quantum Readiness of Internet:
+2026}. arXiv:2606.16473. \textbf{[read]} --- 32,011 domains, the 49.3 per
+cent hybrid key exchange, the 0 per cent post-quantum certificates, and the
+RSA and ECDSA shares of the certificates observed.
+
+\item[Forescout Research -- Vedere Labs (24 June 2026)] Post-quantum
+adoption analysis across more than 160 million SSH hosts and enterprise
+device telemetry. \textbf{[secondary]} --- used only for the dated adoption
+figures, and labelled as such at the point of use.
+
+\item[Sectigo (28 October 2026)] \emph{2026 State of Crypto Agility
+Report}, a survey of 500 senior IT and cybersecurity leaders conducted by
+Censuswide between 2 and 21 July 2026. \textbf{[secondary]} --- used only
+for the survey figures, and labelled as such.
+\end{description}
+
+\vspace{8pt}
+\noindent\textbf{E. The cost model.}\par
+\vspace{2pt}
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
+  labelsep=0pt,font=\sffamily\bfseries\small,itemsep=4pt]
+
+\item[Gupta, A., and Mittal, S. (2026)] \emph{Post-quantum readiness and
+cryptographic transition planning for enterprise cloud}. \emph{Cybersecurity}
+9:147. \url{https://doi.org/10.1186/s42400-026-00579-2}.
+\textbf{[read]} --- the exposure fraction, the two decision-support
+metrics, the Monte Carlo procedure with 200,000 samples and a worst-case
+standard error of $1.1\times10^{-3}$, the two deterministic heuristics, and
+Tables 6, 7 and 8.
+\end{description}
+
+\vspace{8pt}
+\noindent\textbf{F. The hardware record.}\par
+\vspace{2pt}
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
+  labelsep=0pt,font=\sffamily\bfseries\small,itemsep=4pt]
+
+\item[Gidney, C., and Eker\aa{}, M. (2021)] \emph{How to factor 2048 bit RSA
+integers in 8 hours using 20 million noisy qubits}. \emph{Quantum} 5, 433.
+\textbf{[record]} --- the 2021 estimate.
+
+\item[Gidney, C. (2025)] \emph{How to factor 2048 bit RSA integers with less
+than a million noisy qubits}. arXiv:2505.15917. \textbf{[read]} --- the
+estimate, the unchanged assumptions, and the $(0.5+\varepsilon)n$ logical
+qubit requirement.
+
+\item[Webster, P., Berent, L., Chandra, O., Hockings, E. T., Baspin, N.,
+Thomsen, F., Smith, S. C., and Cohen, L. Z. (2026)] \emph{The Pinnacle
+Architecture: Reducing the cost of breaking RSA-2048 to 100\,000 physical
+qubits using quantum LDPC codes}. arXiv:2602.11457. \textbf{[read]} --- the
+estimate, the error rate and timings on which it depends, and the claim of
+an order of magnitude fewer physical qubits.
+
+\item[Lavasani, A., et al. (2026)] \emph{Quantum error correction well below
+the color code threshold}. arXiv:2610.24077. \textbf{[read]} --- a second
+family's threshold result.
+
+\item[Google Quantum AI and Collaborators (29 January 2025)] \emph{Quantum
+error correction below the surface code threshold}. \emph{Nature} 638,
+920--926. \textbf{[record]} --- the threshold demonstration; the paper is
+behind a paywall and only the abstract and press material were read.
+\end{description}
+
+\vspace{8pt}
+\noindent\textbf{G. The Internet standards.}\par
+\vspace{2pt}
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
+  labelsep=0pt,font=\sffamily\bfseries\small,itemsep=4pt]
+
+\item[Kwiatkowski, K., Kampanakis, P., Westerbaan, B., and Stebila, D.]
+\emph{Post-quantum hybrid ECDHE-MLKEM Key Agreement for TLSv1.3}.
+RFC~10024, August 2026. \textbf{[primary document]} --- the construction
+and the 64-byte shared secret.
+
+\item[Stebila, D., Fluhrer, S., and Gueron, S.] \emph{Hybrid key exchange
+in TLS 1.3}. RFC~9954, July 2026. \textbf{[primary document]}.
+
+\item[Massimo, J., et al.] \emph{Internet X.509 Public Key Infrastructure
+--- Algorithm Identifiers for Module-Lattice-Based Digital Signature
+Algorithm (ML-DSA) in Internet X.509}. RFC~9881, October 2025.
+\textbf{[primary document]}.
+
+\item[Ounsworth, M., Gray, J., Klau\ss ner, J., Pala, M., Fluhrer, S., and
+van de Geest, D.] \emph{Composite Module-Lattice-Based Digital Signature
+Algorithm (ML-DSA) for Internet X.509 Public Key Infrastructure}.
+RFC~10073, November 2026. \textbf{[primary document]}.
+
+\item[Langley, A., Hamburg, M., and Turner, S.] \emph{Elliptic Curves for
+Security}. RFC~7748, 2016. \textbf{[primary document]} --- the all-zero
+shared secret check.
+
+\item[Barnett, C.] \emph{Edwards-Curve Digital Signature Algorithm
+(EdDSA)}. RFC~8032, 2017. \textbf{[primary document]}.
+
+\item[Laurie, B., Langley, A., and Kasper, E.] \emph{Certificate
+Transparency}. RFC~6962, 2013; and RFC~9162, \emph{Certificate
+Transparency Version 2.0}. \textbf{[primary document]}.
+
+\item[Rescorla, E.] \emph{The Transport Layer Security (TLS) Protocol
+Version 1.3}. RFC~8446, 2018. \textbf{[primary document]}.
+\end{description}
+
+\vspace{10pt}
+\noindent\textbf{H. Deliberately not used.}\par
+\vspace{2pt}
+\noindent News coverage of 30 November 2026, blog posts about the release,
+and the summaries that described the result as a break, were read and used
+to locate the primary sources. None of them supports a technical claim in
+this book. The four competing titles in the field are listed in Further
+Reading with the date each predates, and none of them is characterised
+beyond what its own publisher states.
+\clearpage
+
+% ---- Further Reading --------------------------------------------------------
+\chapter*{Further Reading}
+\addcontentsline{toc}{chapter}{Further Reading}
+\markboth{Further Reading}{Further Reading}
+\thispagestyle{plain}
+
+\noindent\small
+For the reader who wants to go further. Each item is listed with what it
+is for.
+
+\vspace{8pt}
+\noindent\textbf{The four books this one sits against.}\par
+\begin{itemize}
+\item \emph{The PQC Field Guide: A Practitioner's Handbook}, Arnulfo
+``Noof'' Hernandez, version 1.1, June 2026. Nine chapters and about 210
+minutes of reading, organised as paths through a migration. The closest
+thing to a competitor in format, and the best short introduction
+available.
+\item \emph{The Quantum Almanac 2026--2027: Signal Over Noise on Quantum
+Risk to Data Security}, J. Nathaniel Ader, Qtonic Quantum, 4 March 2026.
+Twenty chapters in five sections, structured as a decision framework for
+boards and security architects, with the NIST 2029 date as the organising
+urgency. Vendor-adjacent, and the most comprehensive of the four.
+\item \emph{Post-Quantum Cryptography Made Simple}, ChatVariety Team, 17 May
+2026. A practical migration guide for engineers, covering TLS 1.3 and
+certificate migration.
+\item \emph{Post-Quantum Cryptography \& Security Architecture: Migrating
+Enterprise Infrastructure to NIST Standards}, Taqi Raza Khan, 21 September
+2026. ML-KEM, ML-DSA, XMSS, hybrid TLS 1.3 and quantum key distribution,
+from the enterprise migration angle.
+\end{itemize}
+
+\noindent\small
+All four predate 30 November 2026, and none of them contains the lattice
+results, the factorisation record, or the argument in
+Chapter~\ref{ch:clocks}. That is the gap this book occupies, and it is a
+narrower gap than a new subject.
+
+\vspace{8pt}
+\noindent\textbf{If you want the primary record.}\par
+\begin{itemize}
+\item The Anthropic papers and their Lean 4 formalisation, in the
+\texttt{formal-math} repository. Read the first paper's abstract, the
+repository README, and then Chapter~\ref{ch:lean} of this book before
+forming an opinion.
+\item The Cryptography Incident Review Group's assessment, which is the
+clearest public statement of what a responsible frontier-lab disclosure
+looks like.
+\item NIST IR 8547, which is the document an organisation's own counsel
+will cite.
+\end{itemize}
+
+\noindent\textbf{If you want to measure your own estate.}\par
+\begin{itemize}
+\item The CryptoCensus paper, for the method as well as the numbers: a
+sampling frame, an equal-probability crawl, and a catalogue of what was
+actually found.
+\item The 32,011-domain measurement, for the survey instrument and the
+sector breakdown.
+\end{itemize}
+
+\noindent\textbf{If you want the arithmetic.}\par
+\begin{itemize}
+\item Gupta and Mittal's model, which is open access and reproducible,
+and whose tables are the ones reproduced in Chapter~\ref{ch:cost}.
+\end{itemize}
+
+\clearpage
+
+% ---- Index -------------------------------------------------------------------
+\addcontentsline{toc}{chapter}{Index}
+\markboth{Index}{Index}
+\thispagestyle{plain}
+\printindex
+\clearpage
+
+% ---- Acknowledgments ---------------------------------------------------------
+\chapter*{Acknowledgments}
+\addcontentsline{toc}{chapter}{Acknowledgments}
+\markboth{Acknowledgments}{Acknowledgments}
+\thispagestyle{plain}
+
+This book reports on work done by other people, and the reporting is the
+work. The names below are the ones that matter.
+
+The 30 November 2026 results are Anthropic's, and the four papers and the
+Lean 4 formalisation in the \texttt{formal-math} repository are the
+primary record. The authors found the results with an unreleased model and
+published them with proofs, which is a thing that had not happened in this
+field before and which the field will have to think about for a long time.
+
+The assessment that accompanies them is the Cryptography Incident Review
+Group's, and the group deserves a particular kind of credit: it was
+assembled in a matter of days, before the results were public, and it
+published an assessment that separates the asymptotic advance from the
+practical claim in three paragraphs, which is exactly the sentence the rest
+of the field needed.
+
+Stephen A. Weis published the RSA-896 factors and, more usefully, the
+compute that produced them, including the parts that went wrong: three
+whole-fleet outages, a restarted linear algebra stage and an
+out-of-memory failure. A write-up that reports its failures is worth more
+than one that does not.
+
+Eric Lu and Cognition, at Cognition, factored RSA-260 sixteen days
+before RSA-896 and RSA-270 seven weeks after it, which is a reminder of how
+quickly the cost curve is moving.
+
+Cristhian Kapelinski and Diego Kreutz, at the Federal University of
+Pampa, produced the census in Chapter~\ref{ch:census} that nobody had
+produced before, on a sample of eleven thousand container images, and found
+that not one of them held a post-quantum key.
+
+Ankit Gupta and Shilpi Mittal produced the exposure model in
+Chapter~\ref{ch:cost}, and it is the piece of this book that a reader can
+use on Monday morning without waiting for anybody else to agree with it.
+
+The NIST staff behind FIPS 203, 204 and 205 and IR 8547 did the part that
+is hardest to do well, which is to publish a complete standard with no
+provisional period and then say plainly what the deadline is.
+
+The authors of the competing books listed in Further Reading did the work
+that this book is measured against, and their existence is the reason the
+gap it occupies is worth naming precisely.
+
+\begin{seamnote}{A note on what is not here}
+The coverage of 30 November 2026 was read, and none of it supports a
+technical claim in this book. Where a source was recorded but the full
+text was not read --- the 2021 factoring estimate and the surface-code
+threshold paper --- this book says so and rests nothing on it.
+\end{seamnote}
+
+\clearpage
+
+% ---- About the Author --------------------------------------------------------
+\chapter*{About the Author}
+\addcontentsline{toc}{chapter}{About the Author}
+\markboth{About the Author}{About the Author}
+\thispagestyle{plain}
+
+Gerald Enrique Nelson Mc Kenzie is the author of \emph{Nobody Has Checked: A
+Critical Audit of the Closest Attempt at P vs NP} (DOI
+\code{10.5281/zenodo.24635047}), which audited a claimed proof of P versus NP
+by reading the paper, reading the Lean development, rebuilding it and
+re-running its checks, and reporting where the machine-checked apparatus
+stopped and the mathematics began.
+
+He is also the author of \emph{The Quantum Ledger: What Fault Tolerance
+Actually Costs} (DOI \code{10.5281/zenodo.24659436}), which measures the
+overhead arithmetic of fault tolerance against the logical-qubit records and
+shows what a headline number in that field does and does not license a
+reader to conclude; of \emph{Two Motions of One Electron: Orbital Motion,
+Spin, and the Coupling That Built Spintronics} (DOI
+\code{10.5281/zenodo.24642653}), which develops the electron's two angular
+momenta from first principles and finds the exact seam where their
+separation fails; and of \emph{The Denominator: An Audit of the Benchmarks
+We Judge Models By} (DOI \code{10.5281/zenodo.24664265}).
+
+This book applies the same method to a subject in which nothing had been
+claimed and everything had been measured. The method is the one used
+throughout this series: pin the artefact, read the primary record,
+reproduce what can be reproduced, and report what survives and what does
+not. Where the sources conflict, the conflict is stated. Where a source is
+a vendor's own survey of its own customers, it is labelled as one. And
+where the evidence supports a weaker claim than the one that would make a
+better book, the weaker claim is the one printed.
+
+The author is not a cryptographer and does not claim to be one. He is
+somebody who reads the standards, follows the arithmetic and is willing to
+say that the deadline everybody is watching is not the one that binds
+first.
+
+% ---- Colophon ----------------------------------------------------------------
+\chapter*{Colophon}
+\addcontentsline{toc}{chapter}{Colophon}
+\markboth{Colophon}{Colophon}
+\thispagestyle{plain}
+
+\noindent\textbf{Title}\quad \bookTitle: \bookSubtitle\par
+\vspace{6pt}
+\noindent\textbf{Author}\quad \bookAuthor\par
+\vspace{6pt}
+\noindent\textbf{Publisher}\quad \bookImprint\par
+\vspace{6pt}
+\noindent\textbf{Edition}\quad \bookEdition\par
+\vspace{6pt}
+\noindent\textbf{DOI}\quad \bookDOI\par
+\vspace{6pt}
+\noindent\textbf{Licence}\quad \bookLicense\par
+\vspace{6pt}
+\noindent\textbf{Extent}\quad \bookPages\ pages, with full-bleed front and back
+covers; \bookWords\ words.\par
+\vspace{6pt}
+\noindent\textbf{Source repository}\quad \texttt{\bookRepository}\par
+\vspace{6pt}
+\noindent\textbf{Subject headings}\quad Computer security; Cryptography;
+Public key cryptography; Post-quantum cryptography; Cryptanalysis; Data
+protection; Systems migration; Information security -- Risk.\par
+\vspace{6pt}
+\noindent\textbf{Errata}\quad No errata have been recorded for this edition.
+The standards quoted in Part~I are as published on 13 August 2024 and
+27 October 2026 and are cited by document number; the lattice results are as
+published on 30 November 2026 at 20:54 UTC; the factorisation record is as
+published on 19 September 2026; and the census figures are as measured on
+the dates given. Corrections made in preparation are listed in the build
+notes published with the source repository.\par
+\vspace{14pt}
+\noindent\rule{\textwidth}{0.4pt}\par
+\vspace{10pt}
+\noindent\textbf{Signed}\quad \bookAuthor\par
+\vspace{4pt}
+\noindent\textbf{\bookImprint}\par
+\vspace{4pt}
+\noindent\textbf{30 November 2026}\par

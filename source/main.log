@@ -1,0 +1,3817 @@
+This is XeTeX, Version 3.141592653-2.6-0.999994 (TeX Live 2022/Debian) (preloaded format=xelatex 2026.11.27)  1 DEC 2026 05:56
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**main.tex
+(./main.tex
+LaTeX2e <2022-11-01> patch level 1
+L3 programming layer <2023-01-16>
+(/usr/share/texlive/texmf-dist/tex/latex/base/book.cls
+Document Class: book 2022/07/02 v1.4n Standard LaTeX document class
+(/usr/share/texlive/texmf-dist/tex/latex/base/bk11.clo
+File: bk11.clo 2022/07/02 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count181
+\c@chapter=\count182
+\c@section=\count183
+\c@subsection=\count184
+\c@subsubsection=\count185
+\c@paragraph=\count186
+\c@subparagraph=\count187
+\c@figure=\count188
+\c@table=\count189
+\abovecaptionskip=\skip48
+\belowcaptionskip=\skip49
+\bibindent=\dimen140
+) (./preamble.tex
+(./identity.tex) (/usr/share/texlive/texmf-dist/tex/latex/xcolor/xcolor.sty
+Package: xcolor 2022/06/12 v2.14 LaTeX color extensions (UK)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: xetex.def on input line 227.
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/xetex.def
+File: xetex.def 2022/09/22 v5.0n Graphics/color driver for xetex
+)
+(/usr/share/texlive/texmf-dist/tex/latex/colortbl/colortbl.sty
+Package: colortbl 2022/06/20 v1.0f Color table columns (DPC)
+
+(/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty
+Package: array 2022/09/04 v2.5g Tabular extension package (FMi)
+\col@sep=\dimen141
+\ar@mcellbox=\box51
+\extrarowheight=\dimen142
+\NC@list=\toks16
+\extratabsurround=\skip50
+\backup@length=\skip51
+\ar@cellbox=\box52
+)
+\everycr=\toks17
+\minrowclearance=\skip52
+\rownum=\count190
+)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1353.
+Package xcolor Info: Model `RGB' extended on input line 1369.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1371.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1372.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1373.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1374.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1375.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1376.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/fontspec/fontspec.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3packages/xparse/xparse.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3kernel/expl3.sty
+Package: expl3 2023-01-16 L3 programming layer (loader) 
+
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-xetex.def
+File: l3backend-xetex.def 2023-01-16 L3 backend support: XeTeX
+\g__graphics_track_int=\count191
+\l__pdf_internal_box=\box53
+\g__pdf_backend_object_int=\count192
+\g__pdf_backend_annotation_int=\count193
+\g__pdf_backend_link_int=\count194
+))
+Package: xparse 2023-01-16 L3 Experimental document command parser
+)
+Package: fontspec 2022/01/15 v2.8a Font selection for XeLaTeX and LuaLaTeX
+
+(/usr/share/texlive/texmf-dist/tex/latex/fontspec/fontspec-xetex.sty
+Package: fontspec-xetex 2022/01/15 v2.8a Font selection for XeLaTeX and LuaLaTe
+X
+\l__fontspec_script_int=\count195
+\l__fontspec_language_int=\count196
+\l__fontspec_strnum_int=\count197
+\l__fontspec_tmp_int=\count198
+\l__fontspec_tmpa_int=\count199
+\l__fontspec_tmpb_int=\count266
+\l__fontspec_tmpc_int=\count267
+\l__fontspec_em_int=\count268
+\l__fontspec_emdef_int=\count269
+\l__fontspec_strong_int=\count270
+\l__fontspec_strongdef_int=\count271
+\l__fontspec_tmpa_dim=\dimen143
+\l__fontspec_tmpb_dim=\dimen144
+\l__fontspec_tmpc_dim=\dimen145
+
+(/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty
+Package: fontenc 2021/04/29 v2.0v Standard LaTeX package
+)
+(/usr/share/texlive/texmf-dist/tex/latex/fontspec/fontspec.cfg)))
+(/usr/share/texlive/texmf-dist/tex/latex/unicode-math/unicode-math.sty
+Package: unicode-math 2020/01/31 v0.8q Unicode maths in XeLaTeX and LuaLaTeX
+
+(/usr/share/texlive/texmf-dist/tex/latex/unicode-math/unicode-math-xetex.sty
+Package: unicode-math-xetex 2020/01/31 v0.8q Unicode maths in XeLaTeX and LuaLa
+TeX
+
+(/usr/share/texlive/texmf-dist/tex/latex/l3packages/l3keys2e/l3keys2e.sty
+Package: l3keys2e 2023-01-16 LaTeX2e option processing using LaTeX3 keys
+)
+(/usr/share/texlive/texmf-dist/tex/latex/base/fix-cm.sty
+Package: fix-cm 2020/11/24 v1.1t fixes to LaTeX
+
+(/usr/share/texlive/texmf-dist/tex/latex/base/ts1enc.def
+File: ts1enc.def 2001/06/05 v3.0e (jk/car/fm) Standard LaTeX file
+LaTeX Font Info:    Redeclaring font encoding TS1 on input line 47.
+))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+Package: amsmath 2022/04/08 v2.17n AMS math features
+\@mathmargin=\skip53
+
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+Package: amstext 2021/08/26 v2.01 AMS text
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks18
+\ex@=\dimen146
+))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen147
+)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty
+Package: amsopn 2022/04/08 v2.04 operator names
+)
+\inf@bad=\count272
+LaTeX Info: Redefining \frac on input line 234.
+\uproot@=\count273
+\leftroot@=\count274
+LaTeX Info: Redefining \overline on input line 399.
+LaTeX Info: Redefining \colon on input line 410.
+\classnum@=\count275
+\DOTSCASE@=\count276
+LaTeX Info: Redefining \ldots on input line 496.
+LaTeX Info: Redefining \dots on input line 499.
+LaTeX Info: Redefining \cdots on input line 620.
+\Mathstrutbox@=\box54
+\strutbox@=\box55
+LaTeX Info: Redefining \big on input line 722.
+LaTeX Info: Redefining \Big on input line 723.
+LaTeX Info: Redefining \bigg on input line 724.
+LaTeX Info: Redefining \Bigg on input line 725.
+\big@size=\dimen148
+LaTeX Font Info:    Redeclaring font encoding OML on input line 743.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 744.
+\macc@depth=\count277
+LaTeX Info: Redefining \bmod on input line 905.
+LaTeX Info: Redefining \pmod on input line 910.
+LaTeX Info: Redefining \smash on input line 940.
+LaTeX Info: Redefining \relbar on input line 970.
+LaTeX Info: Redefining \Relbar on input line 971.
+\c@MaxMatrixCols=\count278
+\dotsspace@=\muskip16
+\c@parentequation=\count279
+\dspbrk@lvl=\count280
+\tag@help=\toks19
+\row@=\count281
+\column@=\count282
+\maxfields@=\count283
+\andhelp@=\toks20
+\eqnshift@=\dimen149
+\alignsep@=\dimen150
+\tagshift@=\dimen151
+\tagwidth@=\dimen152
+\totwidth@=\dimen153
+\lineht@=\dimen154
+\@envbody=\toks21
+\multlinegap=\skip54
+\multlinetaggap=\skip55
+\mathdisplay@stack=\toks22
+LaTeX Info: Redefining \[ on input line 2953.
+LaTeX Info: Redefining \] on input line 2954.
+)
+\g__um_fam_int=\count284
+\g__um_fonts_used_int=\count285
+\l__um_primecount_int=\count286
+\g__um_primekern_muskip=\muskip17
+
+(/usr/share/texlive/texmf-dist/tex/latex/unicode-math/unicode-math-table.tex)))
+
+Package fontspec Info: Font family 'Outfit(0)' created for font 'Outfit' with
+(fontspec)             options [Ligatures=TeX,UprightFont={Outfit
+(fontspec)             Regular},BoldFont={Outfit Bold},ItalicFont={Outfit
+(fontspec)             Regular},ItalicFeatures={FakeSlant=0.20},BoldItalicFont=
+{Outfit
+(fontspec)             Bold},BoldItalicFeatures={FakeSlant=0.20},Ligatures={TeX
+}].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.: <->"Outfit
+(fontspec)             Regular/OT:script=latn;language=dflt;mapping=tex-text;"
+(fontspec)             - 'small caps'  (m/sc) with NFSS spec.: 
+(fontspec)             - 'bold' (b/n) with NFSS spec.: <->"Outfit
+(fontspec)             Bold/OT:script=latn;language=dflt;mapping=tex-text;"
+(fontspec)             - 'bold small caps'  (b/sc) with NFSS spec.: 
+(fontspec)             - 'italic' (m/it) with NFSS spec.: <->"Outfit
+(fontspec)             Regular/OT:script=latn;language=dflt;slant=0.20;mapping=
+tex-text;"
+(fontspec)             - 'italic small caps'  (m/scit) with NFSS spec.: 
+(fontspec)             - 'bold italic' (b/it) with NFSS spec.: <->"Outfit
+(fontspec)             Bold/OT:script=latn;language=dflt;slant=0.20;mapping=tex
+-text;"
+(fontspec)             - 'bold italic small caps'  (b/scit) with NFSS spec.: 
+
+
+Package fontspec Info: Font family 'Outfit(1)' created for font 'Outfit' with
+(fontspec)             options [UprightFont={Outfit Regular},BoldFont={Outfit
+(fontspec)             Bold},ItalicFont={Outfit
+(fontspec)             Regular},ItalicFeatures={FakeSlant=0.20},BoldItalicFont=
+{Outfit
+(fontspec)             Bold},BoldItalicFeatures={FakeSlant=0.20},Ligatures={TeX
+}].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.: <->"Outfit
+(fontspec)             Regular/OT:script=latn;language=dflt;mapping=tex-text;"
+(fontspec)             - 'small caps'  (m/sc) with NFSS spec.: 
+(fontspec)             - 'bold' (b/n) with NFSS spec.: <->"Outfit
+(fontspec)             Bold/OT:script=latn;language=dflt;mapping=tex-text;"
+(fontspec)             - 'bold small caps'  (b/sc) with NFSS spec.: 
+(fontspec)             - 'italic' (m/it) with NFSS spec.: <->"Outfit
+(fontspec)             Regular/OT:script=latn;language=dflt;slant=0.20;mapping=
+tex-text;"
+(fontspec)             - 'italic small caps'  (m/scit) with NFSS spec.: 
+(fontspec)             - 'bold italic' (b/it) with NFSS spec.: <->"Outfit
+(fontspec)             Bold/OT:script=latn;language=dflt;slant=0.20;mapping=tex
+-text;"
+(fontspec)             - 'bold italic small caps'  (b/scit) with NFSS spec.: 
+
+LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `normal'
+(Font)                  OT1/cmr/m/n --> TU/Outfit(1)/m/n on input line 57.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
+(Font)                  OT1/cmr/m/it --> TU/Outfit(1)/m/it on input line 57.
+LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
+(Font)                  OT1/cmr/bx/n --> TU/Outfit(1)/b/n on input line 57.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
+(Font)                  OT1/cmss/m/n --> TU/Outfit(1)/m/n on input line 62.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
+(Font)                  OT1/cmss/bx/n --> TU/Outfit(1)/b/n on input line 62.
+
+Package fontspec Info: Font family 'DejaVuSansMono(0)' created for font
+(fontspec)             'DejaVu Sans Mono' with options
+(fontspec)             [WordSpace={1,0,0},HyphenChar=None,PunctuationSpace=Word
+Space,UprightFont={DejaVu
+(fontspec)             Sans Mono},BoldFont={DejaVu Sans Mono
+(fontspec)             Bold},ItalicFont={DejaVu Sans
+(fontspec)             Mono},BoldItalicFont={DejaVu Sans Mono
+(fontspec)             Bold},ItalicFeatures={FakeSlant=0.20},BoldItalicFeatures
+={FakeSlant=0.20}].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.: <->"DejaVu Sans
+(fontspec)             Mono/OT:script=latn;language=dflt;"
+(fontspec)             - 'small caps'  (m/sc) with NFSS spec.: 
+(fontspec)             and font adjustment code:
+(fontspec)             \fontdimen 2\font =1\fontdimen 2\font \fontdimen 3\font
+(fontspec)             =0\fontdimen 3\font \fontdimen 4\font =0\fontdimen
+(fontspec)             4\font \fontdimen 7\font =0\fontdimen 2\font
+(fontspec)             \tex_hyphenchar:D \font =-1\scan_stop: 
+(fontspec)             - 'bold' (b/n) with NFSS spec.: <->"DejaVu Sans Mono
+(fontspec)             Bold/OT:script=latn;language=dflt;"
+(fontspec)             - 'bold small caps'  (b/sc) with NFSS spec.: 
+(fontspec)             and font adjustment code:
+(fontspec)             \fontdimen 2\font =1\fontdimen 2\font \fontdimen 3\font
+(fontspec)             =0\fontdimen 3\font \fontdimen 4\font =0\fontdimen
+(fontspec)             4\font \fontdimen 7\font =0\fontdimen 2\font
+(fontspec)             \tex_hyphenchar:D \font =-1\scan_stop: 
+(fontspec)             - 'italic' (m/it) with NFSS spec.: <->"DejaVu Sans
+(fontspec)             Mono/OT:script=latn;language=dflt;slant=0.20;"
+(fontspec)             - 'italic small caps'  (m/scit) with NFSS spec.: 
+(fontspec)             and font adjustment code:
+(fontspec)             \fontdimen 2\font =1\fontdimen 2\font \fontdimen 3\font
+(fontspec)             =0\fontdimen 3\font \fontdimen 4\font =0\fontdimen
+(fontspec)             4\font \fontdimen 7\font =0\fontdimen 2\font
+(fontspec)             \tex_hyphenchar:D \font =-1\scan_stop: 
+(fontspec)             - 'bold italic' (b/it) with NFSS spec.: <->"DejaVu Sans
+(fontspec)             Mono Bold/OT:script=latn;language=dflt;slant=0.20;"
+(fontspec)             - 'bold italic small caps'  (b/scit) with NFSS spec.: 
+(fontspec)             and font adjustment code:
+(fontspec)             \fontdimen 2\font =1\fontdimen 2\font \fontdimen 3\font
+(fontspec)             =0\fontdimen 3\font \fontdimen 4\font =0\fontdimen
+(fontspec)             4\font \fontdimen 7\font =0\fontdimen 2\font
+(fontspec)             \tex_hyphenchar:D \font =-1\scan_stop: 
+
+
+Package fontspec Info: Font family 'DejaVuSansMono(1)' created for font
+(fontspec)             'DejaVu Sans Mono' with options [UprightFont={DejaVu
+(fontspec)             Sans Mono},BoldFont={DejaVu Sans Mono
+(fontspec)             Bold},ItalicFont={DejaVu Sans
+(fontspec)             Mono},BoldItalicFont={DejaVu Sans Mono
+(fontspec)             Bold},ItalicFeatures={FakeSlant=0.20},BoldItalicFeatures
+={FakeSlant=0.20}].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.: <->"DejaVu Sans
+(fontspec)             Mono/OT:script=latn;language=dflt;"
+(fontspec)             - 'small caps'  (m/sc) with NFSS spec.: 
+(fontspec)             - 'bold' (b/n) with NFSS spec.: <->"DejaVu Sans Mono
+(fontspec)             Bold/OT:script=latn;language=dflt;"
+(fontspec)             - 'bold small caps'  (b/sc) with NFSS spec.: 
+(fontspec)             - 'italic' (m/it) with NFSS spec.: <->"DejaVu Sans
+(fontspec)             Mono/OT:script=latn;language=dflt;slant=0.20;"
+(fontspec)             - 'italic small caps'  (m/scit) with NFSS spec.: 
+(fontspec)             - 'bold italic' (b/it) with NFSS spec.: <->"DejaVu Sans
+(fontspec)             Mono Bold/OT:script=latn;language=dflt;slant=0.20;"
+(fontspec)             - 'bold italic small caps'  (b/scit) with NFSS spec.: 
+
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
+(Font)                  OT1/cmtt/m/n --> TU/DejaVuSansMono(1)/m/n on input line
+ 70.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
+(Font)                  OT1/cmtt/m/n --> TU/DejaVuSansMono(1)/b/n on input line
+ 70.
+
+Package fontspec Info: Font family 'FiraMath-Regular.otf(0)' created for font
+(fontspec)             'FiraMath-Regular.otf' with options
+(fontspec)             [BoldItalicFont={},ItalicFont={},SmallCapsFont={},Script
+=Math,Path={/usr/share/texlive/texmf-dist/fonts/opentype/public/firamath/},Exte
+nsion={.otf},Ligatures={TeX},Scale={1.0},BoldFont={FiraMath-Regular.otf}].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <->s*[1.0]"[/usr/share/texlive/texmf-dist/fonts/opentype
+/public/firamath/FiraMath-Regular.otf]/OT:script=math;language=dflt;mapping=tex
+-text;"
+(fontspec)             - 'small caps'  (m/sc) with NFSS spec.: 
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->s*[1.0]"[/usr/share/texlive/texmf-dist/fonts/opentype
+/public/firamath/FiraMath-Regular.otf]/OT:script=math;language=dflt;mapping=tex
+-text;"
+(fontspec)             - 'bold small caps'  (b/sc) with NFSS spec.: 
+
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(0)/m/n' will be
+(Font)              scaled to size 10.95pt on input line 83.
+
+Package fontspec Info: Font family 'FiraMath-Regular.otf(1)' created for font
+(fontspec)             'FiraMath-Regular.otf' with options
+(fontspec)             [BoldItalicFont={},ItalicFont={},SmallCapsFont={},Script
+=Math,SizeFeatures={{Size=9.417-},{Size=7.1175-9.417,Font=FiraMath-Regular.otf,
+Style=MathScript},{Size=-7.1175,Font=FiraMath-Regular.otf,Style=MathScriptScrip
+t}},Path={/usr/share/texlive/texmf-dist/fonts/opentype/public/firamath/},Extens
+ion={.otf},Ligatures={TeX},Scale={1.0},BoldFont={FiraMath-Regular.otf}].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <9.417->s*[1.0]"[/usr/share/texlive/texmf-dist/fonts/ope
+ntype/public/firamath/FiraMath-Regular.otf]/OT:script=math;language=dflt;mappin
+g=tex-text;"<7.1175-9.417>s*[1.0]"[/usr/share/texlive/texmf-dist/fonts/opentype
+/public/firamath/FiraMath-Regular.otf]/OT:script=math;language=dflt;+ssty=0;map
+ping=tex-text;"<-7.1175>s*[1.0]"[/usr/share/texlive/texmf-dist/fonts/opentype/p
+ublic/firamath/FiraMath-Regular.otf]/OT:script=math;language=dflt;+ssty=1;mappi
+ng=tex-text;"
+(fontspec)             - 'small caps'  (m/sc) with NFSS spec.: 
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->s*[1.0]"[/usr/share/texlive/texmf-dist/fonts/opentype
+/public/firamath/FiraMath-Regular.otf]/OT:script=math;language=dflt;mapping=tex
+-text;"
+(fontspec)             - 'bold small caps'  (b/sc) with NFSS spec.: 
+
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(1)/m/n' will be
+(Font)              scaled to size 10.95pt on input line 83.
+LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
+(Font)              `operators' in the math version `normal' on input line 83.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
+(Font)                  OT1/cmr/m/n --> TU/FiraMath-Regular.otf(1)/m/n on input
+ line 83.
+LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
+(Font)              `operators' in the math version `bold' on input line 83.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
+(Font)                  OT1/cmr/bx/n --> TU/FiraMath-Regular.otf(1)/b/n on inpu
+t line 83.
+
+Package fontspec Info: FiraMath-Regular scale = 1.0001.
+
+
+Package fontspec Info: FiraMath-Regular scale = 1.0001.
+
+
+Package fontspec Info: FiraMath-Regular scale = 1.0001.
+
+
+Package fontspec Info: FiraMath-Regular scale = 1.0001.
+
+
+Package fontspec Info: FiraMath-Regular scale = 1.0001.
+
+
+Package fontspec Info: Font family 'FiraMath-Regular.otf(2)' created for font
+(fontspec)             'FiraMath-Regular.otf' with options
+(fontspec)             [BoldItalicFont={},ItalicFont={},SmallCapsFont={},Script
+=Math,SizeFeatures={{Size=9.417-},{Size=7.1175-9.417,Font=FiraMath-Regular.otf,
+Style=MathScript},{Size=-7.1175,Font=FiraMath-Regular.otf,Style=MathScriptScrip
+t}},Path={/usr/share/texlive/texmf-dist/fonts/opentype/public/firamath/},Extens
+ion={.otf},Ligatures={TeX},Scale={1.0},BoldFont={FiraMath-Regular.otf},ScaleAga
+in=1.0001,FontAdjustment={\fontdimen
+(fontspec)             8\font =6.351pt\relax \fontdimen 9\font =4.9275pt\relax
+(fontspec)             \fontdimen 10\font =4.9275pt\relax \fontdimen 11\font
+(fontspec)             =7.665pt\relax \fontdimen 12\font =5.256pt\relax
+(fontspec)             \fontdimen 13\font =4.38pt\relax \fontdimen 14\font
+(fontspec)             =4.38pt\relax \fontdimen 15\font =2.9565pt\relax
+(fontspec)             \fontdimen 16\font =3.8325pt\relax \fontdimen 17\font
+(fontspec)             =3.8325pt\relax \fontdimen 18\font =3.942pt\relax
+(fontspec)             \fontdimen 19\font =2.7375pt\relax \fontdimen 22\font
+(fontspec)             =3.066pt\relax \fontdimen 20\font =0pt\relax \fontdimen
+(fontspec)             21\font =0pt\relax }].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <9.417->s*[1.0001]"[/usr/share/texlive/texmf-dist/fonts/
+opentype/public/firamath/FiraMath-Regular.otf]/OT:script=math;language=dflt;map
+ping=tex-text;"<7.1175-9.417>s*[1.0001]"[/usr/share/texlive/texmf-dist/fonts/op
+entype/public/firamath/FiraMath-Regular.otf]/OT:script=math;language=dflt;+ssty
+=0;mapping=tex-text;"<-7.1175>s*[1.0001]"[/usr/share/texlive/texmf-dist/fonts/o
+pentype/public/firamath/FiraMath-Regular.otf]/OT:script=math;language=dflt;+sst
+y=1;mapping=tex-text;"
+(fontspec)             - 'small caps'  (m/sc) with NFSS spec.: 
+(fontspec)             and font adjustment code:
+(fontspec)             \fontdimen 8\font =6.351pt\relax \fontdimen 9\font
+(fontspec)             =4.9275pt\relax \fontdimen 10\font =4.9275pt\relax
+(fontspec)             \fontdimen 11\font =7.665pt\relax \fontdimen 12\font
+(fontspec)             =5.256pt\relax \fontdimen 13\font =4.38pt\relax
+(fontspec)             \fontdimen 14\font =4.38pt\relax \fontdimen 15\font
+(fontspec)             =2.9565pt\relax \fontdimen 16\font =3.8325pt\relax
+(fontspec)             \fontdimen 17\font =3.8325pt\relax \fontdimen 18\font
+(fontspec)             =3.942pt\relax \fontdimen 19\font =2.7375pt\relax
+(fontspec)             \fontdimen 22\font =3.066pt\relax \fontdimen 20\font
+(fontspec)             =0pt\relax \fontdimen 21\font =0pt\relax 
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->s*[1.0001]"[/usr/share/texlive/texmf-dist/fonts/opent
+ype/public/firamath/FiraMath-Regular.otf]/OT:script=math;language=dflt;mapping=
+tex-text;"
+(fontspec)             - 'bold small caps'  (b/sc) with NFSS spec.: 
+(fontspec)             and font adjustment code:
+(fontspec)             \fontdimen 8\font =6.351pt\relax \fontdimen 9\font
+(fontspec)             =4.9275pt\relax \fontdimen 10\font =4.9275pt\relax
+(fontspec)             \fontdimen 11\font =7.665pt\relax \fontdimen 12\font
+(fontspec)             =5.256pt\relax \fontdimen 13\font =4.38pt\relax
+(fontspec)             \fontdimen 14\font =4.38pt\relax \fontdimen 15\font
+(fontspec)             =2.9565pt\relax \fontdimen 16\font =3.8325pt\relax
+(fontspec)             \fontdimen 17\font =3.8325pt\relax \fontdimen 18\font
+(fontspec)             =3.942pt\relax \fontdimen 19\font =2.7375pt\relax
+(fontspec)             \fontdimen 22\font =3.066pt\relax \fontdimen 20\font
+(fontspec)             =0pt\relax \fontdimen 21\font =0pt\relax 
+
+LaTeX Font Info:    Encoding `OMS' has changed to `TU' for symbol font
+(Font)              `symbols' in the math version `normal' on input line 83.
+LaTeX Font Info:    Overwriting symbol font `symbols' in version `normal'
+(Font)                  OMS/cmsy/m/n --> TU/FiraMath-Regular.otf(2)/m/n on inpu
+t line 83.
+LaTeX Font Info:    Encoding `OMS' has changed to `TU' for symbol font
+(Font)              `symbols' in the math version `bold' on input line 83.
+LaTeX Font Info:    Overwriting symbol font `symbols' in version `bold'
+(Font)                  OMS/cmsy/b/n --> TU/FiraMath-Regular.otf(2)/b/n on inpu
+t line 83.
+
+Package fontspec Info: FiraMath-Regular scale = 0.9999.
+
+
+Package fontspec Info: FiraMath-Regular scale = 0.9999.
+
+
+Package fontspec Info: FiraMath-Regular scale = 0.9999.
+
+
+Package fontspec Info: FiraMath-Regular scale = 0.9999.
+
+
+Package fontspec Info: FiraMath-Regular scale = 0.9999.
+
+
+Package fontspec Info: Font family 'FiraMath-Regular.otf(3)' created for font
+(fontspec)             'FiraMath-Regular.otf' with options
+(fontspec)             [BoldItalicFont={},ItalicFont={},SmallCapsFont={},Script
+=Math,SizeFeatures={{Size=9.417-},{Size=7.1175-9.417,Font=FiraMath-Regular.otf,
+Style=MathScript},{Size=-7.1175,Font=FiraMath-Regular.otf,Style=MathScriptScrip
+t}},Path={/usr/share/texlive/texmf-dist/fonts/opentype/public/firamath/},Extens
+ion={.otf},Ligatures={TeX},Scale={1.0},BoldFont={FiraMath-Regular.otf},ScaleAga
+in=0.9999,FontAdjustment={\fontdimen
+(fontspec)             8\font =0.8322pt\relax \fontdimen 9\font
+(fontspec)             =1.6425pt\relax \fontdimen 10\font =1.6425pt\relax
+(fontspec)             \fontdimen 11\font =1.6425pt\relax \fontdimen 12\font
+(fontspec)             =6.56999pt\relax \fontdimen 13\font =0pt\relax }].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <9.417->s*[0.9999]"[/usr/share/texlive/texmf-dist/fonts/
+opentype/public/firamath/FiraMath-Regular.otf]/OT:script=math;language=dflt;map
+ping=tex-text;"<7.1175-9.417>s*[0.9999]"[/usr/share/texlive/texmf-dist/fonts/op
+entype/public/firamath/FiraMath-Regular.otf]/OT:script=math;language=dflt;+ssty
+=0;mapping=tex-text;"<-7.1175>s*[0.9999]"[/usr/share/texlive/texmf-dist/fonts/o
+pentype/public/firamath/FiraMath-Regular.otf]/OT:script=math;language=dflt;+sst
+y=1;mapping=tex-text;"
+(fontspec)             - 'small caps'  (m/sc) with NFSS spec.: 
+(fontspec)             and font adjustment code:
+(fontspec)             \fontdimen 8\font =0.8322pt\relax \fontdimen 9\font
+(fontspec)             =1.6425pt\relax \fontdimen 10\font =1.6425pt\relax
+(fontspec)             \fontdimen 11\font =1.6425pt\relax \fontdimen 12\font
+(fontspec)             =6.56999pt\relax \fontdimen 13\font =0pt\relax 
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->s*[0.9999]"[/usr/share/texlive/texmf-dist/fonts/opent
+ype/public/firamath/FiraMath-Regular.otf]/OT:script=math;language=dflt;mapping=
+tex-text;"
+(fontspec)             - 'bold small caps'  (b/sc) with NFSS spec.: 
+(fontspec)             and font adjustment code:
+(fontspec)             \fontdimen 8\font =0.8322pt\relax \fontdimen 9\font
+(fontspec)             =1.6425pt\relax \fontdimen 10\font =1.6425pt\relax
+(fontspec)             \fontdimen 11\font =1.6425pt\relax \fontdimen 12\font
+(fontspec)             =6.56999pt\relax \fontdimen 13\font =0pt\relax 
+
+LaTeX Font Info:    Encoding `OMX' has changed to `TU' for symbol font
+(Font)              `largesymbols' in the math version `normal' on input line 8
+3.
+LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `normal'
+(Font)                  OMX/cmex/m/n --> TU/FiraMath-Regular.otf(3)/m/n on inpu
+t line 83.
+LaTeX Font Info:    Encoding `OMX' has changed to `TU' for symbol font
+(Font)              `largesymbols' in the math version `bold' on input line 83.
+
+LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `bold'
+(Font)                  OMX/cmex/m/n --> TU/FiraMath-Regular.otf(3)/b/n on inpu
+t line 83.
+(/usr/share/texlive/texmf-dist/tex/latex/base/textcomp.sty
+Package: textcomp 2020/02/02 v2.0n Standard LaTeX package
+)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/bm.sty
+Package: bm 2022/01/05 v1.2f Bold Symbol Support (DPC/FMi)
+\symboldoperators=\mathgroup4
+\symboldletters=\mathgroup5
+\symboldsymbols=\mathgroup6
+\symboldlargesymbols=\mathgroup7
+LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 149.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/ragged2e/ragged2e.sty
+Package: ragged2e 2022/11/13 v3.2 ragged2e Package
+\CenteringLeftskip=\skip56
+\RaggedLeftLeftskip=\skip57
+\RaggedRightLeftskip=\skip58
+\CenteringRightskip=\skip59
+\RaggedLeftRightskip=\skip60
+\RaggedRightRightskip=\skip61
+\CenteringParfillskip=\skip62
+\RaggedLeftParfillskip=\skip63
+\RaggedRightParfillskip=\skip64
+\JustifyingParfillskip=\skip65
+\CenteringParindent=\skip66
+\RaggedLeftParindent=\skip67
+\RaggedRightParindent=\skip68
+\JustifyingParindent=\skip69
+)
+(/usr/share/texlive/texmf-dist/tex/latex/fvextra/fvextra.sty
+Package: fvextra 2022/11/30 v1.5 fvextra - extensions and patches for fancyvrb
+
+(/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty
+Package: etoolbox 2020/10/05 v2.5k e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count287
+)
+(/usr/share/texlive/texmf-dist/tex/latex/fancyvrb/fancyvrb.sty
+Package: fancyvrb 2023/01/19 4.5a verbatim text (tvz,hv)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks23
+)
+\FV@CodeLineNo=\count288
+\FV@InFile=\read2
+\FV@TabBox=\box56
+\c@FancyVerbLine=\count289
+\FV@StepNumber=\count290
+\FV@OutFile=\write3
+)
+(/usr/share/texlive/texmf-dist/tex/latex/upquote/upquote.sty
+Package: upquote 2012/04/19 v1.3 upright-quote and grave-accent glyphs in verba
+tim
+)
+(/usr/share/texlive/texmf-dist/tex/latex/lineno/lineno.sty
+Package: lineno 2023/01/19 line numbers on paragraphs v5.1
+Invalid UTF-8 byte or sequence at line 290 replaced by U+FFFD.
+\linenopenalty=\count291
+\output=\toks24
+\linenoprevgraf=\count292
+\linenumbersep=\dimen155
+\linenumberwidth=\dimen156
+\c@linenumber=\count293
+\c@pagewiselinenumber=\count294
+\c@LN@truepage=\count295
+\c@internallinenumber=\count296
+\c@internallinenumbers=\count297
+\quotelinenumbersep=\dimen157
+\bframerule=\dimen158
+\bframesep=\dimen159
+\bframebox=\box57
+\linenoamsmath@ams@eqpen=\count298
+LaTeX Info: Redefining \\ on input line 3131.
+)
+\c@FV@TrueTabGroupLevel=\count299
+\c@FV@TrueTabCounter=\count300
+\FV@TabBox@Group=\box58
+\FV@TmpLength=\skip70
+\c@FV@HighlightLinesStart=\count301
+\c@FV@HighlightLinesStop=\count302
+\FV@LoopCount=\count303
+\FV@NCharsBox=\box59
+\FV@BreakIndent=\dimen160
+\FV@BreakIndentNChars=\count304
+\FV@BreakSymbolSepLeft=\dimen161
+\FV@BreakSymbolSepLeftNChars=\count305
+\FV@BreakSymbolSepRight=\dimen162
+\FV@BreakSymbolSepRightNChars=\count306
+\FV@BreakSymbolIndentLeft=\dimen163
+\FV@BreakSymbolIndentLeftNChars=\count307
+\FV@BreakSymbolIndentRight=\dimen164
+\FV@BreakSymbolIndentRightNChars=\count308
+\c@FancyVerbLineBreakLast=\count309
+\FV@LineBox=\box60
+\FV@LineIndentBox=\box61
+\c@FV@BreakBufferDepth=\count310
+\FV@LineWidth=\dimen165
+)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype.sty
+Package: microtype 2022/06/23 v3.0f Micro-typographical refinements (RS)
+\MT@toks=\toks25
+\MT@tempbox=\box62
+\MT@count=\count311
+LaTeX Info: Redefining \noprotrusionifhmode on input line 1045.
+LaTeX Info: Redefining \leftprotrusion on input line 1046.
+LaTeX Info: Redefining \rightprotrusion on input line 1056.
+LaTeX Info: Redefining \textls on input line 1234.
+\MT@outer@kern=\dimen166
+LaTeX Info: Redefining \textmicrotypecontext on input line 1858.
+\MT@listname@count=\count312
+
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype-xetex.def
+File: microtype-xetex.def 2022/06/23 v3.0f Definitions specific to xetex (RS)
+LaTeX Info: Redefining \lsstyle on input line 236.
+)
+Package microtype Info: Loading configuration file microtype.cfg.
+
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype.cfg
+File: microtype.cfg 2022/06/23 v3.0f microtype main configuration file (RS)
+))
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+Package: graphicx 2021/09/16 v1.2d Enhanced LaTeX Graphics (DPC,SPQR)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+Package: graphics 2022/03/10 v1.4e Standard LaTeX Graphics (DPC,SPQR)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty
+Package: trig 2021/08/11 v1.11 sin cos tan (DPC)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: xetex.def on input line 107.
+)
+\Gin@req@height=\dimen167
+\Gin@req@width=\dimen168
+)
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex
+\pgfutil@everybye=\toks26
+\pgfutil@tempdima=\dimen169
+\pgfutil@tempdimb=\dimen170
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def
+\pgfutil@abb=\box63
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/pgf.revision.tex)
+Package: pgfrcs 2023-01-15 v3.1.10 (3.1.10)
+))
+Package: pgf 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex
+Package: pgfsys 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex
+\pgfkeys@pathtoks=\toks27
+\pgfkeys@temptoks=\toks28
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfiltered
+.code.tex
+\pgfkeys@tmptoks=\toks29
+))
+\pgf@x=\dimen171
+\pgf@y=\dimen172
+\pgf@xa=\dimen173
+\pgf@ya=\dimen174
+\pgf@xb=\dimen175
+\pgf@yb=\dimen176
+\pgf@xc=\dimen177
+\pgf@yc=\dimen178
+\pgf@xd=\dimen179
+\pgf@yd=\dimen180
+\w@pgf@writea=\write4
+\r@pgf@reada=\read3
+\c@pgf@counta=\count313
+\c@pgf@countb=\count314
+\c@pgf@countc=\count315
+\c@pgf@countd=\count316
+\t@pgf@toka=\toks30
+\t@pgf@tokb=\toks31
+\t@pgf@tokc=\toks32
+\pgf@sys@id@count=\count317
+ (/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg
+File: pgf.cfg 2023-01-15 v3.1.10 (3.1.10)
+)
+Driver file for pgf: pgfsys-xetex.def
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-xetex.def
+File: pgfsys-xetex.def 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-dvipdfmx.def
+File: pgfsys-dvipdfmx.def 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-pdf.de
+f
+File: pgfsys-common-pdf.def 2023-01-15 v3.1.10 (3.1.10)
+)
+\pgfsys@objnum=\count318
+)))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.
+tex
+File: pgfsyssoftpath.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfsyssoftpath@smallbuffer@items=\count319
+\pgfsyssoftpath@bigbuffer@items=\count320
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.
+tex
+File: pgfsysprotocol.code.tex 2023-01-15 v3.1.10 (3.1.10)
+))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex
+Package: pgfcore 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex
+\pgfmath@dimen=\dimen181
+\pgfmath@count=\count321
+\pgfmath@box=\box64
+\pgfmath@toks=\toks33
+\pgfmath@stack@operand=\toks34
+\pgfmath@stack@operation=\toks35
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.code
+.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigonomet
+ric.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.random.cod
+e.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.comparison
+.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.code
+.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integerari
+thmetics.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex
+\c@pgfmathroundto@lastzeros=\count322
+))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfint.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.te
+x
+File: pgfcorepoints.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@picminx=\dimen182
+\pgf@picmaxx=\dimen183
+\pgf@picminy=\dimen184
+\pgf@picmaxy=\dimen185
+\pgf@pathminx=\dimen186
+\pgf@pathmaxx=\dimen187
+\pgf@pathminy=\dimen188
+\pgf@pathmaxy=\dimen189
+\pgf@xx=\dimen190
+\pgf@xy=\dimen191
+\pgf@yx=\dimen192
+\pgf@yy=\dimen193
+\pgf@zx=\dimen194
+\pgf@zy=\dimen195
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconstruct.
+code.tex
+File: pgfcorepathconstruct.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@path@lastx=\dimen196
+\pgf@path@lasty=\dimen197
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage.code
+.tex
+File: pgfcorepathusage.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@shorten@end@additional=\dimen198
+\pgf@shorten@start@additional=\dimen199
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.code.te
+x
+File: pgfcorescopes.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfpic=\box65
+\pgf@hbox=\box66
+\pgf@layerbox@main=\box67
+\pgf@picture@serial@count=\count323
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.c
+ode.tex
+File: pgfcoregraphicstate.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgflinewidth=\dimen256
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransformation
+s.code.tex
+File: pgfcoretransformations.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@pt@x=\dimen257
+\pgf@pt@y=\dimen258
+\pgf@pt@temp=\dimen259
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.code.tex
+File: pgfcorequick.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.t
+ex
+File: pgfcoreobjects.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathprocessing
+.code.tex
+File: pgfcorepathprocessing.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.code.te
+x
+File: pgfcorearrows.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfarrowsep=\dimen260
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex
+File: pgfcoreshade.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@max=\dimen261
+\pgf@sys@shading@range@num=\count324
+\pgf@shadingcount=\count325
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex
+File: pgfcoreimage.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.
+tex
+File: pgfcoreexternal.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfexternal@startupbox=\box68
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.code.te
+x
+File: pgfcorelayers.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransparency.c
+ode.tex
+File: pgfcoretransparency.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.code.
+tex
+File: pgfcorepatterns.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex
+File: pgfcorerdf.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.code.tex
+File: pgfmoduleshapes.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfnodeparttextbox=\box69
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.tex
+File: pgfmoduleplot.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-0-65
+.sty
+Package: pgfcomp-version-0-65 2023-01-15 v3.1.10 (3.1.10)
+\pgf@nodesepstart=\dimen262
+\pgf@nodesepend=\dimen263
+)
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-1-18
+.sty
+Package: pgfcomp-version-1-18 2023-01-15 v3.1.10 (3.1.10)
+)) (/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgffor.sty
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex))
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/math/pgfmath.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex
+Package: pgffor 2023-01-15 v3.1.10 (3.1.10)
+\pgffor@iter=\dimen264
+\pgffor@skip=\dimen265
+\pgffor@stack=\toks36
+\pgffor@toks=\toks37
+))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex
+Package: tikz 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers
+.code.tex
+File: pgflibraryplothandlers.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@plot@mark@count=\count326
+\pgfplotmarksize=\dimen266
+)
+\tikz@lastx=\dimen267
+\tikz@lasty=\dimen268
+\tikz@lastxsaved=\dimen269
+\tikz@lastysaved=\dimen270
+\tikz@lastmovetox=\dimen271
+\tikz@lastmovetoy=\dimen272
+\tikzleveldistance=\dimen273
+\tikzsiblingdistance=\dimen274
+\tikz@figbox=\box70
+\tikz@figbox@bg=\box71
+\tikz@tempbox=\box72
+\tikz@tempbox@bg=\box73
+\tikztreelevel=\count327
+\tikznumberofchildren=\count328
+\tikznumberofcurrentchild=\count329
+\tikz@fig@count=\count330
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex
+File: pgfmodulematrix.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfmatrixcurrentrow=\count331
+\pgfmatrixcurrentcolumn=\count332
+\pgf@matrix@numberofcolumns=\count333
+)
+\tikz@expandcount=\count334
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarytopaths.code.tex
+File: tikzlibrarytopaths.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)))
+(/usr/share/texlive/texmf-dist/tex/latex/pgfplots/pgfplots.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplots.revision.tex)
+Package: pgfplots 2021/05/15 v1.18.1 Data Visualization (1.18.1)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplots.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotscore.code.tex
+\t@pgfplots@toka=\toks38
+\t@pgfplots@tokb=\toks39
+\t@pgfplots@tokc=\toks40
+\pgfplots@tmpa=\dimen275
+\c@pgfplots@coordindex=\count335
+\c@pgfplots@scanlineindex=\count336
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/sys/pgfplotssysgeneric.code
+.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/libs/pgfplotslibrary.code.t
+ex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/oldpgfcompatib/pgfplotsoldp
+gfsupp_loader.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryfpu.code.tex
+)
+Package pgfplots: loading complementary utilities for your pgf version...
+\t@pgf@toka=\toks41
+\t@pgf@tokb=\toks42
+\t@pgf@tokc=\toks43
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/oldpgfcompatib/pgfplotsoldp
+gfsupp_pgfutil-common-lists.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/util/pgfplotsutil.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotslists
+tructure.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotslists
+tructureext.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsarray
+.code.tex
+\c@pgfplotsarray@tmp=\count337
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsmatri
+x.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/numtable/pgfplotstableshare
+d.code.tex
+\c@pgfplotstable@counta=\count338
+\t@pgfplotstable@a=\toks44
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsdeque
+.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/util/pgfplotsbinary.code.te
+x
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/util/pgfplotsbinary.data.co
+de.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/util/pgfplotsutil.verb.code
+.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/libs/pgflibrarypgfplots.sur
+fshading.code.tex
+\c@pgfplotslibrarysurf@no=\count339
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/sys/pgflibrarypgfplots.surf
+shading.pgfsys-xetex.def
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/sys/pgflibrarypgfplots.surf
+shading.pgfsys-dvipdfmx.def
+\c@pgfplotslibrarysurf@streamlen=\count340
+))))
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/util/pgfplotscolormap.code.
+tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/util/pgfplotscolor.code.tex
+))
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotsstackedplots.code.t
+ex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotsplothandlers.code.t
+ex
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotsmeshplothandler.cod
+e.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotsmeshplotimage.code.
+tex)))
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplots.scaling.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotscoordprocessing.cod
+e.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplots.errorbars.code.tex
+) (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplots.markers.code.tex
+) (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotsticks.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplots.paths.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarydecorations.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmoduledecorations.cod
+e.tex
+\pgfdecoratedcompleteddistance=\dimen276
+\pgfdecoratedremainingdistance=\dimen277
+\pgfdecoratedinputsegmentcompleteddistance=\dimen278
+\pgfdecoratedinputsegmentremainingdistance=\dimen279
+\pgf@decorate@distancetomove=\dimen280
+\pgf@decorate@repeatstate=\count341
+\pgfdecorationsegmentamplitude=\dimen281
+\pgfdecorationsegmentlength=\dimen282
+)
+\tikz@lib@dec@box=\box74
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarydecorations.pathmorphing.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/decorations/pgflibrary
+decorations.pathmorphing.code.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarydecorations.pathreplacing.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/decorations/pgflibrary
+decorations.pathreplacing.code.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/libs/tikzlibrarypgfplots.co
+ntourlua.code.tex)
+\pgfplots@numplots=\count342
+\pgfplots@xmin@reg=\dimen283
+\pgfplots@xmax@reg=\dimen284
+\pgfplots@ymin@reg=\dimen285
+\pgfplots@ymax@reg=\dimen286
+\pgfplots@zmin@reg=\dimen287
+\pgfplots@zmax@reg=\dimen288
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibraryplotmarks.code.tex
+File: tikzlibraryplotmarks.code.tex 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryplotmarks.co
+de.tex
+File: pgflibraryplotmarks.code.tex 2023-01-15 v3.1.10 (3.1.10)
+))) (/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen289
+\lightrulewidth=\dimen290
+\cmidrulewidth=\dimen291
+\belowrulesep=\dimen292
+\belowbottomsep=\dimen293
+\aboverulesep=\dimen294
+\abovetopsep=\dimen295
+\cmidrulesep=\dimen296
+\cmidrulekern=\dimen297
+\defaultaddspace=\dimen298
+\@cmidla=\count343
+\@cmidlb=\count344
+\@aboverulesep=\dimen299
+\@belowrulesep=\dimen300
+\@thisruleclass=\count345
+\@lastruleclass=\count346
+\@thisrulewidth=\dimen301
+)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/tabularx.sty
+Package: tabularx 2020/01/15 v2.11c `tabularx' package (DPC)
+\TX@col@width=\dimen302
+\TX@old@table=\dimen303
+\TX@old@col=\dimen304
+\TX@target=\dimen305
+\TX@delta=\dimen306
+\TX@cols=\count347
+\TX@ftn=\toks45
+)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/longtable.sty
+Package: longtable 2021-09-01 v4.17 Multi-page Table package (DPC)
+\LTleft=\skip71
+\LTright=\skip72
+\LTpre=\skip73
+\LTpost=\skip74
+\LTchunksize=\count348
+\LTcapwidth=\dimen307
+\LT@head=\box75
+\LT@firsthead=\box76
+\LT@foot=\box77
+\LT@lastfoot=\box78
+\LT@gbox=\box79
+\LT@cols=\count349
+\LT@rows=\count350
+\c@LT@tables=\count351
+\c@LT@chunks=\count352
+\LT@p@ftn=\toks46
+)
+(/usr/share/texlive/texmf-dist/tex/latex/multirow/multirow.sty
+Package: multirow 2021/03/15 v2.8 Span multiple rows of a table
+\multirow@colwidth=\skip75
+\multirow@cntb=\count353
+\multirow@dima=\skip76
+\bigstrutjot=\dimen308
+)
+(/usr/share/texlive/texmf-dist/tex/latex/makecell/makecell.sty
+Package: makecell 2009/08/03 V0.1e Managing of Tab Column Heads and Cells
+\rotheadsize=\dimen309
+\c@nlinenum=\count354
+\TeXr@lab=\toks47
+)
+(/usr/share/texlive/texmf-dist/tex/latex/enumitem/enumitem.sty
+Package: enumitem 2019/06/20 v3.9 Customized lists
+\labelindent=\skip77
+\enit@outerparindent=\dimen310
+\enit@toks=\toks48
+\enit@inbox=\box80
+\enit@count@id=\count355
+\enitdp@description=\count356
+)
+(/usr/share/texlive/texmf-dist/tex/latex/float/float.sty
+Package: float 2001/11/08 v1.3d Float enhancements (AL)
+\c@float@type=\count357
+\float@exts=\toks49
+\float@box=\box81
+\@float@everytoks=\toks50
+\@floatcapt=\box82
+)
+(/usr/share/texlive/texmf-dist/tex/latex/caption/caption.sty
+Package: caption 2022/03/01 v3.6b Customizing captions (AR)
+
+(/usr/share/texlive/texmf-dist/tex/latex/caption/caption3.sty
+Package: caption3 2022/03/17 v2.3b caption3 kernel (AR)
+\caption@tempdima=\dimen311
+\captionmargin=\dimen312
+\caption@leftmargin=\dimen313
+\caption@rightmargin=\dimen314
+\caption@width=\dimen315
+\caption@indent=\dimen316
+\caption@parindent=\dimen317
+\caption@hangindent=\dimen318
+Package caption Info: Standard document class detected.
+)
+\c@caption@flags=\count358
+\c@continuedfloat=\count359
+Package caption Info: float package is loaded.
+Package caption Info: longtable package is loaded.
+
+(/usr/share/texlive/texmf-dist/tex/latex/caption/ltcaption.sty
+Package: ltcaption 2021/01/08 v1.4c longtable captions (AR)
+))
+(/usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcolorbox.sty
+Package: tcolorbox 2022/06/24 version 5.1.1 text color boxes
+
+(/usr/share/texlive/texmf-dist/tex/latex/tools/verbatim.sty
+Package: verbatim 2022-07-02 v1.5u LaTeX2e package for verbatim enhancements
+\every@verbatim=\toks51
+\verbatim@line=\toks52
+\verbatim@in@stream=\read4
+)
+(/usr/share/texlive/texmf-dist/tex/latex/environ/environ.sty
+Package: environ 2014/05/04 v0.3 A new way to define environments
+
+(/usr/share/texlive/texmf-dist/tex/latex/trimspaces/trimspaces.sty
+Package: trimspaces 2009/09/17 v1.1 Trim spaces around a token list
+))
+\tcb@titlebox=\box83
+\tcb@upperbox=\box84
+\tcb@lowerbox=\box85
+\tcb@phantombox=\box86
+\c@tcbbreakpart=\count360
+\c@tcblayer=\count361
+\c@tcolorbox@number=\count362
+\tcb@temp=\box87
+\tcb@temp=\box88
+\tcb@temp=\box89
+\tcb@temp=\box90
+)
+(/usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcbskins.code.tex
+Library (tcolorbox): 'tcbskins.code.tex' version '5.1.1'
+\tcb@waterbox=\box91
+(/usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcbskinsjigsaw.code.tex
+Library (tcolorbox): 'tcbskinsjigsaw.code.tex' version '5.1.1'
+)) (/usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcbbreakable.code.tex
+Library (tcolorbox): 'tcbbreakable.code.tex' version '5.1.1'
+(/usr/share/texlive/texmf-dist/tex/latex/pdfcol/pdfcol.sty
+Package: pdfcol 2022-09-21 v1.7 Handle new color stacks for pdfTeX (HO)
+
+(/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
+Package: ltxcmds 2020-05-10 v1.25 LaTeX kernel commands for general use (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty
+Package: iftex 2022/02/03 v1.0f TeX engine tests
+)
+Package pdfcol Info: Interface disabled because of missing PDF mode of pdfTeX.
+)
+Package pdfcol Info: pdfTeX's color stacks are not available.
+\tcb@testbox=\box92
+\tcb@totalupperbox=\box93
+\tcb@totallowerbox=\box94
+)
+(/usr/share/texlive/texmf-dist/tex/latex/fancyhdr/fancyhdr.sty
+Package: fancyhdr 2022/11/09 v4.1 Extensive control of page headers and footers
+
+\f@nch@headwidth=\skip78
+\f@nch@O@elh=\skip79
+\f@nch@O@erh=\skip80
+\f@nch@O@olh=\skip81
+\f@nch@O@orh=\skip82
+\f@nch@O@elf=\skip83
+\f@nch@O@erf=\skip84
+\f@nch@O@olf=\skip85
+\f@nch@O@orf=\skip86
+)
+(/usr/share/texlive/texmf-dist/tex/latex/titlesec/titlesec.sty
+Package: titlesec 2021/07/05 v2.14 Sectioning titles
+\ttl@box=\box95
+\beforetitleunit=\skip87
+\aftertitleunit=\skip88
+\ttl@plus=\dimen319
+\ttl@minus=\dimen320
+\ttl@toksa=\toks53
+\titlewidth=\dimen321
+\titlewidthlast=\dimen322
+\titlewidthfirst=\dimen323
+)
+(/usr/share/texlive/texmf-dist/tex/latex/tocloft/tocloft.sty
+Package: tocloft 2017/08/31 v2.3i parameterised ToC, etc., typesetting
+Package tocloft Info: The document has chapter divisions on input line 51.
+\cftparskip=\skip89
+\cftbeforetoctitleskip=\skip90
+\cftaftertoctitleskip=\skip91
+\cftbeforepartskip=\skip92
+\cftpartnumwidth=\skip93
+\cftpartindent=\skip94
+\cftbeforechapskip=\skip95
+\cftchapindent=\skip96
+\cftchapnumwidth=\skip97
+\cftbeforesecskip=\skip98
+\cftsecindent=\skip99
+\cftsecnumwidth=\skip100
+\cftbeforesubsecskip=\skip101
+\cftsubsecindent=\skip102
+\cftsubsecnumwidth=\skip103
+\cftbeforesubsubsecskip=\skip104
+\cftsubsubsecindent=\skip105
+\cftsubsubsecnumwidth=\skip106
+\cftbeforeparaskip=\skip107
+\cftparaindent=\skip108
+\cftparanumwidth=\skip109
+\cftbeforesubparaskip=\skip110
+\cftsubparaindent=\skip111
+\cftsubparanumwidth=\skip112
+\cftbeforeloftitleskip=\skip113
+\cftafterloftitleskip=\skip114
+\cftbeforefigskip=\skip115
+\cftfigindent=\skip116
+\cftfignumwidth=\skip117
+\c@lofdepth=\count363
+\c@lotdepth=\count364
+\cftbeforelottitleskip=\skip118
+\cftafterlottitleskip=\skip119
+\cftbeforetabskip=\skip120
+\cfttabindent=\skip121
+\cfttabnumwidth=\skip122
+)
+(/usr/share/texlive/texmf-dist/tex/latex/pdfpages/pdfpages.sty
+Package: pdfpages 2022/12/19 v0.5x Insert pages of external PDF documents (AM)
+
+(/usr/share/texlive/texmf-dist/tex/latex/base/ifthen.sty
+Package: ifthen 2022/04/13 v1.1d Standard LaTeX ifthen package (DPC)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/calc.sty
+Package: calc 2017/05/25 v4.3 Infix arithmetic (KKT,FJ)
+\calc@Acount=\count365
+\calc@Bcount=\count366
+\calc@Adimen=\dimen324
+\calc@Bdimen=\dimen325
+\calc@Askip=\skip123
+\calc@Bskip=\skip124
+LaTeX Info: Redefining \setlength on input line 80.
+LaTeX Info: Redefining \addtolength on input line 81.
+\calc@Ccount=\count367
+\calc@Cskip=\skip125
+)
+(/usr/share/texlive/texmf-dist/tex/latex/eso-pic/eso-pic.sty
+Package: eso-pic 2020/10/14 v3.0a eso-pic (RN)
+\ESO@tempdima=\dimen326
+\ESO@tempdimb=\dimen327
+)
+\AM@pagewidth=\dimen328
+\AM@pageheight=\dimen329
+\AM@fboxrule=\dimen330
+
+(/usr/share/texlive/texmf-dist/tex/latex/pdfpages/ppxetex.def
+File: ppxetex.def 2022/12/19 v0.5x Pdfpages driver for XeTeX (AM)
+)
+\pdfpages@includegraphics@status=\count368
+\AM@pagebox=\box96
+\AM@global@opts=\toks54
+\AM@pagecnt=\count369
+\AM@toc@title=\toks55
+\AM@lof@heading=\toks56
+\c@AM@survey=\count370
+\AM@templatesizebox=\box97
+)
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty
+\Urlmuskip=\muskip18
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/seqsplit/seqsplit.sty
+Package: seqsplit 2006/08/07 v0.1 Splitting long sequences (DNA, RNA, proteins,
+ etc.) 
+)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+Package: hyperref 2022-11-13 v7.00u Hypertext links for LaTeX
+
+(/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode not found.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/letltxmacro/letltxmacro.sty
+Package: letltxmacro 2019/12/03 v1.6 Let assignment for LaTeX macros (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/auxhook/auxhook.sty
+Package: auxhook 2019-12-17 v1.6 Hooks for auxiliary files (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+Package: nameref 2022-05-17 v2.50 Cross-referencing by name of section
+
+(/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
+
+(/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
+))
+\c@section@level=\count371
+)
+\@linkdim=\dimen331
+\Hy@linkcounter=\count372
+\Hy@pagecounter=\count373
+
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def
+File: pd1enc.def 2022-11-13 v7.00u Hyperref: PDFDocEncoding definition (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/etexcmds/etexcmds.sty
+Package: etexcmds 2019/12/15 v1.7 Avoid name clashes with e-TeX commands (HO)
+)
+\Hy@SavedSpaceFactor=\count374
+
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def
+File: puenc.def 2022-11-13 v7.00u Hyperref: PDF Unicode definition (HO)
+)
+Package hyperref Info: Hyper figures OFF on input line 4162.
+Package hyperref Info: Link nesting OFF on input line 4167.
+Package hyperref Info: Hyper index ON on input line 4170.
+Package hyperref Info: Plain pages OFF on input line 4177.
+Package hyperref Info: Backreferencing OFF on input line 4182.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4410.
+\c@Hy@tempcnt=\count375
+LaTeX Info: Redefining \url on input line 4748.
+\XeTeXLinkMargin=\dimen332
+
+(/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+
+(/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
+)
+))
+\Fld@menulength=\count376
+\Field@Width=\dimen333
+\Fld@charsize=\dimen334
+Package hyperref Info: Hyper figures OFF on input line 6027.
+Package hyperref Info: Link nesting OFF on input line 6032.
+Package hyperref Info: Hyper index ON on input line 6035.
+Package hyperref Info: backreferencing OFF on input line 6042.
+Package hyperref Info: Link coloring OFF on input line 6047.
+Package hyperref Info: Link coloring with OCG OFF on input line 6052.
+Package hyperref Info: PDF/A mode OFF on input line 6057.
+
+(/usr/share/texlive/texmf-dist/tex/latex/base/atbegshi-ltx.sty
+Package: atbegshi-ltx 2021/01/10 v1.0c Emulation of the original atbegshi
+package with kernel methods
+)
+\Hy@abspage=\count377
+\c@Item=\count378
+\c@Hfootnote=\count379
+)
+Package hyperref Info: Driver (autodetected): hxetex.
+
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hxetex.def
+File: hxetex.def 2022-11-13 v7.00u Hyperref driver for XeTeX
+
+(/usr/share/texlive/texmf-dist/tex/generic/stringenc/stringenc.sty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
+)
+)
+\pdfm@box=\box98
+\c@Hy@AnnotLevel=\count380
+\HyField@AnnotCount=\count381
+\Fld@listcount=\count382
+\c@bookmark@seq@number=\count383
+
+(/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+Package: rerunfilecheck 2022-07-10 v1.10 Rerun checks for auxiliary files (HO)
+
+(/usr/share/texlive/texmf-dist/tex/latex/base/atveryend-ltx.sty
+Package: atveryend-ltx 2020/08/19 v1.0a Emulation of the original atveryend pac
+kage
+with kernel methods
+)
+(/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
+)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
+85.
+)
+\Hy@SectionHShift=\skip126
+)
+(/usr/share/texlive/texmf-dist/tex/latex/base/makeidx.sty
+Package: makeidx 2021/10/04 v1.0m Standard LaTeX package
+)
+(/usr/share/texlive/texmf-dist/tex/generic/babel/babel.sty
+Package: babel 2022/12/26 3.84 The Babel package
+\babel@savecnt=\count384
+\U@D=\dimen335
+\l@unhyphenated=\language8
+
+(/usr/share/texlive/texmf-dist/tex/generic/babel/xebabel.def)
+\bbl@readstream=\read5
+\bbl@dirlevel=\count385
+
+(/usr/share/texlive/texmf-dist/tex/generic/babel-english/english.ldf
+Language: english 2017/06/06 v3.3r English support from the babel system
+Package babel Info: Hyphen rules for 'british' set to \l@english
+(babel)             (\language0). Reported on input line 82.
+Package babel Info: Hyphen rules for 'UKenglish' set to \l@english
+(babel)             (\language0). Reported on input line 83.
+Package babel Info: Hyphen rules for 'canadian' set to \l@english
+(babel)             (\language0). Reported on input line 102.
+Package babel Info: Hyphen rules for 'australian' set to \l@english
+(babel)             (\language0). Reported on input line 105.
+Package babel Info: Hyphen rules for 'newzealand' set to \l@english
+(babel)             (\language0). Reported on input line 108.
+))
+(/usr/share/texlive/texmf-dist/tex/generic/babel/locale/en/babel-english.tex
+Package babel Info: Importing font and identification data for english
+(babel)             from babel-en.ini. Reported on input line 11.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+Package: geometry 2020/01/02 v5.9 Page Geometry
+
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty
+Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
+)
+\Gm@cnth=\count386
+\Gm@cntv=\count387
+\c@Gm@tempcnt=\count388
+\Gm@bindingoffset=\dimen336
+\Gm@wd@mp=\dimen337
+\Gm@odd@mp=\dimen338
+\Gm@even@mp=\dimen339
+\Gm@layoutwidth=\dimen340
+\Gm@layoutheight=\dimen341
+\Gm@layouthoffset=\dimen342
+\Gm@layoutvoffset=\dimen343
+\Gm@dimlist=\toks57
+)
+Package hyperref Info: Option `colorlinks' set `true' on input line 410.
+Package hyperref Info: Option `bookmarksnumbered' set `true' on input line 410.
+
+Package hyperref Info: Option `bookmarksopen' set `true' on input line 410.
+\@indexfile=\write5
+\openout5 = `main.idx'.
+
+
+Writing index file main.idx
+(./generated.tex)) (./main.aux)
+\openout1 = `main.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 17.
+LaTeX Font Info:    ... okay on input line 17.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 17.
+LaTeX Font Info:    ... okay on input line 17.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 17.
+LaTeX Font Info:    ... okay on input line 17.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 17.
+LaTeX Font Info:    ... okay on input line 17.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 17.
+LaTeX Font Info:    ... okay on input line 17.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 17.
+LaTeX Font Info:    ... okay on input line 17.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 17.
+LaTeX Font Info:    ... okay on input line 17.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 17.
+LaTeX Font Info:    ... okay on input line 17.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 17.
+LaTeX Font Info:    ... okay on input line 17.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 17.
+LaTeX Font Info:    ... okay on input line 17.
+LaTeX Info: Redefining \microtypecontext on input line 17.
+Package microtype Info: Applying patch `item' on input line 17.
+Package microtype Info: Applying patch `toc' on input line 17.
+Package microtype Info: Applying patch `eqnum' on input line 17.
+Package microtype Info: Applying patch `footnote' on input line 17.
+Package microtype Info: No character protrusion.
+Package microtype Info: No adjustment of tracking.
+Package microtype Info: No adjustment of spacing.
+Package microtype Info: No adjustment of kerning.
+
+Package pgfplots notification 'compat/show suggested version=true': document ha
+s been generated with the most recent feature set (\pgfplotsset{compat=1.18}).
+
+Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: hyperref package is loaded.
+Package caption Info: End \AtBeginDocument code.
+(/usr/share/texlive/texmf-dist/tex/latex/pdflscape/pdflscape.sty
+Package: pdflscape 2022-10-27 v0.13 Display of landscape pages in PDF
+
+(/usr/share/texlive/texmf-dist/tex/latex/pdflscape/pdflscape-nometadata.sty
+Package: pdflscape-nometadata 2022-10-28 v0.13 Display of landscape pages in PD
+F (HO)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/lscape.sty
+Package: lscape 2020/05/28 v3.02 Landscape Pages (DPC)
+)
+Package pdflscape Info: Auto-detected driver: dvipdfm (xetex) on input line 98.
+
+))
+Package hyperref Info: Link coloring ON on input line 17.
+ (./main.out)
+(./main.out)
+\@outlinefile=\write6
+\openout6 = `main.out'.
+
+
+*geometry* driver: auto-detecting
+*geometry* detected driver: xetex
+*geometry* verbose mode - [ preamble ] result:
+* driver: xetex
+* paper: custom
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: twoside 
+* h-part:(L,W,R)=(57.81621pt, 332.44136pt, 43.36243pt)
+* v-part:(T,H,B)=(59.26192pt, 534.79758pt, 56.3705pt)
+* \paperwidth=433.62pt
+* \paperheight=650.43pt
+* \textwidth=332.44136pt
+* \textheight=534.79758pt
+* \oddsidemargin=-14.45378pt
+* \evensidemargin=-28.90756pt
+* \topmargin=-43.00807pt
+* \headheight=14.0pt
+* \headsep=16.0pt
+* \topskip=11.0pt
+* \footskip=28.0pt
+* \marginparwidth=116.0pt
+* \marginparsep=7.0pt
+* \columnsep=10.0pt
+* \skip\footins=10.0pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidetrue
+* \@mparswitchtrue
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+File: ../figures/cover_front.pdf Graphic file (type pdf)
+<use ../figures/cover_front.pdf>
+[1
+
+] (./frontmatter.tex [1
+
+] [2
+
+
+]
+Underfull \hbox (badness 10000) in paragraph at lines 68--72
+[]\TU/Outfit(0)/m/n/10.95 Licence. This work is published under the Apache Li-
+ []
+
+
+Underfull \hbox (badness 5345) in paragraph at lines 68--72
+\TU/Outfit(0)/m/n/10.95 cense, Version 2.0. The complete licence text is availa
+ble at
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 68--72
+\TU/Outfit(0)/m/n/10.95 apache.org/licenses/LICENSE-2.0. The book may be copied
+,
+ []
+
+
+Underfull \hbox (badness 7099) in paragraph at lines 68--72
+\TU/Outfit(0)/m/n/10.95 modified and redistributed, including for commercial pu
+rposes,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 80--82
+[]\TU/Outfit(0)/m/n/10.95 Source code. The sources of this book, the build scri
+pts,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 80--82
+\TU/Outfit(0)/m/n/10.95 the research ledger and the figures are published at
+ []
+
+[3
+
+
+] [4] [5
+
+
+] [6
+
+
+] [7
+
+
+] (./main.toc
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(1)/m/n' will be
+(Font)              scaled to size 7.884pt on input line 2.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(1)/m/n' will be
+(Font)              scaled to size 6.351pt on input line 2.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(2)/m/n' will be
+(Font)              scaled to size 10.95116pt on input line 2.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(2)/m/n' will be
+(Font)              scaled to size 7.88484pt on input line 2.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(2)/m/n' will be
+(Font)              scaled to size 6.35167pt on input line 2.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(3)/m/n' will be
+(Font)              scaled to size 10.94882pt on input line 2.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(3)/m/n' will be
+(Font)              scaled to size 7.88315pt on input line 2.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(3)/m/n' will be
+(Font)              scaled to size 6.35031pt on input line 2.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(1)/b/n' will be
+(Font)              scaled to size 10.95pt on input line 2.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(1)/b/n' will be
+(Font)              scaled to size 7.884pt on input line 2.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(1)/b/n' will be
+(Font)              scaled to size 6.351pt on input line 2.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(2)/b/n' will be
+(Font)              scaled to size 10.95116pt on input line 2.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(2)/b/n' will be
+(Font)              scaled to size 7.88484pt on input line 2.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(2)/b/n' will be
+(Font)              scaled to size 6.35167pt on input line 2.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(3)/b/n' will be
+(Font)              scaled to size 10.94882pt on input line 2.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(3)/b/n' will be
+(Font)              scaled to size 7.88315pt on input line 2.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(3)/b/n' will be
+(Font)              scaled to size 6.35031pt on input line 2.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(1)/m/n' will be
+(Font)              scaled to size 12.0pt on input line 4.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(1)/m/n' will be
+(Font)              scaled to size 8.0pt on input line 4.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(1)/m/n' will be
+(Font)              scaled to size 6.0pt on input line 4.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(2)/m/n' will be
+(Font)              scaled to size 12.00128pt on input line 4.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(2)/m/n' will be
+(Font)              scaled to size 8.00085pt on input line 4.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(2)/m/n' will be
+(Font)              scaled to size 6.00064pt on input line 4.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(3)/m/n' will be
+(Font)              scaled to size 11.99872pt on input line 4.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(3)/m/n' will be
+(Font)              scaled to size 7.99915pt on input line 4.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(3)/m/n' will be
+(Font)              scaled to size 5.99936pt on input line 4.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(1)/b/n' will be
+(Font)              scaled to size 12.0pt on input line 4.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(1)/b/n' will be
+(Font)              scaled to size 8.0pt on input line 4.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(1)/b/n' will be
+(Font)              scaled to size 6.0pt on input line 4.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(2)/b/n' will be
+(Font)              scaled to size 12.00128pt on input line 4.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(2)/b/n' will be
+(Font)              scaled to size 8.00085pt on input line 4.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(2)/b/n' will be
+(Font)              scaled to size 6.00064pt on input line 4.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(3)/b/n' will be
+(Font)              scaled to size 11.99872pt on input line 4.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(3)/b/n' will be
+(Font)              scaled to size 7.99915pt on input line 4.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(3)/b/n' will be
+(Font)              scaled to size 5.99936pt on input line 4.
+ [8
+
+
+] [9]
+Underfull \hbox (badness 1412) in paragraph at lines 58--58
+ [][] [][][][]\TU/Outfit(0)/m/n/10.95 The web: half-migrated key exchange, unmi
+grated 
+ []
+
+[10] [11])
+\tf@toc=\write7
+\openout7 = `main.toc'.
+
+ [12] (./main.lof
+Underfull \hbox (badness 1460) in paragraph at lines 5--5
+ \TU/Outfit(0)/m/n/10.95 are not measurements of machines; each is a cost 
+ []
+
+
+Underfull \hbox (badness 1072) in paragraph at lines 5--5
+ \TU/Outfit(0)/m/n/10.95 sumes a physical error rate of $[][][]$ and a differen
+t 
+ []
+
+
+Underfull \hbox (badness 4608) in paragraph at lines 10--10
+ [][] [][][]\TU/Outfit(0)/m/n/10.95 The challenge record, with the two 2026 rec
+ords 
+ []
+
+[13
+
+
+]
+Underfull \hbox (badness 1406) in paragraph at lines 14--14
+ [][] [][][]\TU/Outfit(0)/m/n/10.95 The formalisation, from the papers to the c
+hecker. 
+ []
+
+
+Underfull \hbox (badness 1383) in paragraph at lines 16--16
+ \TU/Outfit(0)/m/n/10.95 shared with outside reviewers and the government; 
+ []
+
+
+Underfull \hbox (badness 1142) in paragraph at lines 19--19
+ \TU/Outfit(0)/m/n/10.95 sured, and the operational-technology estate is the 
+ []
+
+[14])
+\tf@lof=\write8
+\openout8 = `main.lof'.
+
+ [15] (./main.lot [16
+
+
+]
+Underfull \hbox (badness 1281) in paragraph at lines 17--17
+ [][] [][][]\TU/Outfit(0)/m/n/10.95 What the formalisation contains, in the rep
+ository’s 
+ []
+
+
+Underfull \hbox (badness 3219) in paragraph at lines 19--19
+ [][] [][][]\TU/Outfit(0)/m/n/10.95 The Cryptography Incident Review Group’s re
+com- 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 27--27
+ [][] [][][]\TU/Outfit(0)/m/n/10.95 Forescout and Vedere Labs, June 2026. The 
+ []
+
+[17] [18])
+\tf@lot=\write9
+\openout9 = `main.lot'.
+
+ [19]
+Underfull \hbox (badness 1286) in paragraph at lines 232--241
+\TU/Outfit(0)/m/n/10.95 instruction with its own definitions of \TU/Outfit(0)/m
+/it/10.95 deprecated \TU/Outfit(0)/m/n/10.95 and \TU/Outfit(0)/m/it/10.95 disal
+lowed\TU/Outfit(0)/m/n/10.95 ;
+ []
+
+[20
+
+
+]
+Underfull \hbox (badness 2401) in paragraph at lines 251--256
+\TU/Outfit(0)/m/n/10.95 ment is that the physical-qubit estimate for breaking R
+SA-2048
+ []
+
+[21]) (./body.tex [22
+
+] (./chapters/ch01.tex [1
+
+]
+Chapter 1.
+
+Underfull \hbox (badness 1189) in paragraph at lines 13--18
+\TU/Outfit(0)/m/n/10.95 quantum threat has been discussed for twenty years has 
+been a
+ []
+
+
+Underfull \hbox (badness 2359) in paragraph at lines 43--44
+[]\TU/Outfit(0)/b/n/10.95 Five clocks run against an organisation’s keys. The
+ []
+
+[2
+
+] [3]
+File: ../figures/fig_clocks.pdf Graphic file (type pdf)
+<use ../figures/fig_clocks.pdf>
+ [4] [5]) (./chapters/ch02.tex [6]
+Chapter 2.
+
+Underfull \hbox (badness 5622) in paragraph at lines 52--52
+[]|\TU/Outfit(0)/b/n/10 What it assumes, and what
+ []
+
+
+Underfull \hbox (badness 1173) in paragraph at lines 52--52
+[]|\TU/Outfit(0)/m/n/10 Eight hours of factoring time.
+ []
+
+
+Underfull \hbox (badness 2277) in paragraph at lines 52--52
+\TU/Outfit(0)/m/n/10 The number that anchored a
+ []
+
+
+Underfull \hbox (badness 5260) in paragraph at lines 52--52
+\TU/Outfit(0)/m/n/10 grid, a uniform 0.1 per cent
+ []
+
+
+Underfull \hbox (badness 1158) in paragraph at lines 52--52
+\TU/Outfit(0)/m/n/10 surface-code cycle, a ten mi-
+ []
+
+
+Underfull \hbox (badness 3690) in paragraph at lines 52--52
+[]|\TU/Outfit(0)/m/n/10 Webster and col-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 52--52
+[]|\TU/Outfit(0)/m/n/10 The Pinnacle architecture,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 52--52
+\TU/Outfit(0)/m/n/10 using quantum low-density
+ []
+
+
+Underfull \hbox (badness 5036) in paragraph at lines 52--52
+\TU/Outfit(0)/m/n/10 the surface code. A physi-
+ []
+
+
+Underfull \hbox (badness 2103) in paragraph at lines 52--52
+\TU/Outfit(0)/m/n/10 cal error rate of $[][][]$, a one
+ []
+
+
+Underfull \hbox (badness 3930) in paragraph at lines 52--52
+\TU/Outfit(0)/m/n/10 microsecond cycle and a ten
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 52--52
+\TU/Outfit(0)/m/n/10 microsecond reaction time.
+ []
+
+
+Underfull \hbox (badness 7963) in paragraph at lines 52--52
+\TU/Outfit(0)/m/n/10 of magnitude fewer physical
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 52--52
+\TU/Outfit(0)/m/n/10 qubits ”than has previously
+ []
+
+[7
+
+] [8]
+File: ../figures/fig_records.pdf Graphic file (type pdf)
+<use ../figures/fig_records.pdf>
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(1)/m/n' will be
+(Font)              scaled to size 9.0pt on input line 124.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(2)/m/n' will be
+(Font)              scaled to size 9.00096pt on input line 124.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(3)/m/n' will be
+(Font)              scaled to size 8.99904pt on input line 124.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(1)/b/n' will be
+(Font)              scaled to size 9.0pt on input line 124.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(2)/b/n' will be
+(Font)              scaled to size 9.00096pt on input line 124.
+LaTeX Font Info:    Font shape `TU/FiraMath-Regular.otf(3)/b/n' will be
+(Font)              scaled to size 8.99904pt on input line 124.
+File: ../figures/fig_logical.pdf Graphic file (type pdf)
+<use ../figures/fig_logical.pdf>
+ [9]
+Underfull \hbox (badness 10000) in paragraph at lines 181--181
+[]|\TU/Outfit(0)/m/n/10 Physical qubits
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 181--181
+[]|\TU/Outfit(0)/m/n/10 Logical qubits
+ []
+
+
+Underfull \hbox (badness 7522) in paragraph at lines 181--181
+[]|\TU/Outfit(0)/m/n/10 Logical qubits that
+ []
+
+[10] [11]) (./chapters/ch03.tex [12]
+Chapter 3.
+
+Underfull \hbox (badness 10000) in paragraph at lines 33--33
+[]|\TU/Outfit(0)/m/n/10 RSA key trans-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 33--33
+\TU/Outfit(0)/m/n/10 port, finite-field
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 33--33
+\TU/Outfit(0)/m/n/10 and elliptic-curve
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 33--33
+[]|\TU/Outfit(0)/m/n/10 ML-KEM[]-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 33--33
+\TU/Outfit(0)/m/n/10 512, 768,
+ []
+
+
+Underfull \hbox (badness 4242) in paragraph at lines 33--33
+[]|\TU/Outfit(0)/m/n/10 Key establishment.
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 33--33
+\TU/Outfit(0)/m/n/10 The encapsulation
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 33--33
+\TU/Outfit(0)/m/n/10 mechanism, with
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 33--33
+\TU/Outfit(0)/m/n/10 implicit rejection[],
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 33--33
+[]|\TU/Outfit(0)/m/n/10 RSA and ECDSA
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 33--33
+[]|\TU/Outfit(0)/m/n/10 ML-DSA[]-44,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 33--33
+[]|\TU/Outfit(0)/m/n/10 Signatures. The
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 33--33
+\TU/Outfit(0)/m/n/10 is fast enough to
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 33--33
+\TU/Outfit(0)/m/n/10 use everywhere a
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 33--33
+[]|\TU/Outfit(0)/m/n/10 RSA and ECDSA
+ []
+
+
+Underfull \hbox (badness 5050) in paragraph at lines 33--33
+\TU/Outfit(0)/m/n/10 signatures, where
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 33--33
+\TU/Outfit(0)/m/n/10 the lifetime out-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 33--33
+[]|\TU/Outfit(0)/m/n/10 SLH-DSA[],
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 33--33
+\TU/Outfit(0)/m/n/10 twelve pa-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 33--33
+[]|\TU/Outfit(0)/m/n/10 Signatures whose
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 33--33
+\TU/Outfit(0)/m/n/10 security reduces
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 33--33
+\TU/Outfit(0)/m/n/10 to hash preimage
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 33--33
+\TU/Outfit(0)/m/n/10 resistance rather
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 33--33
+\TU/Outfit(0)/m/n/10 than to a lattice
+ []
+
+[13
+
+]
+Underfull \hbox (badness 10000) in paragraph at lines 77--77
+[]|\TU/Outfit(0)/m/n/10 The algorithm, key length, parameter set or
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 77--77
+[]|\TU/Outfit(0)/m/n/10 The algorithm may only be used to process
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 108--108
+[]|\TU/Outfit(0)/b/n/10 Notes from the
+ []
+
+[14]
+File: ../figures/fig_nist.pdf Graphic file (type pdf)
+<use ../figures/fig_nist.pdf>
+ [15]
+Underfull \hbox (badness 1681) in paragraph at lines 193--193
+\TU/Outfit(0)/m/n/10 groups for TLS 1.3, combining ML-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 193--193
+[]|\TU/Outfit(0)/m/n/10 November
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 193--193
+[]|\TU/Outfit(0)/m/n/10 Composite ML-DSA for Internet
+ []
+
+
+Underfull \hbox (badness 1082) in paragraph at lines 193--193
+\TU/Outfit(0)/m/n/10 ture and be verified under a policy
+ []
+
+[16] [17]) (./chapters/ch04.tex [18]
+Chapter 4.
+
+Underfull \hbox (badness 10000) in paragraph at lines 39--39
+[]|\TU/Outfit(0)/m/n/10 28 February
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 39--39
+[]|\TU/Outfit(0)/m/n/10 Boudot, Gaudry,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 39--39
+\TU/Outfit(0)/m/n/10 Guillevic,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 39--39
+\TU/Outfit(0)/m/n/10 and Zimmer-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 39--39
+[]|\TU/Outfit(0)/m/n/10 3 September
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 39--39
+[]|\TU/Outfit(0)/m/n/10 19 September
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 39--39
+[]|\TU/Outfit(0)/m/n/10 12 November
+ []
+
+[19
+
+]
+File: ../figures/fig_rsa_ladder.pdf Graphic file (type pdf)
+<use ../figures/fig_rsa_ladder.pdf>
+ [20]
+Underfull \hbox (badness 4713) in paragraph at lines 164--164
+[]|\TU/Outfit(0)/m/n/10 Certificates on internal
+ []
+
+
+Underfull \hbox (badness 4686) in paragraph at lines 164--164
+[]|\TU/Outfit(0)/m/n/10 Anything that depends
+ []
+
+
+Underfull \hbox (badness 1715) in paragraph at lines 164--164
+\TU/Outfit(0)/m/n/10 on the general number
+ []
+
+[21] [22]
+Underfull \hbox (badness 2142) in paragraph at lines 185--189
+[]\TU/Outfit(0)/b/n/10 “AI broke RSA.” \TU/Outfit(0)/m/n/10 RSA-2048 remains un
+factored. The primary
+ []
+
+
+Underfull \hbox (badness 1048) in paragraph at lines 206--208
+[]\TU/Outfit(0)/m/n/10 The contribution was a GPU port and an orchestration: 2,
+048
+ []
+
+) (./chapters/ch05.tex [23]
+Chapter 5.
+
+Underfull \hbox (badness 10000) in paragraph at lines 49--49
+[]|\TU/Outfit(0)/m/it/10 Galactic quasi-polynomial
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 49--49
+[]|\TU/Outfit(0)/m/n/10 Quantum algorithms in quasi-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 49--49
+\TU/Outfit(0)/m/n/10 polynomial time for several
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 49--49
+\TU/Outfit(0)/m/n/10 shortest independent vectors,
+ []
+
+
+Underfull \hbox (badness 3954) in paragraph at lines 49--49
+\TU/Outfit(0)/m/n/10 closest vector in module lattices
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 49--49
+\TU/Outfit(0)/m/n/10 of polylogarithmic rank over
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 49--49
+\TU/Outfit(0)/m/n/10 power-of-two cyclotomic rings,
+ []
+
+
+Underfull \hbox (badness 2393) in paragraph at lines 49--49
+\TU/Outfit(0)/m/n/10 and random instances of search
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 49--49
+[]|\TU/Outfit(0)/m/it/10 Approximate search SVP
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 49--49
+\TU/Outfit(0)/m/it/10 reduces to SIS and SIVP
+ []
+
+
+Underfull \hbox (badness 1817) in paragraph at lines 49--49
+\TU/Outfit(0)/m/n/10 that finding short vectors in one
+ []
+
+
+Underfull \hbox (badness 1527) in paragraph at lines 49--49
+\TU/Outfit(0)/m/n/10 other, which raises confidence in
+ []
+
+
+Underfull \hbox (badness 2285) in paragraph at lines 49--49
+[]|\TU/Outfit(0)/m/n/10 The dual attack has a converse,
+ []
+
+
+Underfull \hbox (badness 1092) in paragraph at lines 49--49
+\TU/Outfit(0)/m/n/10 and at small noise rates the two
+ []
+
+
+Underfull \hbox (badness 2635) in paragraph at lines 49--49
+\TU/Outfit(0)/m/n/10 problems are quantumly equiva-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 49--49
+[]|\TU/Outfit(0)/m/it/10 Public-key encryption from
+ []
+
+
+Underfull \hbox (badness 5260) in paragraph at lines 49--49
+\TU/Outfit(0)/m/it/10 GapSVP within $[][][][]$, classi-
+ []
+
+[24
+
+] [25] [26]
+File: ../figures/fig_galactic.pdf Graphic file (type pdf)
+<use ../figures/fig_galactic.pdf>
+ [27] [28]) (./chapters/ch06.tex [29]
+Chapter 6.
+
+Underfull \hbox (badness 2512) in paragraph at lines 44--44
+[]|\TU/Outfit(1)/m/n/10 132 statements containing the main theo-
+ []
+
+
+Underfull \hbox (badness 1728) in paragraph at lines 44--44
+\TU/Outfit(1)/m/n/10 rems, under their printed numbers in \TU/DejaVuSansMono(0)
+/m/n/10 Pa-
+ []
+
+
+Underfull \hbox (badness 2443) in paragraph at lines 44--44
+[]|\TU/Outfit(1)/m/n/10 63 theorems concerning the definitions of
+ []
+
+
+Underfull \hbox (badness 1137) in paragraph at lines 44--44
+\TU/Outfit(1)/m/n/10 the standard complexity classes — P, BPP,
+ []
+
+
+Underfull \hbox (badness 1275) in paragraph at lines 44--44
+[]|\TU/Outfit(1)/m/n/10 That the lemmas and the executable pro-
+ []
+
+
+Underfull \hbox (badness 1048) in paragraph at lines 57--62
+\TU/Outfit(1)/m/n/9 cited results that the proofs use are formalized as well, w
+ith their
+ []
+
+[30
+
+] [31]
+File: ../figures/fig_lean.pdf Graphic file (type pdf)
+<use ../figures/fig_lean.pdf>
+ [32]
+Underfull \hbox (badness 1742) in paragraph at lines 180--184
+\TU/Outfit(1)/m/n/10 printed ones by logarithmic factors, two remarks are not f
+or-
+ []
+
+[33]) (./chapters/ch07.tex [34]
+Chapter 7.
+
+Underfull \hbox (badness 2277) in paragraph at lines 41--46
+\TU/Outfit(1)/m/n/9 vastly more computation than the best previously known atta
+cks.
+ []
+
+[35
+
+]
+Underfull \hbox (badness 1789) in paragraph at lines 49--57
+[]\TU/Outfit(1)/m/n/9 “The significance of the new attack is \TU/Outfit(0)/m/it
+/9 asymptotic\TU/Outfit(1)/m/n/9 : it says that if
+ []
+
+
+Underfull \hbox (badness 2617) in paragraph at lines 109--109
+[]|\TU/Outfit(1)/m/n/10 Encourage hybrids that combine schemes based on differe
+nt
+ []
+
+[36] [37]
+File: ../figures/fig_assessment.pdf Graphic file (type pdf)
+<use ../figures/fig_assessment.pdf>
+ [38]
+Underfull \hbox (badness 1371) in paragraph at lines 206--210
+[]\TU/Outfit(0)/b/n/10 “The reviewers said it was fine, so there is nothing to 
+worry
+ []
+
+
+Underfull \hbox (badness 1117) in paragraph at lines 231--235
+\TU/Outfit(1)/m/n/10 security level, hybrids over different mathematical founda
+tions,
+ []
+
+[39]) (./chapters/ch08.tex [40]
+Chapter 8.
+[41
+
+] [42] [43]
+Underfull \hbox (badness 1681) in paragraph at lines 204--204
+[]|\TU/Outfit(1)/m/n/10 No lattice scheme
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 204--204
+[]|\TU/Outfit(1)/m/n/10 Ajtai’s reduction
+ []
+
+
+Underfull \hbox (badness 2653) in paragraph at lines 204--204
+[]|\TU/Outfit(1)/m/n/10 Made the assumption a theo-
+ []
+
+
+Underfull \hbox (badness 2103) in paragraph at lines 204--204
+[]|\TU/Outfit(1)/m/n/10 SIKE[] broken clas-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 204--204
+\TU/Outfit(1)/m/n/10 sically in about
+ []
+
+
+Underfull \hbox (badness 1275) in paragraph at lines 204--204
+\TU/Outfit(1)/m/n/10 an hour; Rainbow
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 204--204
+[]|\TU/Outfit(1)/m/n/10 Two candidate families died,
+ []
+
+
+Underfull \hbox (badness 1571) in paragraph at lines 204--204
+[]|\TU/Outfit(1)/m/n/10 Three standards, one of them
+ []
+
+
+Underfull \hbox (badness 1648) in paragraph at lines 204--204
+\TU/Outfit(1)/m/n/10 (SLH-DSA[]) on foundations en-
+ []
+
+
+Underfull \hbox (badness 2401) in paragraph at lines 204--204
+[]|\TU/Outfit(1)/m/n/10 An asymptotic advance in the
+ []
+
+
+Underfull \hbox (badness 4792) in paragraph at lines 254--254
+\TU/Outfit(1)/m/n/10 ment using it is ex-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 254--254
+\TU/Outfit(1)/m/n/10 the parameter set.
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 254--254
+[]|\TU/Outfit(1)/m/n/10 An asymptotic advance
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 254--254
+\TU/Outfit(1)/m/n/10 outside the deployed
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 254--254
+[]|\TU/Outfit(1)/m/n/10 The theory moved.
+ []
+
+
+Underfull \hbox (badness 7238) in paragraph at lines 254--254
+\TU/Outfit(1)/m/n/10 ing, and prefer the
+ []
+
+
+Underfull \hbox (badness 3503) in paragraph at lines 254--254
+\TU/Outfit(1)/m/n/10 conservative param-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 254--254
+\TU/Outfit(1)/m/n/10 eter set where the
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 254--254
+\TU/Outfit(1)/m/n/10 broken in the field,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 254--254
+[]|\TU/Outfit(1)/m/n/10 Patch, and check
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 254--254
+\TU/Outfit(1)/m/n/10 whether the same
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 254--254
+\TU/Outfit(1)/m/n/10 at a smaller scale:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 254--254
+\TU/Outfit(1)/m/n/10 something that was
+ []
+
+
+Underfull \hbox (badness 4144) in paragraph at lines 254--254
+[]|\TU/Outfit(1)/m/n/10 Re-derive the expo-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 254--254
+\TU/Outfit(1)/m/n/10 sure numbers; the
+ []
+
+
+Underfull \hbox (badness 2435) in paragraph at lines 254--254
+\TU/Outfit(1)/m/n/10 model in Chapter [][]13[][]
+ []
+
+[44] [45] [46]) (./chapters/ch09.tex [47] [48]
+Chapter 9.
+
+Underfull \hbox (badness 10000) in paragraph at lines 43--43
+[]|\TU/Outfit(1)/m/n/10 Container images
+ []
+
+
+Underfull \hbox (badness 1466) in paragraph at lines 43--43
+\TU/Outfit(1)/m/n/10 crawl of 12,716,568 reposi-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 43--43
+[]|\TU/Outfit(1)/m/n/10 Measurement study
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 43--43
+\TU/Outfit(1)/m/n/10 of PQ readiness,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 43--43
+[]|\TU/Outfit(1)/m/n/10 Domains on the
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 43--43
+[]|\TU/Outfit(1)/m/n/10 32,011 domains across
+ []
+
+
+Underfull \hbox (badness 4673) in paragraph at lines 43--43
+\TU/Outfit(1)/m/n/10 banking, government, de-
+ []
+
+
+Underfull \hbox (badness 3271) in paragraph at lines 43--43
+\TU/Outfit(1)/m/n/10 fence and cloud, with the
+ []
+
+
+Underfull \hbox (badness 6808) in paragraph at lines 43--43
+\TU/Outfit(1)/m/n/10 and the certificates anal-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 43--43
+[]|\TU/Outfit(1)/m/n/10 Internet-wide and
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 43--43
+\TU/Outfit(1)/m/n/10 scanned, plus enterprise
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 43--43
+\TU/Outfit(1)/m/n/10 network telemetry across
+ []
+
+
+Underfull \hbox (badness 7116) in paragraph at lines 43--43
+\TU/Outfit(1)/m/n/10 IT, IoT, IoMT and opera-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 43--43
+[]|\TU/Outfit(1)/m/n/10 Sectigo, October
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 80--80
+[]|\TU/Outfit(1)/m/n/10 Non-trust-store certificates signed with
+ []
+
+[49
+
+] [50] [51]
+Underfull \hbox (badness 10000) in paragraph at lines 179--179
+[]|\TU/Outfit(1)/m/n/10 Enterprise operational
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 179--179
+[][][] 
+ []
+
+[52]
+File: ../figures/fig_census.pdf Graphic file (type pdf)
+<use ../figures/fig_census.pdf>
+ [53]
+Underfull \hbox (badness 1552) in paragraph at lines 236--238
+[]\TU/Outfit(0)/b/n/10 “Container images are not representative of the enterpri
+se.”
+ []
+
+
+Underfull \hbox (badness 4254) in paragraph at lines 239--243
+[]\TU/Outfit(0)/b/n/10 “Thirty-eight per cent of organisations have assessed th
+eir
+ []
+
+) (./chapters/ch10.tex [54]
+Chapter 10.
+File: ../figures/fig_siggap.pdf Graphic file (type pdf)
+<use ../figures/fig_siggap.pdf>
+
+Underfull \hbox (badness 6510) in paragraph at lines 91--91
+[]|\TU/Outfit(1)/m/n/10 The Certification Authorities’ Forum minutes
+ []
+
+
+Underfull \hbox (badness 2134) in paragraph at lines 91--91
+\TU/Outfit(1)/m/n/10 record Chrome 150 shipping ML-DSA private
+ []
+
+[55
+
+]
+Underfull \hbox (badness 10000) in paragraph at lines 145--145
+[]|\TU/Outfit(0)/b/n/10 Where it
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 145--145
+[]|\TU/Outfit(1)/m/n/10 vs 64 for
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 145--145
+[]|\TU/Outfit(1)/m/n/10 In every
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 145--145
+\TU/Outfit(1)/m/n/10 certifi-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 145--145
+\TU/Outfit(1)/m/n/10 cate and
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 145--145
+\TU/Outfit(1)/m/n/10 every
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 145--145
+\TU/Outfit(1)/m/n/10 hand-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 145--145
+[]|\TU/Outfit(1)/m/n/10 vs 64 for
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 145--145
+[]|\TU/Outfit(1)/m/n/10 In every
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 145--145
+\TU/Outfit(1)/m/n/10 certifi-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 145--145
+\TU/Outfit(1)/m/n/10 cate and
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 145--145
+\TU/Outfit(1)/m/n/10 every
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 145--145
+\TU/Outfit(1)/m/n/10 hand-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 145--145
+[]|\TU/Outfit(1)/m/n/10 SLH-DSA[]-SHA2-128s signa-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 145--145
+[]|\TU/Outfit(1)/m/n/10 Only
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 145--145
+\TU/Outfit(1)/m/n/10 where
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 145--145
+\TU/Outfit(1)/m/n/10 the life-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 145--145
+\TU/Outfit(1)/m/n/10 time
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 145--145
+\TU/Outfit(1)/m/n/10 outlives
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 145--145
+\TU/Outfit(1)/m/n/10 the mi-
+ []
+
+
+Underfull \hbox (badness 1331) in paragraph at lines 145--145
+[]|\TU/Outfit(1)/m/n/10 Once per
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 145--145
+\TU/Outfit(1)/m/n/10 hand-
+ []
+
+[56] [57] [58]
+Underfull \hbox (badness 6252) in paragraph at lines 205--205
+[]|\TU/Outfit(0)/b/n/10 What the certificate
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 205--205
+[]|\TU/Outfit(1)/m/n/10 Public web, customer-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 205--205
+[]|\TU/Outfit(1)/m/n/10 Controlled by the
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 205--205
+\TU/Outfit(1)/m/n/10 CA/Browser Forum
+ []
+
+
+Underfull \hbox (badness 1102) in paragraph at lines 205--205
+\TU/Outfit(1)/m/n/10 is a plan to be ready
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 205--205
+[]|\TU/Outfit(1)/m/n/10 Partner integrations,
+ []
+
+
+Underfull \hbox (badness 1845) in paragraph at lines 205--205
+\TU/Outfit(1)/m/n/10 the certificate is usu-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 205--205
+[]|\TU/Outfit(1)/m/n/10 Entirely under your
+ []
+
+
+Underfull \hbox (badness 2310) in paragraph at lines 205--205
+\TU/Outfit(1)/m/n/10 control, and the cer-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 205--205
+\TU/Outfit(1)/m/n/10 tificate can carry a
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 205--205
+\TU/Outfit(1)/m/n/10 composite signature
+ []
+
+
+Underfull \hbox (badness 4242) in paragraph at lines 205--205
+\TU/Outfit(1)/m/n/10 ferent standard, and
+ []
+
+
+Underfull \hbox (badness 1270) in paragraph at lines 205--205
+\TU/Outfit(1)/m/n/10 the same 30 Novem-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 205--205
+[]|\TU/Outfit(1)/m/n/10 Inventory separately;
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 205--205
+\TU/Outfit(1)/m/n/10 the ”certificate” gap
+ []
+
+
+Underfull \hbox (badness 2970) in paragraph at lines 218--221
+[]\TU/Outfit(0)/b/n/10 “The public web will never have post-quantum certificate
+s.”
+ []
+
+[59] [60]) (./chapters/ch11.tex [61]
+Chapter 11.
+
+Underfull \hbox (badness 10000) in paragraph at lines 65--65
+[]|\TU/Outfit(1)/m/n/10 RFC 10024[] defines three
+ []
+
+
+Underfull \hbox (badness 4505) in paragraph at lines 65--65
+\TU/Outfit(1)/m/n/10 groups. 49.3 per cent of
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 65--65
+\TU/Outfit(1)/m/n/10 32,011 measured domains
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 65--65
+[]|\TU/Outfit(1)/m/n/10 Post-quantum key
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 65--65
+[]|\TU/DejaVuSansMono(0)/m/n/10 s n t r u p 7 6 1 x 2 5 5 1 9 \TU/Outfit(1)/m/n
+/10 has
+ []
+
+
+Underfull \hbox (badness 4108) in paragraph at lines 65--65
+\TU/Outfit(1)/m/n/10 been the OpenSSH default
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 65--65
+[]|\TU/Outfit(1)/m/n/10 Lattice signatures in
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 65--65
+[]|\TU/Outfit(1)/m/n/10 Post-quantum cer-
+ []
+
+
+Underfull \hbox (badness 4556) in paragraph at lines 65--65
+\TU/Outfit(1)/m/n/10 DSA[] private trust anchors;
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 65--65
+\TU/Outfit(1)/m/n/10 the certificate authorities’
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 65--65
+[]|\TU/Outfit(1)/m/n/10 Lattice signatures in
+ []
+
+
+Underfull \hbox (badness 1817) in paragraph at lines 65--65
+[]|\TU/Outfit(1)/m/n/10 ML-DSA-44 is specified for
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 65--65
+\TU/Outfit(1)/m/n/10 DNSSEC, and Merkle Tree
+ []
+
+
+Underfull \hbox (badness 7722) in paragraph at lines 65--65
+\TU/Outfit(1)/m/n/10 Ladders exist to keep the
+ []
+
+
+Underfull \hbox (badness 4096) in paragraph at lines 65--65
+\TU/Outfit(1)/m/n/10 signature sizes bounded at
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 65--65
+[]|\TU/Outfit(1)/m/n/10 A second key-
+ []
+
+
+Underfull \hbox (badness 1478) in paragraph at lines 65--65
+[]|\TU/Outfit(1)/m/n/10 HQC[], code-based, selected
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 65--65
+[]|\TU/Outfit(1)/m/n/10 A second signature
+ []
+
+
+Underfull \hbox (badness 1990) in paragraph at lines 65--65
+[]|\TU/Outfit(1)/m/n/10 FN-DSA is to become FIPS
+ []
+
+
+Underfull \hbox (badness 7099) in paragraph at lines 65--65
+\TU/Outfit(1)/m/n/10 206, and a further round
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 65--65
+[]|\TU/Outfit(1)/m/n/10 Code signing and
+ []
+
+
+Underfull \hbox (badness 4582) in paragraph at lines 65--65
+\TU/Outfit(1)/m/n/10 lifetime of the artefacts is
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 113--113
+[]|\TU/Outfit(0)/b/n/10 What that support
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 113--113
+\TU/Outfit(1)/m/n/10 ML-KEM[], ML-DSA,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 113--113
+\TU/Outfit(1)/m/n/10 Classic McEliece,
+ []
+
+
+Underfull \hbox (badness 7133) in paragraph at lines 113--113
+\TU/Outfit(1)/m/n/10 liboqs, OpenSSL 4.1,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 113--113
+\TU/Outfit(1)/m/n/10 BoringSSL, Bouncy-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 113--113
+\TU/Outfit(1)/m/n/10 Castle, CIRCL and
+ []
+
+
+Underfull \hbox (badness 2035) in paragraph at lines 113--113
+[]|\TU/Outfit(1)/m/n/10 The primitives can be
+ []
+
+
+Underfull \hbox (badness 1810) in paragraph at lines 113--113
+\TU/Outfit(1)/m/n/10 1.3 since RFC 10024;
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 113--113
+\TU/Outfit(1)/m/n/10 post-quantum key
+ []
+
+
+Underfull \hbox (badness 1215) in paragraph at lines 113--113
+[]|\TU/Outfit(1)/m/n/10 Two protocols carry a
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 113--113
+\TU/Outfit(1)/m/n/10 hybrid key exchange
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 113--113
+[]|\TU/Outfit(1)/m/n/10 Algorithm identifiers
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 113--113
+\TU/Outfit(1)/m/n/10 and the composite
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 113--113
+\TU/Outfit(1)/m/n/10 anchors in Chrome
+ []
+
+
+Underfull \hbox (badness 1472) in paragraph at lines 113--113
+\TU/Outfit(1)/m/n/10 150; no broad public
+ []
+
+
+Underfull \hbox (badness 2197) in paragraph at lines 113--113
+\TU/Outfit(1)/m/n/10 trust store as of the
+ []
+
+
+Underfull \hbox (badness 2726) in paragraph at lines 113--113
+\TU/Outfit(1)/m/n/10 about, and only from
+ []
+
+[62
+
+] [63] [64] [65]) (./chapters/ch12.tex [66]
+Chapter 12.
+File: ../figures/fig_hybrid2.pdf Graphic file (type pdf)
+<use ../figures/fig_hybrid2.pdf>
+[67
+
+] [68]
+Underfull \hbox (badness 10000) in paragraph at lines 129--129
+[]|\TU/Outfit(1)/m/n/10 The live channel.
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 129--129
+\TU/Outfit(1)/m/n/10 Quantum resistance
+ []
+
+
+Underfull \hbox (badness 2809) in paragraph at lines 129--129
+\TU/Outfit(1)/m/n/10 comes from the ML-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 129--129
+[]|\TU/Outfit(1)/m/n/10 Long-lived certifi-
+ []
+
+
+Underfull \hbox (badness 2368) in paragraph at lines 129--129
+\TU/Outfit(1)/m/n/10 cates: the root, and
+ []
+
+
+Underfull \hbox (badness 7685) in paragraph at lines 129--129
+\TU/Outfit(1)/m/n/10 on a different mathe-
+ []
+
+
+Underfull \hbox (badness 7397) in paragraph at lines 129--129
+[]|\TU/Outfit(1)/m/n/10 The thing that does
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 129--129
+\TU/Outfit(1)/m/n/10 review group’s third
+ []
+
+[69] [70]
+Underfull \hbox (badness 1117) in paragraph at lines 201--205
+[]\TU/Outfit(0)/b/n/10 “A hybrid protects against a quantum computer.” \TU/Outf
+it(1)/m/n/10 It protects
+ []
+
+) (./chapters/ch13.tex [71]
+Chapter 13.
+
+Underfull \hbox (badness 10000) in paragraph at lines 45--45
+[]|\TU/Outfit(1)/m/n/10 Confidentiality
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 45--45
+[]|\TU/Outfit(1)/m/n/10 Migration dura-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 45--45
+[]|\TU/Outfit(1)/m/n/10 Migration com-
+ []
+
+[72
+
+] [73]
+Underfull \hbox (badness 10000) in alignment at lines 150--150
+[][][][] 
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 185--185
+[][][] 
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 212--212
+[][][][] 
+ []
+
+[74] [75] [76]) (./chapters/ch14.tex [77]
+Chapter 14.
+File: ../figures/fig_plan.pdf Graphic file (type pdf)
+<use ../figures/fig_plan.pdf>
+[78
+
+] [79]
+Underfull \hbox (badness 10000) in paragraph at lines 104--110
+[]\TU/Outfit(1)/m/n/9 The arithmetic from Chapter [][]13[][] says the sorting c
+annot save everything:
+ []
+
+
+Underfull \hbox (badness 2772) in paragraph at lines 104--110
+\TU/Outfit(1)/m/n/9 confidentiality-safety is often infeasible for long-lived d
+ata, and the exposure
+ []
+
+[80]
+Underfull \hbox (badness 1867) in paragraph at lines 155--155
+[]|\TU/Outfit(1)/m/n/10 The data at rest be-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 155--155
+\TU/Outfit(1)/m/n/10 hind them is usually
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 155--155
+\TU/Outfit(1)/m/n/10 therefore already
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 155--155
+\TU/Outfit(1)/m/n/10 quantum-safe. The
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 155--155
+\TU/Outfit(1)/m/n/10 is one configuration
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 155--155
+[]|\TU/Outfit(1)/m/n/10 The data inside the
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 155--155
+\TU/Outfit(1)/m/n/10 boundary, and the
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 155--155
+\TU/Outfit(1)/m/n/10 identity of the end-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 155--155
+[]|\TU/Outfit(1)/m/n/10 Service-to-service mu-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 155--155
+[]|\TU/Outfit(1)/m/n/10 The traffic is short-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 155--155
+\TU/Outfit(1)/m/n/10 lived, the certificate
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 155--155
+[]|\TU/Outfit(1)/m/n/10 Under the organisa-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 155--155
+\TU/Outfit(1)/m/n/10 public trust store to
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 155--155
+\TU/Outfit(1)/m/n/10 negotiate with, and
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 155--155
+\TU/Outfit(1)/m/n/10 the certificate can
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 155--155
+\TU/Outfit(1)/m/n/10 carry a composite
+ []
+
+
+Underfull \hbox (badness 4832) in paragraph at lines 155--155
+[]|\TU/Outfit(1)/m/n/10 The public web, and
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 155--155
+\TU/Outfit(1)/m/n/10 the partner integra-
+ []
+
+[81] [82] [83]) (./chapters/ch15.tex [84]
+Chapter 15.
+
+Underfull \hbox (badness 10000) in paragraph at lines 53--53
+[]|\TU/Outfit(0)/b/n/10 What agility means
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 53--53
+[]|\TU/Outfit(1)/m/n/10 The algorithm is ne-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 53--53
+\TU/Outfit(1)/m/n/10 gotiated rather than
+ []
+
+
+Underfull \hbox (badness 6575) in paragraph at lines 53--53
+\TU/Outfit(1)/m/n/10 compiled in, and the
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 53--53
+\TU/Outfit(1)/m/n/10 negotiation is ex-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 53--53
+\TU/Outfit(1)/m/n/10 tended by the peers
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 53--53
+\TU/Outfit(1)/m/n/10 rather than by the
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 53--53
+[]|\TU/Outfit(1)/m/n/10 The protocol has a
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 53--53
+\TU/Outfit(1)/m/n/10 fixed algorithm list
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 53--53
+\TU/Outfit(1)/m/n/10 with no extension
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 53--53
+\TU/Outfit(1)/m/n/10 mechanism, or an
+ []
+
+
+Underfull \hbox (badness 1895) in paragraph at lines 53--53
+\TU/Outfit(1)/m/n/10 extension mechanism
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 53--53
+\TU/Outfit(1)/m/n/10 that nobody imple-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 53--53
+[]|\TU/Outfit(1)/m/n/10 The certificate can
+ []
+
+
+Underfull \hbox (badness 5847) in paragraph at lines 53--53
+\TU/Outfit(1)/m/n/10 carry more than one
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 53--53
+\TU/Outfit(1)/m/n/10 signature, and the
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 53--53
+\TU/Outfit(1)/m/n/10 a different algorithm
+ []
+
+
+Underfull \hbox (badness 4981) in paragraph at lines 53--53
+[]|\TU/Outfit(1)/m/n/10 The algorithm name
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 53--53
+\TU/Outfit(1)/m/n/10 changing it means
+ []
+
+[85
+
+] [86]
+File: ../figures/fig_agility.pdf Graphic file (type pdf)
+<use ../figures/fig_agility.pdf>
+
+Underfull \hbox (badness 2126) in paragraph at lines 146--146
+[]|\TU/Outfit(1)/m/n/10 A release, to every dependent system,
+ []
+
+[87] [88] [89]) (./chapters/ch16.tex [90]
+Chapter 16.
+
+Underfull \hbox (badness 10000) in paragraph at lines 48--48
+[]|\TU/Outfit(1)/m/n/10 Key establishment.
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 48--48
+[]|\TU/Outfit(1)/m/n/10 FIPS 203[], 13
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 48--48
+[]|\TU/Outfit(1)/m/n/10 Key establishment.
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 48--48
+[]|\TU/Outfit(1)/m/n/10 Selected 11
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 48--48
+\TU/Outfit(1)/m/n/10 March 2025;
+ []
+
+
+Underfull \hbox (badness 1817) in paragraph at lines 48--48
+\TU/Outfit(1)/m/n/10 draft expected
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 48--48
+\TU/Outfit(1)/m/n/10 2026, final
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 48--48
+[]|\TU/Outfit(1)/m/n/10 FIPS 204[], 13
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 48--48
+[]|\TU/Outfit(1)/m/n/10 Signatures. The
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 48--48
+[]|\TU/Outfit(1)/m/n/10 FIPS 205[], 13
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 48--48
+[]|\TU/Outfit(1)/m/n/10 FN-DSA (Fal-
+ []
+
+
+Underfull \hbox (badness 5771) in paragraph at lines 48--48
+[]|\TU/Outfit(1)/m/n/10 Signatures. Com-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 48--48
+\TU/Outfit(1)/m/n/10 pact, for con-
+ []
+
+
+Underfull \hbox (badness 2790) in paragraph at lines 48--48
+[]|\TU/Outfit(1)/m/n/10 Selected 2022;
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 48--48
+\TU/Outfit(1)/m/n/10 FIPS 206 in
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 48--48
+\TU/Outfit(1)/m/n/10 preparation,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 48--48
+\TU/Outfit(1)/m/n/10 not yet pub-
+ []
+
+
+Underfull \hbox (badness 4001) in paragraph at lines 94--94
+[]|\TU/Outfit(1)/m/n/10 Wouter Castryck and Thomas
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 94--94
+\TU/Outfit(1)/m/n/10 Decru published a classical
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 94--94
+\TU/Outfit(1)/m/n/10 key-recovery attack in July
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 94--94
+\TU/Outfit(1)/m/n/10 2022 that breaks the lowest
+ []
+
+
+Underfull \hbox (badness 1072) in paragraph at lines 94--94
+\TU/Outfit(1)/m/n/10 on a single processor core. It
+ []
+
+
+Underfull \hbox (badness 2393) in paragraph at lines 94--94
+\TU/Outfit(1)/m/n/10 had reached the fourth round
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 94--94
+\TU/Outfit(1)/m/n/10 of the NIST process weeks
+ []
+
+
+Underfull \hbox (badness 2781) in paragraph at lines 94--94
+\TU/Outfit(1)/m/n/10 diately, and no isogeny-based
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 94--94
+\TU/Outfit(1)/m/n/10 key-establishment scheme is
+ []
+
+[91
+
+] [92]
+Underfull \hbox (badness 1231) in paragraph at lines 103--108
+[]\TU/Outfit(1)/m/n/9 Both schemes were admired for their \TU/Outfit(0)/m/it/9 
+size\TU/Outfit(1)/m/n/9 . Isogenies and multivariate systems
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 142--142
+[]|\TU/Outfit(0)/b/n/10 Shared se-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 142--142
+[]|\TU/Outfit(1)/m/n/10 The default.
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 142--142
+\TU/Outfit(1)/m/n/10 Reasonable
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 142--142
+[]|\TU/Outfit(1)/m/n/10 A modest
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 142--142
+[]|\TU/Outfit(1)/m/n/10 smaller transmit-
+ []
+
+
+Underfull \hbox (badness 4096) in paragraph at lines 142--142
+[]|\TU/Outfit(1)/m/n/10 Lost to HQC
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 142--142
+\TU/Outfit(1)/m/n/10 on per-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 142--142
+\TU/Outfit(1)/m/n/10 formance
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 142--142
+\TU/Outfit(1)/m/n/10 despite the
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 142--142
+\TU/Outfit(1)/m/n/10 smaller ci-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 142--142
+[]|\TU/Outfit(1)/m/n/10 The other
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 142--142
+\TU/Outfit(1)/m/n/10 code-based
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 142--142
+\TU/Outfit(1)/m/n/10 candidate.
+ []
+
+
+Underfull \hbox (badness 4543) in paragraph at lines 142--142
+\TU/Outfit(1)/m/n/10 the hundreds
+ []
+
+[93]
+Underfull \hbox (badness 1354) in paragraph at lines 160--166
+[]\TU/Outfit(0)/b/n/9 Directly: nothing about the standardisation. \TU/Outfit(1
+)/m/n/9 A new public-key standard is a
+ []
+
+[94] [95]) (./chapters/ch17.tex [96]
+Chapter 17.
+[97
+
+] [98]) (./chapters/ch18.tex [99]
+Chapter 18.
+File: ../figures/fig_deadline2.pdf Graphic file (type pdf)
+<use ../figures/fig_deadline2.pdf>
+[100
+
+]
+Underfull \hbox (badness 10000) in paragraph at lines 121--121
+[]|\TU/Outfit(1)/m/n/10 This
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 121--121
+\TU/Outfit(1)/m/n/10 quar-
+ []
+
+
+Underfull \hbox (badness 2495) in paragraph at lines 121--121
+[]|\TU/Outfit(1)/m/n/10 Take the inventory, with the
+ []
+
+
+Underfull \hbox (badness 1776) in paragraph at lines 121--121
+\TU/Outfit(1)/m/n/10 five fields, and get the con-
+ []
+
+
+Underfull \hbox (badness 6592) in paragraph at lines 121--121
+\TU/Outfit(1)/m/n/10 fidentiality classes from the
+ []
+
+
+Underfull \hbox (badness 2073) in paragraph at lines 121--121
+[]|\TU/Outfit(1)/m/n/10 Everything else depends on it,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 121--121
+[]|\TU/Outfit(1)/m/n/10 This
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 121--121
+\TU/Outfit(1)/m/n/10 quar-
+ []
+
+
+Underfull \hbox (badness 1577) in paragraph at lines 121--121
+\TU/Outfit(1)/m/n/10 public edge, where the data
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 121--121
+[]|\TU/Outfit(1)/m/n/10 This
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 121--121
+[]|\TU/Outfit(1)/m/n/10 Issue composite[] certificates
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 121--121
+\TU/Outfit(1)/m/n/10 from the private PKI, and
+ []
+
+
+Underfull \hbox (badness 1205) in paragraph at lines 121--121
+[]|\TU/Outfit(1)/m/n/10 The private domain is the one
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 121--121
+[]|\TU/Outfit(1)/m/n/10 This
+ []
+
+
+Underfull \hbox (badness 1616) in paragraph at lines 121--121
+[]|\TU/Outfit(1)/m/n/10 Sort the estate by confiden-
+ []
+
+
+Underfull \hbox (badness 1127) in paragraph at lines 121--121
+\TU/Outfit(1)/m/n/10 which exposures you are ac-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 121--121
+[]|\TU/Outfit(1)/m/n/10 This
+ []
+
+
+Underfull \hbox (badness 1502) in paragraph at lines 121--121
+[]|\TU/Outfit(1)/m/n/10 Require agility of every sup-
+ []
+
+
+Underfull \hbox (badness 2846) in paragraph at lines 121--121
+\TU/Outfit(1)/m/n/10 2032, in writing, before the
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 121--121
+[]|\TU/Outfit(1)/m/n/10 This
+ []
+
+
+Underfull \hbox (badness 4001) in paragraph at lines 121--121
+\TU/Outfit(1)/m/n/10 lattice assumption fails, and
+ []
+
+
+Underfull \hbox (badness 2088) in paragraph at lines 121--121
+[]|\TU/Outfit(1)/m/n/10 Chapter [][]16[][] is about a decade
+ []
+
+[101] [102] [103])) (./backmatter.tex [104] [105
+
+
+] [106
+
+] [107]
+Underfull \hbox (badness 1199) in paragraph at lines 143--145
+\TU/Outfit(1)/m/n/10 The post-quantum key encapsulation mechanism of FIPS 203, 
+formerly
+ []
+
+
+Underfull \hbox (badness 1226) in paragraph at lines 146--148
+\TU/Outfit(1)/m/n/10 The post-quantum signature scheme of FIPS 204, formerly CR
+YSTALS-
+ []
+
+[108] [109]
+Underfull \hbox (badness 3302) in paragraph at lines 250--253
+\TU/Outfit(0)/m/it/10 SP 800-57 Part 1 Rev. 5: Key Management\TU/Outfit(1)/m/n/
+10 . [][]$[][][][][] [] [] [] [][][] [] [][][] []
+ []
+
+[110
+
+
+]
+Underfull \hbox (badness 1092) in paragraph at lines 302--308
+\TU/Outfit(1)/m/n/10 world consequences” sentence, the lowering of long-term co
+nfidence in
+ []
+
+[111]
+Underfull \hbox (badness 1796) in paragraph at lines 348--353
+\TU/Outfit(0)/m/it/10 CryptoCensus: Cryptographic Posture and Post-Quantum Read
+iness of
+ []
+
+
+Underfull \hbox (badness 5504) in paragraph at lines 348--353
+\TU/Outfit(0)/b/n/10 [read] \TU/Outfit(1)/m/n/10 — 11,962 images, 4,211,380 pub
+lic-key assets, the 801 images
+ []
+
+
+Underfull \hbox (badness 2245) in paragraph at lines 348--353
+\TU/Outfit(1)/m/n/10 with post-quantum libraries and no post-quantum key, and t
+he weak-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 355--358
+   []\TU/Outfit(0)/m/it/10 Measurement Study of Post-Quantum Readiness of Inter
+net: 2026\TU/Outfit(1)/m/n/10 .
+ []
+
+
+Underfull \hbox (badness 1558) in paragraph at lines 355--358
+\TU/Outfit(1)/m/n/10 exchange, the 0 per cent post-quantum certificates, and th
+e RSA and
+ []
+
+[112]
+Underfull \hbox (badness 2875) in paragraph at lines 377--383
+\TU/Outfit(0)/m/it/10 Post-quantum readiness and cryptographic transition plann
+ing for en-
+ []
+
+
+Underfull \hbox (badness 5077) in paragraph at lines 377--383
+\TU/Outfit(0)/m/it/10 terprise cloud\TU/Outfit(1)/m/n/10 . \TU/Outfit(0)/m/it/1
+0 Cybersecurity \TU/Outfit(1)/m/n/10 9:147. [][]$[][][][][] [] [] [] [][][] [] 
+[][][] [] [][] [] [][][][] []
+ []
+
+
+Underfull \hbox (badness 1122) in paragraph at lines 403--406
+\TU/Outfit(0)/m/it/10 The Pinnacle Architecture: Reducing the cost of breaking 
+RSA-2048 to
+ []
+
+
+Underfull \hbox (badness 1314) in paragraph at lines 403--406
+\TU/Outfit(0)/m/it/10 100000 physical qubits using quantum LDPC codes\TU/Outfit
+(1)/m/n/10 . arXiv:2602.11457.
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 408--410
+\TU/Outfit(0)/m/it/10 Quantum error correction well below the color code thresh
+old\TU/Outfit(1)/m/n/10 .
+ []
+
+[113]
+Underfull \hbox (badness 10000) in paragraph at lines 424--427
+\TU/Outfit(0)/m/it/10 Post-quantum hybrid ECDHE-MLKEM Key Agreement for TLSv1.3
+\TU/Outfit(1)/m/n/10 .
+ []
+
+
+Underfull \hbox (badness 2626) in paragraph at lines 433--435
+\TU/Outfit(0)/m/it/10 Lattice-Based Digital Signature Algorithm (ML-DSA) in Int
+ernet X.509\TU/Outfit(1)/m/n/10 .
+ []
+
+[114] [115]
+Underfull \hbox (badness 2103) in paragraph at lines 512--515
+[]\TU/Outfit(1)/m/n/10 The Cryptography Incident Review Group’s assessment, whi
+ch is the
+ []
+
+[116
+
+
+] [117] (./main.ind
+Underfull \hbox (badness 3601) in paragraph at lines 87--91
+[]\TU/Outfit(1)/m/n/10 Quantum computer, cryptographi-
+ []
+
+[118
+
+
+]) [119
+
+
+
+] [120] [121
+
+
+]
+Underfull \hbox (badness 10000) in paragraph at lines 660--660
+\TU/Outfit(0)/b/n/10 Source repository \TU/DejaVuSansMono(0)/m/n/10 github.com/
+lordxmen2k/The-Quantum-
+ []
+
+[122
+
+]) [123]
+File: ../figures/cover_back.pdf Graphic file (type pdf)
+<use ../figures/cover_back.pdf>
+ [124
+
+] (./main.aux)
+Package rerunfilecheck Info: File `main.out' has not changed.
+(rerunfilecheck)             Checksum: 89CD4B10E403E2C1DA137548665EA9D4;27879.
+ ) 
+Here is how much of TeX's memory you used:
+ 48169 strings out of 478760
+ 1117009 string characters out of 5849866
+ 1866991 words of memory out of 5000000
+ 67316 multiletter control sequences out of 15000+600000
+ 522575 words of font info for 149 fonts, out of 8000000 for 9000
+ 14 hyphenation exceptions out of 8191
+ 93i,13n,117p,1001b,1070s stack positions out of 10000i,1000n,20000p,200000b,200000s
+
+Output written on main.pdf (147 pages).

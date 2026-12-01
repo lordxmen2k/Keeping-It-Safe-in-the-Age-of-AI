@@ -1,0 +1,131 @@
+% =====================================================================
+%  Chapter 15 — What the census cannot see
+% =====================================================================
+\chapter{What the census cannot see}
+\label{ch:blindspots}
+
+\section{The shape of the blind spot}
+
+Every census in Chapter~\ref{ch:census} has a universe, and every census
+is blind outside it. The measurements are good enough to be useful and
+narrow enough to mislead if they are quoted without their limits.
+
+What is missing from all four is the same category of thing, and it is
+the category that matters most: the cryptography an organisation owns and
+that nobody outside can observe.
+
+\footnotesize
+\begin{longtable}{@{}p{1.6in}p{2.9in}@{}}
+\toprule
+
+\bottomrule
+\end{longtable}
+
+
+\section{The census of the census}
+
+There is a second-order point here, and it is the one that should change
+how a reader uses the numbers in Chapter~\ref{ch:census}.
+
+Those numbers are measurements of \emph{artefacts in public}. A container
+image is public. A TLS certificate served to a scanner is public. A
+survey response is, in a weaker sense, public. What none of them measure
+is the internal estate of the organisation reading the chapter.
+
+And the internal estate is where the migration actually happens. The
+public web's certificate problem is a standards negotiation between
+browser vendors and certificate authorities, and it will be solved
+without the reader's participation. The internal estate's certificate
+problem is entirely the reader's own, and it is the larger one by key
+count.
+
+\begin{seamnote}{How to use the numbers honestly}
+The census\idx{Census} numbers are an argument about the world, not about you. They
+establish that the transition is incomplete everywhere --- that the
+supporting libraries are installed and the keys are not, that the key
+establishment is migrating and the certificates are not, that the
+operational-technology estate is barely moving.
+
+They say nothing about the reader's own readiness, and the only thing
+that does is the inventory\idx{Inventory, cryptographic}. A reader who cites 100 per cent of container
+image assets being quantum-vulnerable as evidence that their own estate
+is in trouble has made an inference the measurement does not support, in
+either direction.
+\end{seamnote}
+
+\section{The blind spot the censuses cannot fix either}
+
+The censuses also share a second limitation, and it is temporal.
+
+Every one of them is a snapshot. A census taken in 2026 tells you what
+was deployed on the day it ran, and it says nothing about how long the
+estate has been exposed, or whether it is being rotated, or whether a
+particular key was generated in 2014 and has been sitting in a
+configuration file ever since.
+
+That matters more than it sounds, because the exposure model in
+Chapter~\ref{ch:cost} is entirely about time. The same RSA key has a
+very different meaning depending on whether it protected a session last
+Tuesday or a five-year-old archive. A census cannot date a key.
+
+The one thing the 30 November results add to this is a reason to want
+the dating rather than a reason to relax about it. The factoring record
+of Chapter~\ref{ch:rsa896} is an argument about the cost of attacking
+RSA-1024 \emph{now}, and an estate's exposure to it is a function of how
+many RSA-1024 keys are still in use and how long they have been there.
+Neither of those is a question a scan answers.
+
+\section{What to do about the part you cannot see}
+
+Three instruments, and they are the same three instruments as
+Chapter~\ref{ch:plan}, applied to the invisible part of the estate.
+
+\textbf{The inventory, with the five fields.} It is the only thing that
+reaches a shadow PKI or a key in an environment variable, because it is
+the only thing that involves somebody asking.
+
+\textbf{The contract.} For everything inside a vendor's product, the
+instrument is a procurement document: the algorithm support that will
+exist at the end of the service life, the commitment to support a second
+algorithm, and the price of a reissue. The Certification Authorities'
+Forum made this point about its own certificate-lifetime rules --- they
+do not apply to code signing, payment systems, operational technology, or
+the cryptography inside a vendor's product --- and the same is true of
+every other rule written for the public web.
+
+\textbf{The archive, separately.} A census of live systems says nothing
+about what was encrypted years ago and is still readable. The exposure
+model's third band --- long-lived data --- is the one where the inventory
+has to reach back rather than out.
+
+\begin{commonmyths}
+\item \textbf{``The censuses show the problem is everywhere, so it must
+be bad at home.''} The censuses show the problem is everywhere \emph{they
+can see}. The estate that is hardest to see is the one nobody measures,
+and it is usually the internal one.
+\item \textbf{``A scan found nothing, so there is nothing there.''} A
+scan finds what presents itself. Shadow internal certificate authorities,
+keys in environment variables and keys in vendor products do not present
+themselves.
+\item \textbf{``The certificates are the sensitive part, so the
+certificate census covers us.''} It covers the part that is public. The
+private PKI, the SSH hosts and the archives are the larger estate and the
+invisible one.
+\item \textbf{``We will re-run the census next year.''} A census is a
+snapshot and cannot be aged. What can be aged is the inventory, and only
+if somebody keeps it.
+\end{commonmyths}
+
+\begin{keytakeaways}
+\item Four censuses measure four public universes, and none of them
+measures the reader's own internal estate.
+\item The blind spots are the shadow PKI, keys that never touch a disk,
+vendor products, the archive, embedded devices, and the age of what was
+found.
+\item Four of the six are found by an inventory; two are found by asking
+somebody, in a contract or a conversation.
+\item A census is a snapshot and cannot date a key, and the exposure model
+is entirely about time.
+\item The honest use of the census numbers is as evidence about the
+world, not as a measurement of the reader.
+\end{keytakeaways}

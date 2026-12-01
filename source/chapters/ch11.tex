@@ -1,281 +1,206 @@
 % =====================================================================
-%  Chapter 11 — The exposure model
+%  Chapter 10 — What is available
 % =====================================================================
-\chapter{The exposure model}
-\label{ch:cost}
+\part{What Is Available, and What It Costs}
+\thispagestyle{opener}
+%% The technology landscape, and what each part of it costs.
 
-\section{Turning "how long have we got" into arithmetic}
+\chapter{What is available}
+\label{ch:available}
 
-The hardest part of a migration plan is not the technology. It is that the
-question --- how long do we have --- has no answer, and the plan is
-usually written as though it did.
+\section{The short answer}
 
-Gupta and Mittal's model, published in \emph{Cybersecurity} in 2026, is
-the most useful published attempt to make the question arithmetic.
-Their subject is enterprise cloud, and their instrument is a Monte Carlo
-simulation of the exposure risk that a cryptographically relevant quantum
-computer creates, evaluated against a plan with a start date and a
-duration.
+Every reader who has been told to "start migrating" has then asked the
+obvious question: to what? The answer, as of 30 November 2026, divides
+cleanly, and the dividing line is not the one most people expect.
 
-The model's inputs are five quantities, and four of them are things a
-reader can change.
+\textbf{Key establishment is deployable today.} The hybrid\idx{Hybrid key exchange} groups of
+RFC~10024 are in the browsers, in the TLS libraries and in the SSH servers
+that half the internet runs on. A deployment can turn on post-quantum key
+agreement this afternoon, without asking anyone for permission and without
+waiting for a standards process to finish.
 
-\begin{table}[htbp]
-\centering
-\small
-\begin{tabularx}{\textwidth}{@{}p{0.9in}p{1.1in}X@{}}
-\toprule
-\textbf{Symbol} & \textbf{Name} & \textbf{What it is} \\
-\midrule
-$X$ & Confidentiality lifetime & How long the data must stay secret. Ten
-years is the paper's representative case \\
-\addlinespace
-$Y$ & Migration duration & How long the migration takes once it starts.
-Six years is the paper's representative case \\
-\addlinespace
-$T_s$ & Migration start & The year the work begins. The variable the
-reader controls most easily \\
-\addlinespace
-$T_c$ & Migration completion & The year the work finishes, which is
-$T_s + Y$ \\
-\addlinespace
-$T_q$ & Q-day & The year a cryptographically relevant quantum computer
-arrives. The variable nobody controls \\
-\bottomrule
-\end{tabularx}
-\caption{The model's inputs. The plan is $T_s$ and $Y$; the exposure is
-$X$; the adversary is $T_q$.}
-\label{tab:factors}
-\end{table}
+\textbf{Signatures are not.} A lattice signature can be put in an X.509\idx{X.509}
+certificate as of November 2026, in principle. In practice, across the
+32,011 domains measured in Chapter~\ref{ch:census}, none of them does, and
+the reason is not technical reluctance --- it is that the certificate
+format, the browser trust stores and the certificate authorities have a
+schedule of their own.
 
-\section{The formula}
-
-The exposed fraction of a confidentiality window is the fraction of the
-window that was still protected by vulnerable cryptography on the day the
-quantum computer arrived.
-
-\begin{equation}
-f(T_q; T_s, X, Y) = \min\left(1,\ \max\left(0,\
-\frac{\min(T_q, T_c) - (T_q - X)}{X}\right)\right),
-\qquad T_c = T_s + Y .
-\end{equation}
-
-Read it as an interval. The confidentiality window of a piece of data
-that has to stay secret for $X$ years, and which was encrypted
-classically at the moment the work started, runs from $T_q - X$ to
-$T_c$: the data is exposed if it was still classically protected when
-Q-day arrived and the migration had not yet finished. The numerator is
-the overlap; the denominator is the window.
-
-Two decision-support metrics come out of it.
-
-\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
-  labelsep=0pt,font=\sffamily\bfseries\small,itemsep=4pt]
-
-\item[$P(f > 0)$] The probability that \emph{any} part of the last $X$
-years is exposed at Q-day. Whether the number is positive at all.
-
-\item[$E[f]$] The expected exposed fraction of the confidentiality
-window. How much of it, on average.
-
-\end{description}
-
-Both are reported because they answer different questions. A plan can
-have a high probability of exposing a little, or a low probability of
-exposing a lot, and only one of those is a governance problem and the
-other a data-protection one.
-
-\section{How the computation is done}
-
-The method is worth stating, because a Monte Carlo result without its
-inputs is a number with no meaning.
-
-The uncertainty in $T_q$ is represented by a distribution. The paper
-uses three --- a faster, a midline and a slower scenario for the arrival
-of the quantum computer --- and for the baseline work it constructs a
-piecewise-linear cumulative distribution through the stated points and
-adds a tail point at 40 years with cumulative probability 1, on the
-assumption that the remaining mass occurs between 30 and 40 years. The
-sampling is 200,000 runs, and for metrics bounded in $[0,1]$ the
-worst-case standard error is $\sqrt{0.25/N} \approx 1.1 \times 10^{-3}$.
-
-The paper also computes two deterministic comparators against a single
-assumed Q-day $\tilde{T}_q$, because that is how organisations actually
-plan.
+Everything in between is where an organisation's own estate sits.
 
 \begin{table}[htbp]
 \centering
 \small
-\begin{tabularx}{\textwidth}{@{}p{1.7in}X@{}}
+\begin{tabularx}{\textwidth}{@{}p{1.35in}p{1.15in}X@{}}
 \toprule
-\textbf{Heuristic} & \textbf{The condition, and what it means} \\
+\textbf{Technology} & \textbf{Status} & \textbf{What is true of it} \\
 \midrule
-Forward-safety & No vulnerable cryptography at Q-day: $T_c \leq
-\tilde{T}_q$, so $T_s \leq \tilde{T}_q - Y$ \\
+Hybrid key agreement in TLS 1.3 & Deployed & RFC 10024\idx{RFC 10024} defines three
+groups. 49.3 per cent of 32,011 measured domains already negotiate one \\
 \addlinespace
-Confidentiality-safety & No retroactive exposure within the window $X$:
-$T_c \leq \tilde{T}_q - X$, so $T_s \leq \tilde{T}_q - (X + Y)$ \\
+Post-quantum key agreement in SSH & Deployed & \code{sntrup761x25519} has
+been the OpenSSH default since 9.0 and runs on about 13.7 million hosts \\
+\addlinespace
+Lattice signatures in X.509 & Specified & RFC 9881\idx{RFC 9881} gives the algorithm
+identifiers; RFC 10073\idx{RFC 10073} gives the composite\idx{Composite signature}. Neither is deployed at scale \\
+\addlinespace
+Post-quantum certificates on the public web & Rolling out & Chrome 150 has
+shipped ML-DSA\idx{ML-DSA} private trust anchors; the certificate authorities' working
+group has closed the "Allow ML-DSA" ballot \\
+\addlinespace
+Lattice signatures in DNSSEC & In development & ML-DSA-44 is specified for
+DNSSEC, and Merkle Tree Ladders exist to keep the signature sizes bounded
+at the root\idx{Root certificate} \\
+\addlinespace
+A second key-establishment family & Selected & HQC\idx{HQC}, code-based, selected
+11 March 2025; a draft is expected in 2026 and the final in 2027 \\
+\addlinespace
+A second signature family & In development & FN-DSA is to become FIPS 206,
+and a further round advanced nine candidates in May 2026 \\
+\addlinespace
+Code signing and firmware & Unsettled & No agreed standard, and the
+lifetime of the artefacts is long \\
 \bottomrule
 \end{tabularx}
-\caption{The two deterministic planning rules. The second is stricter and,
-the paper notes, "often infeasible for long $X$".}
-\label{tab:heuristics}
+\caption{The landscape, stated plainly. Two lines are deployable, and the
+rest of the table is the schedule an organisation is actually living with.}
+\label{tab:available}
 \end{table}
 
-The second row is the one that hurts, and it is the single most
-important line in the chapter. If the data must stay secret for twenty
-years and the quantum computer arrives in 2035, then confidentiality-
-safety requires the migration to be finished by 2015 --- before the
-problem was visible. It is arithmetically impossible, which is exactly
-why the paper's conclusion is that the answer is prioritisation rather
-than omniscience.
+\section{A library is not a deployment}
 
-\section{The results}
+The single most useful thing the censuses of Chapter~\ref{ch:census}
+establish is the difference between the two halves of the word
+"available".
+
+CryptoCensus found 801 of 11,962 container images carrying a library that
+supports post-quantum algorithms --- about one in fifteen --- and not one
+containing a post-quantum key or certificate. The support was installed
+and the capability was unused.
+
+That is what the early phase of a transition looks like, and it is worth
+being precise about why. A dependency arrives because something depends on
+it; a key does not arrive because a human decided. The library is the
+cheap half of the work and it happens by accident, and the expensive half
+does not happen by accident at all.
 
 \begin{table}[htbp]
 \centering
 \small
-\begin{tabularx}{\textwidth}{@{}l c c c@{}}
+\begin{tabularx}{\textwidth}{@{}p{1.5in}p{1.35in}X@{}}
 \toprule
-\textbf{Strategy} & \textbf{Start year} & \textbf{$P(f>0)$} & \textbf{$E[f]$} \\
+\textbf{Layer} & \textbf{Implementation support} & \textbf{What that support
+means} \\
 \midrule
-Early start & 2026 & 0.59 & 0.37 \\
+Libraries & Reported support for ML-KEM\idx{ML-KEM}, ML-DSA, SLH-DSA\idx{SLH-DSA}, HQC, BIKE,
+Classic McEliece, XMSS and LMS across liboqs, OpenSSL 4.1, BoringSSL,
+BouncyCastle, CIRCL and RustCrypto & The primitives can be called. Nothing
+is configured, and no key exists \\
 \addlinespace
-Moderate start & 2028 & 0.67 & 0.45 \\
+Protocols & Hybrid groups in TLS 1.3 since RFC 10024; post-quantum key
+exchange in OpenSSH since 9.0 & Two protocols carry a hybrid key exchange
+today. The rest of the stack does not \\
 \addlinespace
-Delayed start & 2030 & 0.73 & 0.54 \\
+Certificates & Algorithm identifiers and the composite form, since RFC 9881
+and RFC 10073 & A certificate can carry a lattice signature. No public
+authority is issuing them at scale \\
 \addlinespace
-Reactive start & 2032 & 0.75 & 0.62 \\
+Trust stores & ML-DSA private trust anchors in Chrome 150; no broad public
+trust store as of the end of 2026 & A browser will accept a lattice
+certificate from a root it has been told about, and only from that root \\
 \bottomrule
 \end{tabularx}
-\caption{Table 6 of the paper: the comparative Monte Carlo result for
-$X = 10$ years and $Y = 6$ years under the midline Q-day distribution.
-Four years of delay in the start date moves the expected exposed
-fraction of the window from 37 per cent to 54 per cent.}
-\label{tab:exposure}
+\caption{The four layers, and how far each has got. The implementation
+matrix is a secondary compilation and is offered as an indication of
+coverage, not as a specification.}
+\label{tab:layers}
 \end{table}
 
-Two readings of that table, and the second one is the useful one.
+\section{Four questions to ask, in order}
 
-The first is that every plan exposes something. Even starting in 2026,
-with a six-year migration and a ten-year confidentiality requirement, the
-expected exposed fraction is 0.37 and the probability of any exposure is
-0.59. There is no plan in this family with a zero.
+For any supplier, any product and any managed service, the questions are
+the same and the order matters.
 
-The second is that the start date is doing most of the work. Moving from
-2026 to 2030 changes $E[f]$ by 0.17 --- and the difference between the
-four strategies in that table is entirely a difference in when the work
-began, not in how fast it was done. The paper holds $Y$ constant
-throughout.
+\textbf{Do you negotiate a post-quantum key exchange today?} This is
+answerable by looking at the handshake, and it is the only question whose
+answer is a fact rather than a plan. It is also the question with the
+shortest lead time: the libraries exist, the groups are standardised, and
+the configuration is a flag.
 
-\begin{table}[htbp]
-\centering
-\small
-\begin{tabularx}{\textwidth}{@{}l c c c c@{}}
-\toprule
-\textbf{Q-day scenario} & \textbf{Start 2026: $P(f>0)$ / $E[f]$} &
-\textbf{Start 2030: $P(f>0)$ / $E[f]$} & & \\
-\midrule
-Faster CRQC & 0.70 / 0.46 & & 0.83 / 0.65 \\
-\addlinespace
-Midline & 0.59 / 0.37 & & 0.73 / 0.54 \\
-\addlinespace
-Slower CRQC & 0.47 / 0.27 & & 0.62 / 0.43 \\
-\bottomrule
-\end{tabularx}
-\caption{Table 7: the same two strategies under three Q-day scenarios.
-The order of the rows does not change --- a later start is worse under
-every scenario --- but the size of the penalty does, and a slower Q-day
-does not make delay free.}
-\label{tab:scenarios}
-\end{table}
+\textbf{What is the certificate made of, and what will you issue when the
+composite form is standard?} A supplier that cannot say which signature
+algorithms its certificate carries, and has no answer for the case where
+the answer changes, is telling you that the migration will be a project
+for them.
 
-\begin{table}[htbp]
-\centering
-\small
-\begin{tabularx}{\textwidth}{@{}l c c c@{}}
-\toprule
-\textbf{$X$ (years)} & \textbf{Start year} & \textbf{$P(f>0)$} & \textbf{$E[f]$} \\
-\midrule
-5 & 2026 & 0.36 & 0.17 \\
-\addlinespace
-5 & 2030 & 0.46 & 0.28 \\
-\addlinespace
-10 & 2026 & 0.59 & 0.37 \\
-\addlinespace
-10 & 2030 & 0.73 & 0.54 \\
-\addlinespace
-20 & 2026 & 0.81 & 0.59 \\
-\addlinespace
-20 & 2030 & 0.88 & 0.73 \\
-\bottomrule
-\end{tabularx}
-\caption{Table 8: sensitivity to the confidentiality window, with $Y = 6$.
-The longer the data has to stay secret, the more of it is exposed and
-the later the start has to be to make any difference.}
-\label{tab:sensitivity}
-\end{table}
+\textbf{How long is the service life of this product, and what algorithm
+will it be verifying in 2037?} The longest-lived assets are the ones that
+determine whether the transition is a configuration change or a
+decommissioning. A ten-year device bought in 2027 needs a post-quantum
+verifier\idx{Legacy verifier} before 2032, which is before most vendors' roadmaps are written.
 
-Table 8 is the table that should end an argument in a planning meeting.
-At $X = 20$, starting in 2026 exposes an expected 59 per cent of the
-window and starting in 2030 exposes 73 per cent. Four years of delay
-costs fourteen percentage points. At $X = 5$, the same delay costs
-eleven. And in both cases the probability of any exposure at all is above
-one third.
+\textbf{What is your plan for the data you already hold?} The live
+traffic is the easy part. The archive, the backup and the export from a
+system that predates the transition are the part where a supplier's answer
+is usually a shrug, and where the exposure model in
+Chapter~\ref{ch:cost} says the damage is.
 
-\section{What the model does not claim}
+\section{What is not available, and will not be soon}
 
-Three things, and they matter more than the numbers.
+Three things that an organisation will ask for and cannot have.
 
-\textbf{It is a model.} The exposure depends on a distribution for $T_q$
-that no one can measure. The paper is explicit that the three scenarios
-are assumptions, and that the tail assumption is a conservative
-simplification.
+\textbf{A post-quantum certificate at scale.} The format exists and the
+composite exists. The certificate authorities, the browser trust stores and
+the revocation\idx{Revocation} paths have their own schedules, and no amount of pressure
+from one enterprise changes them. A deployment that depends on a public
+post-quantum certificate is depending on a date that somebody else will
+announce.
 
-\textbf{$E[f]$ is not the fraction of your data that leaks.} It is the
-fraction of a \emph{confidentiality window} that is exposed. Whether that
-corresponds to one database, one archive or one person's medical history
-depends on the estate, and that is the reason the plan in
-Chapter~\ref{ch:plan} sorts by confidentiality lifetime.
+\textbf{A hardware security module that signs with ML-DSA.} The custody
+seam in an architecture like this one is designed so that the backend can
+be replaced --- but a backend can only be replaced by something that
+exists. Until the modules carry the new algorithms, the practical answer
+for most estates is a software key store on a host that is isolated for a
+different reason: a separate account, a separate machine, or a protocol
+the agent cannot reach. That is a weaker boundary than hardware, and
+A software custody boundary is honest about how much weaker than
+hardware it is.
 
-\textbf{It assumes the migration is the only defence.} An organisation
-that reduces the lifetime of its secrets, or that encrypts the
-long-lived material with a hash-based scheme, or that accepts a smaller
-window of exposure by other means, is not described by this model.
+\textbf{A migration for the archive.} No vendor has a product for it,
+because the product is a decision rather than a technology. Re-encrypting a
+decade of archives under a scheme that does not depend on the conjecture is
+a project with a budget and a date, and the date is the answer to the
+question the owner of the data has to ask.
 
 \begin{keytakeaways}
-\item The question "how long have we got" becomes arithmetic: the
-confidentiality lifetime $X$, the migration duration $Y$, the start year
-$T_s$ and the Q-day $T_q$.
-\item Even the best plan in the paper's family exposes something: with
-$X = 10$ and $Y = 6$, starting in 2026 gives $P(f>0) = 0.59$ and
-$E[f] = 0.37$.
-\item The start date dominates. Four years of delay costs seventeen
-percentage points of the window, with the migration duration held
-constant.
-\item The longer the data has to stay secret, the worse the arithmetic and
-the less a four-year delay can be recovered by working faster.
-\item The confidentiality-safety rule is often impossible for long-lived
-data, which is why prioritisation is the answer and not omniscience.
+\item Key establishment is deployable today, in TLS and in SSH, with
+standardised hybrid groups. Signatures are not, and the reason is the
+certificate chain and the trust stores, not the mathematics.
+\item A library is not a deployment: one container image in fifteen carried
+post-quantum support and no post-quantum key.
+\item Four questions to a supplier, in order: do you negotiate a hybrid key
+exchange, what is your certificate made of, what will you be verifying in
+2037, and what is your plan for the data you already hold.
+\item Three things nobody can supply yet: a public post-quantum
+certificate at scale, hardware that signs with the new algorithms, and a
+migration for the archive.
+\item The archive is a decision rather than a technology, and it is the
+one nobody is building for you.
 \end{keytakeaways}
 
 \begin{commonmyths}
-\item \textbf{``The model says we will lose 37 per cent of our
-data.''} It says 37 per cent of a ten-year confidentiality window is
-expected to be exposed under a stated Q-day distribution. Those are
-different objects, and the difference is why the plan sorts by
-lifetime.
-\item \textbf{``We can make up the delay by migrating faster.''} Within
-the paper's results, the start year is the variable that moves the
-numbers; $Y$ is held constant across the strategy comparison. For long
-$X$, a faster migration does not rescue a late start, because the
-condition is about finishing before a date, not about finishing sooner.
-\item \textbf{``A 0.37 exposure is fine.''} It is a number about a
-planned uncertainty, and it has to be compared with what the data is
-worth and with the obligations attached to it. The model does not make
-that judgement.
-\item \textbf{``The distribution for Q-day is the real problem.''} It is
-the largest single uncertainty, and the paper handles it by running three
-scenarios rather than pretending to a point estimate. The ordering of the
-strategies is the same under all three.
+\item \textbf{``The standards are not ready, so there is nothing to do.''}
+Two of the three standards have been final since August 2024 and the
+hybrid groups since August 2026. Half of the key-establishment migration
+is available now, and it is the half where the wrappers are exposed.
+\item \textbf{``Our library supports post-quantum, so we are ready.''} The
+library is the part that arrives by accident. The census\idx{Census} found the
+libraries installed and the keys absent.
+\item \textbf{``We will wait for the browser vendors.''} The public web is
+not your estate. The private trust domain is, and it is the part with no
+standards process in the way.
+\item \textbf{``We cannot do anything until the hardware catches up.''}
+Hardware custody is the ideal, not the prerequisite. The prerequisite is
+that the signing key is not where the agent can reach it.
 \end{commonmyths}

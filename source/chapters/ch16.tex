@@ -1,194 +1,225 @@
 % =====================================================================
-%  Chapter 16 — Conclusion: what the deadline is
+%  Chapter 14 — The next family
 % =====================================================================
-\chapter{What the deadline is}
-\label{ch:conclusion}
+\chapter{The next family}
+\label{ch:nextfamily}
 
-\section{What the quarter established}
+\section{The recommendation with the longest lead time}
 
-Between 19 September and 30 November 2026, three things happened that
-change the shape of the question, and it is worth putting them side by
-side because none of them is the thing the coverage was about.
+The Cryptography Incident Review Group's fourth recommendation is the one
+an organisation cannot act on, and it is the one that should worry it most:
 
-On 19 September, an engineer at Anthropic factored a 896-bit RSA
-challenge number in ten days on spare graphics hardware, with a coding
-agent doing the porting and the orchestration. The mathematics did not
-change; the cost of running it did. The author's own conclusion was that
-RSA-2048 is unaffected and that RSA-1024 is now within reach of anyone
-with a datacentre.
+\begin{quote}
+``To provide a wider choice of alternatives, we strongly recommend that
+NIST and other bodies prioritize standardizing additional public-key
+cryptosystems based on diverse designs, even at some cost in
+efficiency.''
+\end{quote}
 
-On 30 November, the same laboratory published four theoretical papers and
-a Lean 4 formalisation of their theorems, giving quantum algorithms in
-quasi-polynomial time for the module-lattice problems underneath ML-KEM
-and ML-DSA. The papers describe the result as \emph{galactic}: a genuine
-asymptotic advance that is not practical at the standardised parameter
-sets. Twenty-one cryptographers who had held the results for a fortnight
-published an assessment the same evening, and their first recommendation
-was to carry on migrating.
+The reasoning is in the preceding recommendation. If structured lattices
+may have weaknesses found in the future --- and the laboratory's own
+statement says so --- then a portfolio in which the live key establishment\idx{Key establishment}
+is a lattice and the live signature is a lattice is thin. The portfolio
+needs a second family that fails differently.
 
-And throughout, the census kept returning the same picture: key
-establishment is half-migrated, certificates have not started, and almost
-nobody has an inventory.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.95\textwidth]{../figures/fig_deadline2.pdf}
-\caption{The deadline map. The horizontal axis is the year; each band is
-a class of data, and the shaded region is the interval in which a
-confidentiality window is partly exposed if the migration has not
-finished. The quantum clock sets the right-hand edge. The deployment
-clock sets whether the left-hand edge can be moved at all.}
-\label{fig:deadline2}
-\end{figure}
-
-\section{What the deadline is}
-
-The deadline is not the quantum one, and it is worth being exact about
-what it is instead.
-
-It is the point at which the cost of changing the algorithm exceeds the
-cost of being wrong. That point is set by four things, and only one of
-them is a date on a calendar:
-
-\begin{enumerate}
-\item \textbf{What you know.} The inventory. Without it there is no
-plan, no prioritisation, no exposure estimate, and no evidence.
-\item \textbf{What you can change.} The agility. Whether the algorithm
-is negotiated or compiled in is the difference between a configuration
-push and a rewrite.
-\item \textbf{How long the data lives.} The confidentiality lifetime.
-It is what the exposure model is about, and it is the only input that
-sorts the estate into something actionable.
-\item \textbf{When the quantum computer arrives.} The one input nobody
-controls, and the one that has moved least.
-\end{enumerate}
-
-\begin{seamnote}{The finding, in one paragraph}
-The quantum clock is real and it is the slowest of the five. A cryptanalytic
-clock moved twice in one quarter, and what moved it was the cost of
-engineering an attack rather than the mathematics of one. A deployment
-clock shows that the migration has barely begun anywhere, including in
-the container images that the whole internet is built from. A standards
-clock gives dates that will not move. And a cost clock prices the
-difference between starting now and starting in 2030 at seventeen
-percentage points of a ten-year confidentiality window.
-
-An organisation that has planned only for the first of these has planned
-for the least urgent of them.
-\end{seamnote}
-
-\section{What to do in 2027}
-
-The order, again, because the order is the content of this book.
+\section{The portfolio as it stands}
 
 \begin{table}[htbp]
 \centering
 \small
-\begin{tabularx}{\textwidth}{@{}p{0.45in}p{1.85in}X@{}}
+\begin{tabularx}{\textwidth}{@{}p{1.0in}p{0.9in}X p{0.95in}@{}}
 \toprule
-\textbf{When} & \textbf{What} & \textbf{Why this one, and not another} \\
+\textbf{Scheme} & \textbf{Family} & \textbf{What it is for} & \textbf{Status} \\
 \midrule
-This quarter & Take the inventory, with the five fields, and get the
-confidentiality classes from the people who own the data & Everything
-else depends on it, and it is the only step whose output is a
-prerequisite for the others \\
+ML-KEM\idx{ML-KEM} & Lattice & Key establishment. The default & FIPS 203\idx{FIPS 203}, 13 August
+2024 \\
 \addlinespace
-This quarter & Put the hybrid in front of the public edge, where the
-data at rest is already AES-256 and the exposure is the wrapper &
-Largest risk reduction per unit of work, and it needs no permission from
-anybody \\
+HQC\idx{HQC} & Code & Key establishment. The backup, on different mathematics &
+Selected 11 March 2025; draft expected 2026, final 2027 \\
 \addlinespace
-This half & Issue composite certificates from the private PKI, and
-decide the root's algorithm on the basis of its lifetime rather than its
-convenience & The private domain is the one place where the certificate
-gap does not apply \\
+ML-DSA\idx{ML-DSA} & Lattice & Signatures. The default & FIPS 204\idx{FIPS 204}, 13 August 2024 \\
 \addlinespace
-This half & Sort the estate by confidentiality lifetime, and write down
-which exposures you are accepting & The model in Chapter~\ref{ch:cost}
-cannot rank anything without it, and it is a governance act with a
-deadline of its own \\
+SLH-DSA\idx{SLH-DSA} & Hash & Signatures. The conservative choice, on different
+mathematics & FIPS 205\idx{FIPS 205}, 13 August 2024 \\
 \addlinespace
-This year & Require agility of every supplier with a service life
-beyond 2032, in writing, before the purchase & The device with the
-longest life is the one that will be asked to verify a signature in
-2037, and it is ordered longest before the migration begins \\
-\addlinespace
-This year & Ask, in writing, what happens to your long-lived data if the
-lattice assumption fails, and get an answer & Chapter~\ref{ch:nextfamily}
-is about a decade long. The instruments that exist are re-encryption, a
-retained verifier, or a decision in writing \\
+FN-DSA (Falcon) & Lattice & Signatures. Compact, for constrained
+networks & Selected 2022; FIPS 206 in preparation, not yet published \\
 \bottomrule
 \end{tabularx}
-\caption{Six things, in order. The first two are free and can start this
-quarter; the last is the one with the longest lead time and the one that
-is easiest to postpone and hardest to recover.}
-\label{tab:plan2027}
+\caption{The approved and selected post-quantum portfolio at the end of
+2026. Four schemes are standardised or selected, and two of the four
+families are lattices.}
+\label{tab:portfolio}
 \end{table}
 
-\section{What to stop doing}
+NIST's own transition report states the position more bluntly than any
+commentary: "At this time, ML-KEM is the only approved post-quantum
+key-establishment scheme based on public-key cryptography", it
+recommends ML-KEM-768 as the default parameter set, and it records that
+"HQC was selected for standardization. After publication, HQC will also be
+an approved post-quantum key-establishment scheme. \emph{NIST has no
+current plans to select any additional KEMs for standardization},
+although that could change in the future."
 
-Three habits are worth breaking, and all three are defensible from the
-sources in this book.
+That last sentence is the one to sit with. On the key-establishment side,
+the diversity the review group asks for is one standard away, and that
+standard is the only new one NIST intends to select. On the signature side
+the diversity already exists --- SLH-DSA is hash-based and shares nothing
+with ML-DSA --- and a further round is running: nine candidates advanced in
+May 2026, competing for a place as additional options rather than as
+replacements.
 
-\textbf{Stop planning against the quantum date.} The estimate has moved
-twice by an order of magnitude in five years, and both times the movement
-was in the accounting. It will move again. A plan with a quantum
-milestone is a plan with a milestone that is not the binding one.
+\section{What 2022 taught the field}
 
-\textbf{Stop treating the certificate problem as somebody else's.} The
-web's certificate problem is a standards negotiation between browser
-vendors and certificate authorities, and it will be solved without you.
-Your internal estate's is not, and it is larger.
+Two families died in a single year, classically, without a quantum
+computer.
 
-\textbf{Stop reading the public web's numbers as your own.} The censuses
-measure what presents itself. Your estate is the part that does not.
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{1.15in}p{1.15in}X@{}}
+\toprule
+\textbf{Scheme} & \textbf{Family} & \textbf{What happened} \\
+\midrule
+SIKE\idx{SIKE} & Isogeny & Wouter Castryck and Thomas Decru published a classical
+key-recovery attack in July 2022 that breaks the lowest parameter set in
+about an hour on a single processor core. It had reached the fourth round
+of the NIST process weeks earlier. It was withdrawn immediately, and no
+isogeny-based key-establishment scheme is currently viable \\
+\addlinespace
+Rainbow & Multivariate & Ward Beullens published a practical attack in
+2022 that recovered the secret key of Rainbow Ia in a weekend on a single
+laptop. It had been a third-round finalist \\
+\bottomrule
+\end{tabularx}
+\caption{The two post-quantum families that died classically in 2022. Both
+had tiny keys, which was their advertised advantage.}
+\label{tab:dead}
+\end{table}
 
-\section{And one last thing}
+The pattern is worth extracting, because it is the reason the review
+group's wording is so specific.
 
-It is worth saying what this book is not, because the subject is one
-where overclaiming is easy and where the overclaim has been made
-repeatedly in the last quarter.
+Both schemes were admired for their \emph{size}. Isogenies and multivariate
+systems promised keys far smaller than lattices, and the standardisation
+process rewarded them for it. Both then died to mathematics that a
+specialist found in an afternoon --- the first in about an hour of
+computation, the second in a weekend.
 
-Nothing in the last three months broke any deployed cryptography. The
-factorisation did not touch the algorithm; the lattice results are
-explicitly not practical at the standardised parameters; and the
-twenty-one cryptographers who read the results in draft said, in their
-first recommendation, that the transition should continue and that
-delaying it would be worse.
+The lesson is not that small keys are bad. It is that a portfolio of two is
+not a portfolio if both members share an assumption, and that a scheme
+selected on the strength of a novelty nobody has attacked for twenty years
+is a novelty somebody will attack.
 
-What changed is not the state of the cryptography. What changed is the
-cost of finding out what the state of it is, and that cost is the thing
-that sets deadlines.
+Which is why the review group asked for hybrids over \emph{different
+mathematical foundations} rather than for hybrids as such. A hybrid\idx{Hybrid key exchange} of
+ML-KEM and X25519 has two foundations that a quantum computer\idx{Quantum computer, cryptographically relevant} breaks
+together, as Chapter~\ref{ch:hybrid} set out. A hybrid of ML-KEM and HQC
+does not.
+
+\section{What diversity costs, and what it buys}
+
+The review group accepted the cost in the same sentence: "even at some
+cost in efficiency".
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{1.25in}p{1.15in}p{0.85in}X@{}}
+\toprule
+\textbf{Scheme} & \textbf{Public key} & \textbf{Shared secret} & \textbf{What the size costs} \\
+\midrule
+ML-KEM-768 & 1,184 B & 32 B & The default. Reasonable everywhere \\
+\addlinespace
+HQC-128 & about 1.5 kB & 32 B & A modest premium over ML-KEM \\
+\addlinespace
+BIKE & smaller transmitted data than HQC & & Lost to HQC on performance
+despite the smaller ciphertext \\
+\addlinespace
+Classic McEliece & 348,864 B & & The other code-based candidate.
+Public keys in the hundreds of kilobytes \\
+\bottomrule
+\end{tabularx}
+\caption{The cost of the diversity the review group asks for. NIST ran a
+fourth round of the key-establishment competition specifically to find a
+non-lattice option, and three code-based candidates went forward.}
+\label{tab:diversitycost}
+\end{table}
+
+The fourth round of the NIST competition is itself an answer to the 30
+November result, and it was run before it. NIST's stated reasoning for
+running a fourth round was to find a key-establishment mechanism built on
+different mathematics from ML-KEM, and the three candidates that came out
+of it were code-based.
+
+\section{What an operator can actually do}
+
+The honest answer to "what do I do about the next family" is: very little,
+directly, and something important indirectly.
+
+\textbf{Directly: nothing about the standardisation.} A new public-key
+standard is a decade-long project run by standards bodies, and no
+organisation's procurement can accelerate it. A new signature candidate
+took from submission to publication in the best case a decade; the
+signature on-ramp advanced nine candidates in May 2026 and will take
+years.
+
+\textbf{Directly: use what already exists.} For long-lived signatures,
+SLH-DSA is the only approved option that does not rest on a lattice
+conjecture, and it is approved today. For key establishment, ML-KEM-768
+is the default and HQC is coming.
+
+\textbf{Indirectly, and this is the part that matters: insist that the
+option remains open.} Ask suppliers, in writing, which algorithms their
+products will support in 2035 and how a change would be delivered. Ask
+your certificate authority what its reissue path looks like if the
+signature algorithm changes. Ask your own engineers, by trying it: change
+the algorithm on one non-critical service and see what happens.
+
+\begin{seamnote}{The asymmetry in the recommendation}
+Review recommendation 4 is addressed to NIST and to the standards bodies,
+and it will be acted on in years. Recommendation 3 --- hybrids over
+different foundations --- is addressed to deployers, and it can be acted on
+in a quarter for the key establishment and in a year for the certificates.
+
+The gap between those two timeframes is the field's real exposure. A
+portfolio that is one standard away from diversity is a portfolio whose
+diversity arrives in 2027, in a deployment whose own plans run to 2030.
+Organisations that need the second family to exist before they can rely
+on it have to plan for it as a dependency, not as a future.
+\end{seamnote}
 
 \begin{commonmyths}
-\item \textbf{``Nothing happened, so there is no deadline.''} Something
-happened: the engineering cost of a 896-bit factorisation fell by an
-order of magnitude in a decade, and the cost of discovering a lattice
-result fell further. Deadlines are set by costs.
-\item \textbf{``Everything happened, so there is no time left.''} Nothing
-that matters to a deployed system was broken. The 30 November results are
-about a family over a twenty-year horizon, and the review group's advice
-is to migrate faster, not to panic.
-\item \textbf{``The quantum computer is the deadline.''} It is one input
-to a five-variable model, and it is the one nobody controls and the one
-that has moved least.
-\item \textbf{``Once the inventory is done, the plan writes itself.''}
-The inventory gives you the fourth and fifth fields. The third --- how long
-the data has to stay secret --- belongs to somebody else, and that
-conversation is the plan.
+\item \textbf{``We are covered, because the portfolio has four
+schemes.''} Two of the four are lattices. A lattice advance takes the
+ML-KEM half and the ML-DSA half together, and the review group's advice
+about hybrids over different foundations is precisely advice against
+that.
+\item \textbf{``SIKE and Rainbow show that lattice schemes are safer
+because they survived.''} Lattices survived those attacks; they were not
+the target. The lesson is about the age of a scheme, not about its
+family.
+\item \textbf{``We should wait for HQC before doing anything with key
+establishment.''} HQC is a backup, and NIST's own guidance is that
+ML-KEM-768 is the default. Waiting for the backup to catch up with the
+primary is not a strategy.
+\item \textbf{``The second family is the standards bodies' problem.''} It
+is, and it has a decade. The operator's problem is what to do for ten
+years, and the answer is the hybrid over different foundations, where one
+exists, and the hash-based signature where it does not.
 \end{commonmyths}
 
 \begin{keytakeaways}
-\item Three events in one quarter: a factoring record set by AI-assisted
-engineering, a lattice advance that is galactic rather than practical, and
-a census that keeps returning the same unfinished migration.
-\item The deadline is the point at which the cost of acting exceeds the
-cost of being wrong, and it is set by knowledge, agility and data
-lifetime far more than by a date.
-\item Six things, in order, and the first two can start this quarter.
-\item Stop planning against the quantum date, stop treating the
-certificate problem as somebody else's, and stop reading the public
-web's numbers as your own.
-\item Nothing that matters to a deployed system was broken in 2026. What
-changed is the cost of finding out, and that is what sets deadlines.
+\item The portfolio has one approved key-establishment scheme and one
+selected backup; NIST has no current plans for more KEMs.
+\item Two families died classically in 2022, both admired for their key
+sizes, both broken by specialists in a weekend or an hour.
+\item The review group's request for diversity over different
+mathematical foundations is a request for a second family, not for
+another lattice.
+\item HQC is the answer for key establishment and it is nearly here;
+FN-DSA and the 2026 signature on-ramp are the answers for signatures and
+they are not.
+\item The operator's part is to keep the option open --- with suppliers, in
+writing, and by trying it once on a service nobody depends on.
 \end{keytakeaways}

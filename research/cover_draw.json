@@ -1,0 +1,58 @@
+{
+  "pool": [
+    "retro sci-fi pulp",
+    "minimalist geometric",
+    "vaporwave",
+    "blueprint / technical drawing",
+    "watercolour",
+    "art deco",
+    "cyberpunk neon",
+    "vintage NASA poster",
+    "Swiss / International style",
+    "paper-cut layers",
+    "holographic gradient",
+    "woodcut / linocut",
+    "isometric 3D",
+    "ink and line art"
+  ],
+  "draw_seed": 13319056574612721180,
+  "draw_order": [
+    "cyberpunk neon",
+    "woodcut / linocut",
+    "Swiss / International style",
+    "minimalist geometric",
+    "art deco",
+    "vintage NASA poster",
+    "paper-cut layers",
+    "blueprint / technical drawing",
+    "holographic gradient",
+    "retro sci-fi pulp",
+    "watercolour",
+    "vaporwave",
+    "ink and line art",
+    "isometric 3D"
+  ],
+  "first_draw": "cyberpunk neon",
+  "redraw": {
+    "seed": 12389713324479412565,
+    "draw_order": [
+      "ink and line art",
+      "retro sci-fi pulp",
+      "minimalist geometric",
+      "cyberpunk neon",
+      "vaporwave",
+      "art deco",
+      "Swiss / International style",
+      "woodcut / linocut",
+      "holographic gradient",
+      "paper-cut layers",
+      "vintage NASA poster",
+      "isometric 3D",
+      "blueprint / technical drawing",
+      "watercolour"
+    ],
+    "chosen": "ink and line art",
+    "reason": "The first draw was cyberpunk neon, which is the cover idiom of an existing title in this set and does not suit a book whose subject is measurement, records and arithmetic."
+  },
+  "note": "The draw is at random from the fixed fourteen-item house pool. The first draw is recorded whether or not it is used."
+}

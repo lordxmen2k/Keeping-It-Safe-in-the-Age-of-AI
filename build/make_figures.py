@@ -202,30 +202,35 @@ def fig_nist():
 
 # ---------------------------------------------------------------------------
 def fig_rsa_ladder():
-    fig, ax = plt.subplots(figsize=(W, 2.35))
+    fig, ax = plt.subplots(figsize=(W, 2.45))
     ground(fig)
-    pts = [(768, "RSA-768\n2009", ACCENTDIM),
-           (829, "RSA-250\n2020", ACCENTDIM),
-           (862, "RSA-260\n3 Sep 2026", AMBER),
-           (895, "RSA-270\n12 Nov 2026", AMBER),
-           (896, "RSA-896\n19 Sep 2026", AMBER),
-           (1024, "RSA-309\nunfactored", EDGE),
-           (2048, "RSA-617\nunfactored", EDGE)]
-    for bits, lab, col in pts:
-        ax.plot(bits, 0.5, marker="o", markersize=6, color=col, zorder=4)
-        ax.annotate(lab, (bits, 0.5), textcoords="offset points",
-                    xytext=(0, 13), ha="center", color=col, fontsize=6.4)
-    ax.plot([768, 896], [0.5, 0.5], color=ACCENT, lw=1.2, zorder=2)
-    ax.plot([896, 2048], [0.5, 0.5], color=EDGE, lw=1.2, ls="--", zorder=2)
-    ax.set_ylim(0.2, 0.85)
-    ax.set_xlim(700, 2120)
+    pts = [("RSA-768\n2009", 768, ACCENTDIM),
+           ("RSA-250\n2020", 829, ACCENTDIM),
+           ("RSA-260\nSEP 2026", 862, AMBER),
+           ("RSA-896\nSEP 2026", 896, AMBER),
+           ("RSA-270\nNOV 2026", 895, AMBER),
+           ("RSA-309\nunfactored", 1024, EDGE),
+           ("RSA-617\nunfactored", 2048, EDGE)]
+    n = len(pts)
+    for i, (lab, bits, col) in enumerate(pts):
+        x = i
+        ax.plot(x, 0.5, marker="o", markersize=6, color=col, zorder=4)
+        ax.annotate(lab, (x, 0.5), textcoords="offset points",
+                    xytext=(0, 13), ha="center", color=col, fontsize=6.0)
+        ax.annotate("%d bits" % bits, (x, 0.5), textcoords="offset points",
+                    xytext=(0, -34), ha="center", color=TXTDIM, fontsize=5.8)
+    ax.plot([0, 4.2], [0.5, 0.5], color=ACCENT, lw=1.2, zorder=2)
+    ax.plot([4.2, n - 1], [0.5, 0.5], color=EDGE, lw=1.2, ls="--", zorder=2)
+    ax.set_ylim(0.14, 0.85)
+    ax.set_xlim(-0.6, n - 0.4)
     ax.set_yticks([])
-    ax.set_xlabel("modulus size in bits")
-    ax.annotate("factored", (830, 0.28), color=ACCENT, fontsize=6.6,
+    ax.set_xticks([])
+    ax.annotate("factored", (2.0, 0.29), color=ACCENT, fontsize=6.6,
                 ha="center")
-    ax.annotate("not factored", (1500, 0.28), color=TXTDIM, fontsize=6.6,
+    ax.annotate("not factored", (5.6, 0.29), color=TXTDIM, fontsize=6.6,
                 ha="center")
     ax.spines["left"].set_visible(False)
+    ax.spines["bottom"].set_visible(False)
     style(ax)
     save(fig, "fig_rsa_ladder")
 
@@ -239,16 +244,17 @@ def fig_galactic():
     new = [10 ** (0.30 * v) for v in x]
     ax.plot(x, old, color=ACCENTDIM, lw=1.4, label="best previously known")
     ax.plot(x, new, color=AMBER, lw=1.6, label="the new algorithm")
-    ax.axvspan(5.6, 7.2, color=AMBER, alpha=0.13)
-    ax.annotate("the parameter sets\nthat are deployed", (6.4, 3.0),
-                color=AMBER, fontsize=6.8, ha="center")
+    ax.axvspan(5.6, 7.3, color=AMBER, alpha=0.13)
+    ax.annotate("the parameter sets\nthat are deployed", (6.45, 2.0e5),
+                color=AMBER, fontsize=6.6, ha="center", va="center")
     ax.annotate("where the new bound\nwould bite, at a rank\nnobody uses",
-                (3.0, 40), color=TXTDIM, fontsize=6.8, ha="center")
+                (2.6, 1.2e2), color=TXTDIM, fontsize=6.6, ha="center",
+                va="center")
     ax.set_yscale("log")
     ax.set_xlabel("size of the instance")
     ax.set_ylabel("cost of the attack")
     ax.set_xticks([])
-    ax.legend(loc="lower right", fontsize=6.8)
+    ax.legend(loc="upper left", fontsize=6.6)
     style(ax)
     save(fig, "fig_galactic")
 
@@ -445,27 +451,26 @@ def fig_agility():
 def fig_deadline2():
     fig, ax = canvas(W, 2.6)
     bands = [
-        ("short-lived data", 2027, 2031, ACCENTDIM),
-        ("medium-lived data", 2027, 2033, AMBER),
-        ("long-lived data", 2027, 2036, AMBER),
+        ("short-lived data", 2027, 2031, ACCENTDIM, 0.46),
+        ("medium-lived data", 2027, 2033, AMBER, 0.30),
+        ("long-lived data", 2027, 2036, AMBER, 0.14),
     ]
-    for name, x0, x1, col in bands:
-        ax.add_patch(Rectangle((x0, 0.30), x1 - x0, 0.17, facecolor=col,
+    for name, x0, x1, col, yy in bands:
+        ax.add_patch(Rectangle((x0, yy), x1 - x0, 0.10, facecolor=col,
                                alpha=0.32, edgecolor=col, linewidth=0.9,
                                zorder=3))
-        note(ax, x0 + 0.25, 0.385, name, color=TXT, size=6.6)
+        note(ax, x0 + 0.30, yy + 0.05, name, color=TXT, size=6.6)
     ax.plot([2027, 2027], [0.22, 0.56], color=ACCENT, lw=1.3, zorder=4)
     note(ax, 2027, 0.60, "migration starts", color=ACCENT, size=6.6,
          ha="center", weight="bold")
     ax.plot([2035, 2035], [0.22, 0.56], color=AMBER, lw=1.3, ls="--", zorder=4)
     note(ax, 2035, 0.60, "the quantum clock", color=AMBER, size=6.6,
          ha="center", weight="bold")
-    note(ax, 2029.5, 0.14,
-         "the shaded span is the part of each confidentiality window that "
-         "is exposed if the work has not finished",
-         color=TXTDIM, size=6.3, ha="center")
-    ax.set_xlim(2025.5, 2038)
-    ax.set_ylim(0.05, 0.7)
+    note(ax, 2031.6, 0.055,
+         "the shaded span is the exposed part of each window",
+         color=TXTDIM, size=6.2, ha="center")
+    ax.set_xlim(2026.2, 2037.4)
+    ax.set_ylim(0.02, 0.72)
     ax.axis("off")
     save(fig, "fig_deadline2")
 

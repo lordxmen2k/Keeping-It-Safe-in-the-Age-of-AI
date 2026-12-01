@@ -1,211 +1,244 @@
 % =====================================================================
-%  Chapter 10 — The hybrid and the alternatives
+%  Chapter 9 — The signature gap
 % =====================================================================
-\chapter{The hybrid and the alternatives}
-\label{ch:hybrid}
+\chapter{The signature gap}
+\label{ch:siggap}
 
-\section{What a hybrid is, exactly}
+\section{Why the two halves of TLS are not in the same place}
 
-A hybrid combines two key exchanges so that the session key depends on
-both. The construction is not exotic: the two shared secrets are
-concatenated and expanded with a key derivation function, and the result
-is the session key.
+The measurement in Chapter~\ref{ch:census} contains a single sentence
+that a migration plan cannot ignore: 49.3 per cent of 32,011 domains
+negotiate a hybrid\idx{Hybrid key exchange} post-quantum key exchange, and 0 per cent serve a
+post-quantum certificate.
 
-RFC 10024, published in August 2026, standardises three groups for
-TLS~1.3 on exactly this pattern. For the group that matters here,
-\code{X25519MLKEM768}, the specification says the shared secret "is the
-concatenation of the ML-KEM shared secret and the X25519 shared secret.
-The shared secret is 64 bytes (32 bytes for each part)", and requires
-that both parties process the elliptic-curve part with all its validity
-checks, "including the all-zero shared secret check for X25519".
+The two numbers are about the same handshake. One of them has moved and
+the other has not, and the reason is not that certificates are harder. It
+is that a certificate is not a signature.
+
+\section{What a certificate is}
+
+A certificate is a signature over an identity statement, with four other
+things attached to it, and the other four are why it has not moved.
+
+\textbf{It is a statement about a name.} The certificate says that this
+public key belongs to this host. A post-quantum signature changes the
+arithmetic of the proof, not the semantics of the statement, and every
+client that validates a certificate has to accept the new algorithm
+identifier.
+
+\textbf{It is a claim about a chain.} The certificate is signed by an
+issuer, which is signed by another issuer, and the root\idx{Root certificate} is compiled into
+a trust store that is distributed by a browser or an operating system.
+A post-quantum signature at the leaf level is useless unless the whole
+chain --- or at least the root --- is post-quantum, and the root is the
+part with a ten-year life and a cross-vendor compatibility requirement.
+
+\textbf{It has a validity period and a revocation\idx{Revocation} path.} A certificate
+that cannot be revoked is a certificate that has to be short-lived, and
+short-lived certificates are an operational commitment: renewal has to be
+automated, and every automated renewal is a continuously-available
+signing key.
+
+\textbf{It is verified by every client, every time.} A server presents
+its certificate on every connection. A larger signature is a larger
+handshake, multiplied by every connection the server handles.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.94\textwidth]{../figures/fig_hybrid2.pdf}
-\caption{The hybrid key exchange. Two independent agreements produce two
-independent secrets; the session key is derived from both. An adversary
-who breaks one has learned nothing, because the other half is still
-unknown to them.}
-\label{fig:hybrid2}
+\includegraphics[width=0.95\textwidth]{../figures/fig_siggap.pdf}
+\caption{The two halves of the handshake and their position. The key
+exchange is negotiated per connection by the client and the server, and
+nothing outside the connection depends on the choice. The certificate is
+bound by the trust store, the compatibility requirements of every client
+that has ever connected, and a validity period that a change of algorithm
+cannot shorten.}
+\label{fig:siggap}
 \end{figure}
 
-The order is not cosmetic. RFC 10024 puts the ML-KEM secret first in this
-group, and gives the reason: SP 800-56C approves HKDF with two distinct
-shared secrets on the condition that the first is computed by a
-FIPS-approved key-establishment scheme.
+\section{How far behind the certificate is}
 
-\section{What the hybrid buys, and what it does not}
-
-The property is straightforward and worth stating precisely, because the
-popular version of it is wrong.
-
-\begin{quote}
-The session key is not recoverable by breaking either half alone.
-\end{quote}
-
-It is not that the hybrid is safe if either half survives. It is that
-\emph{both} halves are required. An adversary who breaks the classical
-half has the X25519 secret and not the ML-KEM one, and the session key
-is 32 bytes of entropy away from them.
-
-What the hybrid does not do is protect against an adversary who breaks
-both, and there is a case in which that is exactly what happens.
-
-\begin{seamnote}{The point that is easy to miss, and that the 30 November
-results have made sharp}
-A hybrid of ML-KEM and X25519 does not combine two different
-mathematical foundations. It combines a post-quantum lattice scheme with
-an elliptic-curve scheme, and a sufficiently large quantum computer
-breaks \emph{both} --- the second with Shor's algorithm, exactly as it
-breaks RSA.
-
-So the quantum resistance of a hybrid rests entirely on the ML-KEM half.
-The X25519 half is there to protect against the classical adversary, which
-is the adversary that exists today. That is a perfectly good reason to
-run the hybrid, and it is not the reason the review group's
-recommendation reads the way it does.
-
-The review group's recommendation is to encourage hybrids "that combine
-schemes based on different mathematical foundations". A lattice scheme
-and an elliptic-curve scheme are not different foundations: a quantum
-computer breaks both. Different foundations means a lattice and something
-that is not a lattice --- and that is exactly the gap
-Chapter~\ref{ch:nextfamily} is about.
-\end{seamnote}
-
-The distinction matters because of the 30 November results. A hybrid of
-two lattice schemes would give no protection against a lattice advance,
-because both halves would fall together. A hybrid of a lattice scheme
-with something else survives it. That is the structural point of the
-review group's third recommendation, and it is the reason the field's
-answer to "what if ML-KEM falls" cannot be "ML-DSA-65 plus ML-KEM-768".
-
-\section{The composite, and the same argument in the signature direction}
-
-The composite signature is the same idea applied to signatures: one
-certificate carries more than one signature, and the policy says which
-combinations count.
-
-RFC 10073, published in November 2026, defines composite ML-DSA for
-Internet X.509. Under a policy of \emph{all}, the certificate is as
-strong as its strongest member: an adversary must break every algorithm
-to forge it. Under a policy of \emph{any}, it is as strong as its
-weakest --- which, for a mixed suite, is the classical member after a
-quantum computer exists.
-
-The same caveat applies. A composite of ML-DSA-65 and Ed25519 does not
-survive a quantum computer by virtue of being composite: Ed25519 falls
-to Shor, and the composite is then as strong as Ed25519's forgery, which
-is nothing. The composite survives the transition period --- it lets a
-certificate be verified by classical-only software while the lattice
-half does the work --- and it is a bridge, not a destination.
-
-For a root certificate, the destination is a hash-based signature, and
-the reasoning is the one in Chapter~\ref{ch:standards}: the root's
-lifetime is unbounded, and an unbounded lifetime is exactly where a
-conjectural scheme should not be relied upon.
+The gap is not a failure of engineering. It is a sequence of dates, and
+reading them in order explains the measurement.
 
 \begin{table}[htbp]
 \centering
 \small
-\begin{tabularx}{\textwidth}{@{}p{1.5in}p{1.4in}X@{}}
+\begin{tabularx}{\textwidth}{@{}p{1.5in}X@{}}
 \toprule
-\textbf{Combination} & \textbf{Survives} & \textbf{What it is for} \\
+\textbf{When} & \textbf{What happened} \\
 \midrule
-ML-KEM + X25519 & A classical break of either & The live channel. Quantum
-resistance comes from the ML-KEM half alone \\
+13 August 2024 & FIPS 204\idx{FIPS 204} finalises ML-DSA\idx{ML-DSA}. There is no way to put it in
+an X.509\idx{X.509} certificate, because there are no algorithm identifiers for it \\
 \addlinespace
-ML-DSA-65 + Ed25519 & A classical break of either & Live certificates,
-during the transition \\
+August 2026 & RFC 10024\idx{RFC 10024} standardises hybrid key agreement for TLS~1.3.
+Key exchange can be deployed now, and is \\
 \addlinespace
-ML-DSA-65 + SLH-DSA & A classical break of either & Long-lived
-certificates: the root, and anything whose verification must outlive
-the lattice conjecture \\
+October 2025 & RFC 9881\idx{RFC 9881} defines the ML-DSA algorithm identifiers for
+Internet X.509. The certificate problem becomes solvable \\
 \addlinespace
-ML-DSA-65 + a scheme on a different mathematical foundation & A lattice
-advance & The thing that does not exist yet, and the review group's
-third recommendation \\
+November 2026 & RFC 10073\idx{RFC 10073} defines composite\idx{Composite signature} ML-DSA for Internet X.509,
+so that a certificate can carry both a lattice and a classical signature
+under a policy that requires both \\
+\addlinespace
+21 May 2026 & The Certification Authorities' Forum minutes record Chrome
+150 shipping ML-DSA private trust anchors, and an ML-DSA X.509 pilot at
+Microsoft \\
+\addlinespace
+22 October 2026 & The Certification Authorities' Forum moves the
+"Allow ML-DSA" ballot out of its tracking list --- that is, the work is
+no longer a question mark for the working group \\
 \bottomrule
 \end{tabularx}
-\caption{What each combination actually survives. The last row is
-empty in the standards today, and it is the row with the longest lead
-time.}
-\label{tab:combos}
+\caption{Why the certificate lags the key exchange. A lattice signature
+could not go into a certificate for fourteen months after the standard
+existed, because the identifiers to put it there did not.}
+\label{tab:certlag}
 \end{table}
 
-\section{The cost, honestly}
+The fourteen-month gap between the standard and the identifiers is the
+whole explanation, and it is not an indictment of anybody. It is what
+happens when a cryptographic algorithm has to be made to fit inside a
+format designed for a different one, with compatibility constraints
+that nobody in the world can waive.
 
-The hybrid is not free, and a book that recommends it without the cost
-is selling something.
+\begin{seamnote}{Why the identifiers take so long}
+A certificate is a fixed structure with a signature algorithm identifier\idx{Algorithm identifier}
+in it, and that identifier is an object identifier that the IANA registry
+must carry. Adding one is easy. Adding one that every existing
+validator will accept, on every existing chain, with a policy that
+defines what "accepted" means when there are two signatures and either
+could be the one that counts --- that is a specification problem, and
+specification problems with compatibility constraints take about a year.
 
-\textbf{Bytes on the wire.} An ML-KEM-768 ciphertext is 1,088 bytes, added
-to every handshake, plus the X25519 share and the larger signatures.
+The composite is the part that took the longest, and it is the part that
+matters, because a certificate with two signatures and no rule about
+which one to check is a certificate every client implements differently.
+\end{seamnote}
 
-\textbf{CPU.} The encapsulation and decapsulation are cheap relative to
-an asymmetric classical operation, but they are not free, and on a
-constrained device or a high-connection-rate server they are a real cost.
+\section{The size of the problem, in bytes}
 
-\textbf{The compatibility tax.} A hybrid group only helps if both peers
-support it, which is why the negotiated list in a TLS ClientHello grew
-and why intermediaries that inspect handshakes --- middleboxes, protocol
-monitors, some security appliances --- have to be checked rather than
-assumed.
+A composite certificate is larger, and the size lands on the critical
+path.
 
-\textbf{Operational complexity.} Two algorithms means two failure modes,
-two sets of parameters, and two things to keep patched.
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{1.9in}p{0.9in}p{0.7in}X@{}}
+\toprule
+\textbf{Component} & \textbf{Bytes} & \textbf{Compared} & \textbf{Where it lands} \\
+\midrule
+ML-DSA-65 public key & 1,952 & vs 64 for Ed25519 & In every certificate and
+every handshake \\
+\addlinespace
+ML-DSA-65 signature & 3,309 & vs 64 for Ed25519 & In every certificate and
+every handshake \\
+\addlinespace
+Ed25519 public key & 32 & & \\
+\addlinespace
+Ed25519 signature & 64 & & \\
+\addlinespace
+SLH-DSA\idx{SLH-DSA}-SHA2-128s signature & 7,856 & & Only where the lifetime
+outlives the migration \\
+\addlinespace
+ML-KEM\idx{ML-KEM}-768 ciphertext & 1,088 & & Once per handshake \\
+\bottomrule
+\end{tabularx}
+\caption{The size consequences, from FIPS 203 and 204. A composite
+certificate with a two-signature chain is measured in kilobytes rather
+than hundreds of bytes, and it is presented on every connection.}
+\label{tab:sizes}
+\end{table}
 
-What it buys is a session key that a classical adversary cannot compute
-and that a future quantum adversary cannot compute either, without
-breaking the lattice assumption that the whole post-quantum programme
-rests on.
+This is why the Certification Authorities' Forum's decision to shorten
+public TLS certificate validity periods cuts both ways. Short lifetimes
+make a large certificate less costly to rotate --- a 3,309-byte signature
+is fine if you re-issue every few weeks --- and they make it harder to
+run, because renewal has to be automated and the signing key has to be
+continuously available.
 
-\section{The alternatives, honestly}
+The Certigo survey is the evidence for the second half: 61 per cent of
+those surveyed were very or extremely concerned about short certificate
+lifespans, which is a reasonable response to being handed a 47-day
+renewal obligation.
 
-Two other responses to the same problem are worth weighing, and both are
-recommended by the review group alongside the hybrid.
+\section{Where the gap is actually closable}
 
-\textbf{Use the highest security level the application supports.} ML-KEM-
-1024 is category 5, ML-DSA-87 is category 5, and the review group
-recommends exactly this: "choose the highest security level each
-application can support". The cost is bytes and CPU, and for some
-constrained devices the highest level is not affordable. This is the
-response for the things a hybrid cannot protect --- the long-lived
-artefacts --- because the security margin buys time rather than
-diversity.
+There is one part of the estate where the certificate problem is much
+easier than it is on the public web, and it is the part that matters
+most to the organisations this book is for.
 
-\textbf{Standardise more families.} This is Chapter~\ref{ch:nextfamily},
-and it is the response with the longest lead time of anything in this
-book.
+\textbf{A private PKI has no compatibility constraint.} There is no
+browser trust store to update, no public root programme, no requirement
+that a certificate conform to a public baseline. An organisation that
+issues its own certificates to its own services can put a composite
+signature on them in 2027 and there is nobody to ask for permission.
 
-\begin{keytakeaways}
-\item A hybrid's guarantee is that both halves are required, not that
-either surviving is enough.
-\item A hybrid of a lattice scheme with an elliptic-curve scheme does not
-combine different mathematical foundations, and a quantum computer breaks
-both halves. The quantum resistance of the hybrid is the lattice half
-alone.
-\item The composite signature is the same idea applied to signatures, and
-it is a bridge for the transition period rather than a destination. A
-mixed composite does not survive a quantum computer.
-\item The honest cost is bytes, CPU, compatibility and complexity, and it
-is worth paying.
-\item Two alternatives deserve the same consideration: the highest
-security level the application supports, and standardising a second
-family on different foundations.
-\end{keytakeaways}
+This is the asymmetry that should shape a plan. The public web's
+certificate problem is a multi-year, multi-party standards negotiation
+that an organisation does not control. A private trust domain's
+certificate problem is an afternoon with RFC 10073 and a key store.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{1.5in}X X@{}}
+\toprule
+\textbf{Part of the estate} & \textbf{What the certificate gap means there} &
+\textbf{What to do} \\
+\midrule
+Public web, customer-facing & Controlled by the CA/Browser Forum process.
+A 2027 plan is a plan to be ready when the browser is & Plan the
+composite; do not expect to be first \\
+\addlinespace
+Partner integrations, supplier links & Each partner is a separate
+negotiation, and the certificate is usually the blocker & Ask, with the
+composite in hand, early \\
+\addlinespace
+Internal services, service mesh, private CA & Entirely under your control,
+and the certificate can carry a composite signature immediately & Move
+this first; it is the cheapest migration in the estate \\
+\addlinespace
+Code signing, firmware, containers & Different problem, different
+standard, and the same 30 November news applies & Inventory separately;
+the "certificate" gap does not describe it \\
+\bottomrule
+\end{tabularx}
+\caption{The certificate gap, disaggregated. The row in the middle is the
+one an organisation can act on by itself, and it is usually the largest
+by key count.}
+\label{tab:certgap}
+\end{table}
 
 \begin{commonmyths}
-\item \textbf{``A hybrid is safe if either half survives.''} It is safe
-if both are required and only one falls. Saying it the other way
-round makes a hybrid sound like it is doing more than it is.
-\item \textbf{``A hybrid protects against a quantum computer.''} It
-protects against a quantum computer to the extent that its
-post-quantum half does. The classical half is there for the adversary
-that exists now.
-\item \textbf{``A composite signature is quantum-safe.''} A composite of
-ML-DSA and Ed25519 is exactly as quantum-safe as Ed25519, which is not
-at all. Composites buy transition compatibility.
-\item \textbf{``The hybrid is too expensive to deploy.''} The cost is
-real and measurable, and the comparison is not with doing nothing; it is
-with the cost of the exposure window in Chapter~\ref{ch:cost}.
+\item \textbf{``Certificates are harder than key exchange, so they are
+further behind.''} They are behind for a specific reason: there was no
+way to put a lattice signature in an X.509 certificate until October 2025.
+The gap is a specification gap, and specification gaps close.
+\item \textbf{``The public web will never have post-quantum
+certificates.''} Chrome 150 shipped ML-DSA private trust anchors in
+2026 and the Certification Authorities' Forum has moved the ML-DSA
+question out of its tracking list. The question is when, not whether.
+\item \textbf{``Short certificate lifetimes solve the size problem.''}
+They help, and they create a renewal obligation that many organisations
+cannot meet with the key custody they currently have.
+\item \textbf{``A private CA can ignore the certificate problem.''} It
+cannot ignore it; it can solve it early. The gap there is the
+organisation's own inertia, not somebody else's standards process.
 \end{commonmyths}
+
+\begin{keytakeaways}
+\item A certificate is a signature plus four other things --- a name, a
+chain to a trust anchor\idx{Trust anchor}, a validity period with a revocation path, and a
+client-side verification requirement --- and the other four are what
+have held it back.
+\item A lattice signature could not go into an X.509 certificate until
+RFC 9881 in October 2025, and the composite form needed RFC 10073 in
+November 2026.
+\item The composite is measured in kilobytes and is presented on every
+connection, so short lifetimes help and renewal automation is required.
+\item The public web is a multi-party standards negotiation. The private
+trust domain is not, and that is where the earliest migration is
+available.
+\item The measure to take now is not "when will browsers do it" but "what
+in my estate can I do this quarter, without asking anyone".
+\end{keytakeaways}

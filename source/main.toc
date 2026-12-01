@@ -1,0 +1,125 @@
+\babel@toc {english}{}\relax 
+\contentsline {chapter}{Preface}{xx}{chapter*.1}%
+\contentsline {chapter}{How to Use This Book}{xxii}{chapter*.2}%
+\contentsline {part}{I\hspace {1em}The Field at 30 November 2026}{1}{part.1}%
+\contentsline {chapter}{\numberline {1}Five clocks}{2}{chapter.1}%
+\contentsline {section}{\numberline {1.1}A deadline is not a date}{2}{section.1.1}%
+\contentsline {section}{\numberline {1.2}The five clocks}{3}{section.1.2}%
+\contentsline {section}{\numberline {1.3}What the coverage got wrong}{4}{section.1.3}%
+\contentsline {section}{\numberline {1.4}What this book does with it}{5}{section.1.4}%
+\contentsline {chapter}{\numberline {2}The 2026 records field}{7}{chapter.2}%
+\contentsline {section}{\numberline {2.1}What the records are}{7}{section.2.1}%
+\contentsline {section}{\numberline {2.2}The estimate, and how it moved}{7}{section.2.2}%
+\contentsline {section}{\numberline {2.3}The threshold result, and what a threshold is}{9}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Logical qubits, and the requirement}{9}{section.2.4}%
+\contentsline {section}{\numberline {2.5}What the records mean for a deadline}{10}{section.2.5}%
+\contentsline {chapter}{\numberline {3}What NIST standardised, and what it did not}{13}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Three standards and a date}{13}{section.3.1}%
+\contentsline {section}{\numberline {3.2}IR 8547, and the four words that matter}{14}{section.3.2}%
+\contentsline {section}{\numberline {3.3}What the standard does not do}{15}{section.3.3}%
+\contentsline {section}{\numberline {3.4}The Internet side of the same standard}{16}{section.3.4}%
+\contentsline {part}{II\hspace {1em}The Cryptanalytic Clock}{18}{part.2}%
+\contentsline {chapter}{\numberline {4}RSA-896}{19}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Nineteen days, twice}{19}{section.4.1}%
+\contentsline {section}{\numberline {4.2}What was actually done}{20}{section.4.2}%
+\contentsline {section}{\numberline {4.3}The sentence that answers the question}{21}{section.4.3}%
+\contentsline {section}{\numberline {4.4}What it means for a plan}{21}{section.4.4}%
+\contentsline {section}{\numberline {4.5}The second, larger point}{21}{section.4.5}%
+\contentsline {chapter}{\numberline {5}The galactic attack}{24}{chapter.5}%
+\contentsline {section}{\numberline {5.1}What was released}{24}{section.5.1}%
+\contentsline {section}{\numberline {5.2}What a quasi-polynomial quantum algorithm is}{24}{section.5.2}%
+\contentsline {section}{\numberline {5.3}What it does not attack}{26}{section.5.3}%
+\contentsline {section}{\numberline {5.4}What it does change}{26}{section.5.4}%
+\contentsline {section}{\numberline {5.5}The four papers read together}{27}{section.5.5}%
+\contentsline {section}{\numberline {5.6}How the result was found}{28}{section.5.6}%
+\contentsline {chapter}{\numberline {6}The Lean}{30}{chapter.6}%
+\contentsline {section}{\numberline {6.1}A theorem you can run}{30}{section.6.1}%
+\contentsline {section}{\numberline {6.2}What it does and does not establish}{30}{section.6.2}%
+\contentsline {section}{\numberline {6.3}The honest qualifications}{31}{section.6.3}%
+\contentsline {section}{\numberline {6.4}Why this belongs in a book about deadlines}{32}{section.6.4}%
+\contentsline {chapter}{\numberline {7}The assessment}{35}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Fourteen days}{35}{section.7.1}%
+\contentsline {section}{\numberline {7.2}What the assessment says}{35}{section.7.2}%
+\contentsline {section}{\numberline {7.3}The six recommendations}{36}{section.7.3}%
+\contentsline {section}{\numberline {7.4}What the laboratory itself said}{38}{section.7.4}%
+\contentsline {section}{\numberline {7.5}What a reader should take from all this}{38}{section.7.5}%
+\contentsline {chapter}{\numberline {8}What an AI does to a complexity class}{41}{chapter.8}%
+\contentsline {section}{\numberline {8.1}The distinction the whole book turns on}{41}{section.8.1}%
+\contentsline {section}{\numberline {8.2}The lattice problems, stated properly}{41}{section.8.2}%
+\contentsline {section}{\numberline {8.3}Where the new algorithm sits}{42}{section.8.3}%
+\contentsline {section}{\numberline {8.4}What the converse papers add}{43}{section.8.4}%
+\contentsline {section}{\numberline {8.5}What a formalised theorem adds}{44}{section.8.5}%
+\contentsline {section}{\numberline {8.6}Calibrating belief, which is the actual problem}{44}{section.8.6}%
+\contentsline {section}{\numberline {8.7}Classifying the next headline}{46}{section.8.7}%
+\contentsline {part}{III\hspace {1em}The census}{47}{part.3}%
+\contentsline {chapter}{\numberline {9}The census of vulnerable systems}{49}{chapter.9}%
+\contentsline {section}{\numberline {9.1}Four measurements of four different things}{49}{section.9.1}%
+\contentsline {section}{\numberline {9.2}CryptoCensus: four million assets, none of them post-quantum}{49}{section.9.2}%
+\contentsline {section}{\numberline {9.3}The web: half-migrated key exchange, unmigrated certificates}{51}{section.9.3}%
+\contentsline {section}{\numberline {9.4}SSH, and the devices nobody measures}{51}{section.9.4}%
+\contentsline {section}{\numberline {9.5}Organisations, not estates}{53}{section.9.5}%
+\contentsline {section}{\numberline {9.6}What the four agree on}{53}{section.9.6}%
+\contentsline {chapter}{\numberline {10}The signature gap}{55}{chapter.10}%
+\contentsline {section}{\numberline {10.1}Why the two halves of TLS are not in the same place}{55}{section.10.1}%
+\contentsline {section}{\numberline {10.2}What a certificate is}{55}{section.10.2}%
+\contentsline {section}{\numberline {10.3}How far behind the certificate is}{56}{section.10.3}%
+\contentsline {section}{\numberline {10.4}The size of the problem, in bytes}{58}{section.10.4}%
+\contentsline {section}{\numberline {10.5}Where the gap is actually closable}{59}{section.10.5}%
+\contentsline {part}{IV\hspace {1em}What Is Available, and What It Costs}{61}{part.4}%
+\contentsline {chapter}{\numberline {11}What is available}{62}{chapter.11}%
+\contentsline {section}{\numberline {11.1}The short answer}{62}{section.11.1}%
+\contentsline {section}{\numberline {11.2}A library is not a deployment}{62}{section.11.2}%
+\contentsline {section}{\numberline {11.3}Four questions to ask, in order}{65}{section.11.3}%
+\contentsline {section}{\numberline {11.4}What is not available, and will not be soon}{65}{section.11.4}%
+\contentsline {chapter}{\numberline {12}The hybrid and the alternatives}{67}{chapter.12}%
+\contentsline {section}{\numberline {12.1}What a hybrid is, exactly}{67}{section.12.1}%
+\contentsline {section}{\numberline {12.2}What the hybrid buys, and what it does not}{68}{section.12.2}%
+\contentsline {section}{\numberline {12.3}The composite, and the same argument in the signature direction}{68}{section.12.3}%
+\contentsline {section}{\numberline {12.4}The cost, honestly}{69}{section.12.4}%
+\contentsline {section}{\numberline {12.5}The alternatives, honestly}{70}{section.12.5}%
+\contentsline {chapter}{\numberline {13}The exposure model}{72}{chapter.13}%
+\contentsline {section}{\numberline {13.1}Turning "how long have we got" into arithmetic}{72}{section.13.1}%
+\contentsline {section}{\numberline {13.2}The formula}{73}{section.13.2}%
+\contentsline {section}{\numberline {13.3}How the computation is done}{73}{section.13.3}%
+\contentsline {section}{\numberline {13.4}The results}{74}{section.13.4}%
+\contentsline {section}{\numberline {13.5}What the model does not claim}{76}{section.13.5}%
+\contentsline {chapter}{\numberline {14}The plan}{78}{chapter.14}%
+\contentsline {section}{\numberline {14.1}Why the order matters more than the content}{78}{section.14.1}%
+\contentsline {section}{\numberline {14.2}Step one: the inventory}{78}{section.14.2}%
+\contentsline {section}{\numberline {14.3}Step two: sort by lifetime, not by system}{80}{section.14.3}%
+\contentsline {section}{\numberline {14.4}Step three: move the perimeter, not the estate}{81}{section.14.4}%
+\contentsline {section}{\numberline {14.5}Step four: move the private PKI}{81}{section.14.5}%
+\contentsline {section}{\numberline {14.6}Step five: treat the long tail separately}{83}{section.14.6}%
+\contentsline {section}{\numberline {14.7}Step six: require agility, and publish the anchor}{83}{section.14.7}%
+\contentsline {part}{V\hspace {1em}The Long Tail}{84}{part.5}%
+\contentsline {chapter}{\numberline {15}Crypto-agility}{85}{chapter.15}%
+\contentsline {section}{\numberline {15.1}What agility is}{85}{section.15.1}%
+\contentsline {section}{\numberline {15.2}Three places agility has to live}{85}{section.15.2}%
+\contentsline {section}{\numberline {15.3}What agility costs}{87}{section.15.3}%
+\contentsline {section}{\numberline {15.4}What the 30 November results do to agility}{87}{section.15.4}%
+\contentsline {section}{\numberline {15.5}How to buy it, in the order that works}{87}{section.15.5}%
+\contentsline {chapter}{\numberline {16}The next family}{91}{chapter.16}%
+\contentsline {section}{\numberline {16.1}The recommendation with the longest lead time}{91}{section.16.1}%
+\contentsline {section}{\numberline {16.2}The portfolio as it stands}{91}{section.16.2}%
+\contentsline {section}{\numberline {16.3}What 2022 taught the field}{93}{section.16.3}%
+\contentsline {section}{\numberline {16.4}What diversity costs, and what it buys}{94}{section.16.4}%
+\contentsline {section}{\numberline {16.5}What an operator can actually do}{94}{section.16.5}%
+\contentsline {chapter}{\numberline {17}What the census cannot see}{97}{chapter.17}%
+\contentsline {section}{\numberline {17.1}The shape of the blind spot}{97}{section.17.1}%
+\contentsline {section}{\numberline {17.2}The census of the census}{97}{section.17.2}%
+\contentsline {section}{\numberline {17.3}The blind spot the censuses cannot fix either}{98}{section.17.3}%
+\contentsline {section}{\numberline {17.4}What to do about the part you cannot see}{98}{section.17.4}%
+\contentsline {chapter}{\numberline {18}What the deadline is}{100}{chapter.18}%
+\contentsline {section}{\numberline {18.1}What the quarter established}{100}{section.18.1}%
+\contentsline {section}{\numberline {18.2}What the deadline is}{100}{section.18.2}%
+\contentsline {section}{\numberline {18.3}What to do in 2027}{101}{section.18.3}%
+\contentsline {section}{\numberline {18.4}What to stop doing}{103}{section.18.4}%
+\contentsline {section}{\numberline {18.5}And one last thing}{103}{section.18.5}%
+\contentsline {chapter}{What's Next}{105}{chapter*.53}%
+\contentsline {chapter}{Glossary}{106}{chapter*.54}%
+\contentsline {chapter}{Notes and References}{110}{chapter*.55}%
+\contentsline {chapter}{Further Reading}{116}{chapter*.56}%
+\contentsline {chapter}{Index}{118}{chapter*.56}%
+\contentsline {chapter}{Acknowledgments}{119}{chapter*.57}%
+\contentsline {chapter}{About the Author}{121}{chapter*.58}%
+\contentsline {chapter}{Colophon}{122}{chapter*.59}%

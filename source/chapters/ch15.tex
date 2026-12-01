@@ -1,165 +1,215 @@
 % =====================================================================
-%  Chapter 15 — What the census cannot see
+%  Chapter 13 — Crypto-agility
 % =====================================================================
-\chapter{What the census cannot see}
-\label{ch:blindspots}
+\part{The Long Tail}
+\thispagestyle{opener}
+%% Agility, the next family, and what the census cannot see.
 
-\section{The shape of the blind spot}
+\chapter{Crypto-agility}
+\label{ch:agility}
 
-Every census in Chapter~\ref{ch:census} has a universe, and every census
-is blind outside it. The measurements are good enough to be useful and
-narrow enough to mislead if they are quoted without their limits.
+\section{What agility is}
 
-What is missing from all four is the same category of thing, and it is
-the category that matters most: the cryptography an organisation owns and
-that nobody outside can observe.
+Crypto-agility\idx{Agility} is the ability to change an algorithm without changing
+everything around it. It sounds like a feature and it is closer to a
+property, in the way that modifiability is a property of a design rather
+than a feature of a product.
+
+The word entered the standards vocabulary through the European Union's
+work on post-quantum readiness, and it has been slightly spoiled ever
+since by the industry use of "crypto-agile" to mean "we support
+TLS~1.3", which is not agility at all but a version number.
+
+What follows is a more demanding definition, and the rest of the chapter
+is about where agility has to live and what it costs.
+
+\section{Three places agility has to live}
+
+An estate is not agile because one layer of it is. There are three layers,
+and an organisation can be completely stuck at any one of them.
 
 \begin{table}[htbp]
 \centering
 \small
-\begin{tabularx}{\textwidth}{@{}p{1.7in}X X@{}}
+\begin{tabularx}{\textwidth}{@{}p{1.5in}X p{1.35in}@{}}
 \toprule
-\textbf{Blind spot} & \textbf{Why the censuses cannot see it} & \textbf{How it
-gets found} \\
+\textbf{Layer} & \textbf{What agility means here} & \textbf{Stuck looks like} \\
 \midrule
-The shadow PKI & Internal certificate authorities that publish nothing
-publicly and are not in any transparency log. A census of certificates
-finds the certificates; it does not find the authority that signs them &
-An inventory. Nothing else finds it \\
+The protocol & The algorithm is negotiated rather than compiled in, and
+the negotiation is extended by the peers rather than by the protocol's
+authors & The protocol has a fixed algorithm list with no extension
+mechanism, or an extension mechanism that nobody implements \\
 \addlinespace
-Keys that are not keys on disk & Private keys held in a hardware module,
-in a secret manager, in an environment variable, or generated and used in
-memory and never stored & An inventory, and a conversation with whoever
-owns the system \\
+The trust anchor\idx{Trust anchor} & The certificate can carry more than one signature, and
+the policy says what counts & The certificate carries exactly one
+signature, so changing the algorithm means reissuing every certificate
+in the chain \\
 \addlinespace
-Vendor products & The cryptography inside a device or a service the
-organisation does not control. The Certification Authorities' Forum
-names this explicitly when it scopes its own certificate-lifetime rules
-& A contract term, and a question to the supplier \\
-\addlinespace
-The archive & Data encrypted years ago under a key that was rotated and
-retained, or archived and forgotten. No scan reaches it & An inventory,
-again, and the retention schedule \\
-\addlinespace
-Embedded and constrained devices & Equipment with no inventory mechanism
-and no agent to run one: a controller, a meter, a medical device, a
-drive & Procurement, and the vendor's documentation \\
-\addlinespace
-SSH host keys in the wild & The internet scan sees the hosts. The key
-material is a file on each one, and whether it is unique is a separate
-question & An inventory of what your own hosts present \\
+The application & The key store, the configuration and the code path
+can be pointed at a different algorithm without a release & The algorithm
+name is a compile-time constant in a library, and changing it means
+shipping a binary \\
 \bottomrule
 \end{tabularx}
-\caption{The blind spots, and the only instrument that reaches them.
-Four of the six are found by an inventory; the other two are found by
-asking somebody.}
-\label{tab:blindspots}
+\caption{Where agility has to live, and what being stuck at each one
+looks like.}
+\label{tab:agility}
 \end{table}
 
-\section{The census of the census}
+The third row is where most estates are, and it is the row nobody
+measures, because it is a property of a codebase rather than of a
+configuration. An application whose key-exchange algorithm is a constant
+in a protocol library does not have a migration; it has a rewrite, and a
+rewrite has a duration, and a duration lands in the $Y$ of the exposure
+model.
 
-There is a second-order point here, and it is the one that should change
-how a reader uses the numbers in Chapter~\ref{ch:census}.
+\begin{seamnote}{The test}
+An organisation is agile in a given place if it can answer "what would we
+do on the morning we are told to change the algorithm?" with a plan that
+does not include "release a new version of everything".
 
-Those numbers are measurements of \emph{artefacts in public}. A container
-image is public. A TLS certificate served to a scanner is public. A
-survey response is, in a weaker sense, public. What none of them measure
-is the internal estate of the organisation reading the chapter.
-
-And the internal estate is where the migration actually happens. The
-public web's certificate problem is a standards negotiation between
-browser vendors and certificate authorities, and it will be solved
-without the reader's participation. The internal estate's certificate
-problem is entirely the reader's own, and it is the larger one by key
-count.
-
-\begin{seamnote}{How to use the numbers honestly}
-The census numbers are an argument about the world, not about you. They
-establish that the transition is incomplete everywhere --- that the
-supporting libraries are installed and the keys are not, that the key
-establishment is migrating and the certificates are not, that the
-operational-technology estate is barely moving.
-
-They say nothing about the reader's own readiness, and the only thing
-that does is the inventory. A reader who cites 100 per cent of container
-image assets being quantum-vulnerable as evidence that their own estate
-is in trouble has made an inference the measurement does not support, in
-either direction.
+If the answer includes a release, the algorithm is compiled in, and the
+migration time\idx{Migration duration} is the release cycle times the estate size.
 \end{seamnote}
 
-\section{The blind spot the censuses cannot fix either}
+\section{What agility costs}
 
-The censuses also share a second limitation, and it is temporal.
+Agility is not free, and the bill has three lines.
 
-Every one of them is a snapshot. A census taken in 2026 tells you what
-was deployed on the day it ran, and it says nothing about how long the
-estate has been exposed, or whether it is being rotated, or whether a
-particular key was generated in 2014 and has been sitting in a
-configuration file ever since.
+\textbf{Size.} An algorithm list in a handshake, a second signature in
+every certificate, a second algorithm in every trust store. The
+Certificate Transparency\idx{Certificate transparency} and signature-verification code paths have to
+handle two algorithms, and the second one has to be implemented correctly
+rather than merely accepted.
 
-That matters more than it sounds, because the exposure model in
-Chapter~\ref{ch:cost} is entirely about time. The same RSA key has a
-very different meaning depending on whether it protected a session last
-Tuesday or a five-year-old archive. A census cannot date a key.
+\textbf{Code.} Every consumer of the algorithm has to handle the new one.
+This is the cost that is consistently underestimated, because it falls on
+every downstream system and on every library that wraps the primitive.
 
-The one thing the 30 November results add to this is a reason to want
-the dating rather than a reason to relax about it. The factoring record
-of Chapter~\ref{ch:rsa896} is an argument about the cost of attacking
-RSA-1024 \emph{now}, and an estate's exposure to it is a function of how
-many RSA-1024 keys are still in use and how long they have been there.
-Neither of those is a question a scan answers.
+\textbf{Process.} Somebody has to be able to decide, and somebody has to
+be able to act. An organisation with a change-advisory board and a
+quarterly release train has not bought agility; it has bought a schedule
+for changing algorithms, and a schedule is exactly what the 30 November
+results say not to rely on.
 
-\section{What to do about the part you cannot see}
+\section{What the 30 November results do to agility}
 
-Three instruments, and they are the same three instruments as
-Chapter~\ref{ch:plan}, applied to the invisible part of the estate.
+This is where the chapter earns its place, and the argument is
+straightforward.
 
-\textbf{The inventory, with the five fields.} It is the only thing that
-reaches a shadow PKI or a key in an environment variable, because it is
-the only thing that involves somebody asking.
+Suppose that the lattice advance of 30 November 2026 had been a break of
+ML-KEM\idx{ML-KEM} at deployable parameters. What would an organisation have been
+able to do?
 
-\textbf{The contract.} For everything inside a vendor's product, the
-instrument is a procurement document: the algorithm support that will
-exist at the end of the service life, the commitment to support a second
-algorithm, and the price of a reissue. The Certification Authorities'
-Forum made this point about its own certificate-lifetime rules --- they
-do not apply to code signing, payment systems, operational technology, or
-the cryptography inside a vendor's product --- and the same is true of
-every other rule written for the public web.
+\begin{itemize}
+\item In a hybrid\idx{Hybrid key exchange} deployment: replace the ML-KEM half with something
+else, and keep the traffic flowing. The hybrid was designed for this.
+\item In a composite\idx{Composite signature} certificate: present a second signature, and satisfy
+a policy that accepts either. The composite was designed for this.
+\item In an estate whose algorithm is compiled in: ship a new release of
+every dependent system, in the time remaining before the adversary
+arrives, which is measured in the same units as the exposure model in
+Chapter~\ref{ch:cost}.
+\end{itemize}
 
-\textbf{The archive, separately.} A census of live systems says nothing
-about what was encrypted years ago and is still readable. The exposure
-model's third band --- long-lived data --- is the one where the inventory
-has to reach back rather than out.
+The third case is the one the results make urgent. And the mitigation is
+not a better algorithm; it is an estate that can change algorithms without
+shipping binaries.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\textwidth]{../figures/fig_agility.pdf}
+\caption{The three layers and the time each takes to change. The protocol
+layer is measured in a configuration push, the trust layer in a renewal
+cycle, and the application layer in whatever it takes to ship a release
+to every dependent system. The exposure model prices the last one.}
+\label{fig:agility}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{1.9in}X@{}}
+\toprule
+\textbf{If the estate is} & \textbf{Then the time to change algorithm is} \\
+\midrule
+Negotiated in the protocol, with a second signature accepted by policy &
+A configuration push and a renewal cycle: weeks \\
+\addlinespace
+Negotiated in the protocol, with the algorithm compiled into the
+application & A release, to every dependent system, validated and
+deployed: months to years \\
+\addlinespace
+Not negotiated at all & A rewrite of the estate, which for a large
+estate is a project with its own project \\
+\bottomrule
+\end{tabularx}
+\caption{What agility buys, expressed as the time to change. These are
+the numbers that go into the migration duration $Y$, and $Y$ is in the
+exposure model.}
+\label{tab:agilitytime}
+\end{table}
+
+\section{How to buy it, in the order that works}
+
+\textbf{Inventory first, because agility is a property of the list and
+not of the technology.} You cannot change an algorithm in a system you
+have not found, and Chapter~\ref{ch:census} is a measurement of how many
+systems nobody has found.
+
+\textbf{Negotiate rather than compile, wherever the protocol allows it.}
+For key establishment\idx{Key establishment} this is free: the hybrid groups of RFC 10024\idx{RFC 10024} are
+negotiated, and a client that does not support one falls back to a
+classical group. For certificates it is not free, and it is the subject
+of Chapter~\ref{ch:siggap}.
+
+\textbf{Accept more than one signature, and write down the policy.} A
+certificate with two signatures and no rule about which one counts is
+worse than a certificate with one, because every implementation will
+guess differently. RFC 10073\idx{RFC 10073} defines the composite; the policy is the
+organisation's.
+
+\textbf{Keep the old algorithm, and keep the old verifier\idx{Legacy verifier}.} Agility is
+not the ability to forget. NIST's \emph{legacy use\idx{Legacy use}} category exists
+because a signature made in 2024 has to verify in 2054, and an estate
+that deleted its RSA verifier in 2027 has converted a migration into an
+outage.
+
+\textbf{Demand it of vendors, in writing, before the purchase.} The
+device with a ten-year service life is the one that will be asked to
+verify a signature in 2037. If its supplier cannot say which algorithm
+it will use, the question will be answered by whoever is still
+maintaining it in 2037.
 
 \begin{commonmyths}
-\item \textbf{``The censuses show the problem is everywhere, so it must
-be bad at home.''} The censuses show the problem is everywhere \emph{they
-can see}. The estate that is hardest to see is the one nobody measures,
-and it is usually the internal one.
-\item \textbf{``A scan found nothing, so there is nothing there.''} A
-scan finds what presents itself. Shadow internal certificate authorities,
-keys in environment variables and keys in vendor products do not present
-themselves.
-\item \textbf{``The certificates are the sensitive part, so the
-certificate census covers us.''} It covers the part that is public. The
-private PKI, the SSH hosts and the archives are the larger estate and the
-invisible one.
-\item \textbf{``We will re-run the census next year.''} A census is a
-snapshot and cannot be aged. What can be aged is the inventory, and only
-if somebody keeps it.
+\item \textbf{``TLS 1.3 means we are agile.''} TLS 1.3 is a version
+number. Agility is the ability to add an algorithm to a negotiated list
+that your own code can then use, and many implementations today have a
+TLS~1.3 stack with a single hard-coded key exchange.
+\item \textbf{``A hybrid is agility.''} A hybrid is one specific
+instance of it, and it covers key establishment only. Certificates,
+signing keys, archives and device firmware each need their own version
+of the property.
+\item \textbf{``Agility is too expensive to be worth it.''} The bill is
+bytes and code. The alternative bill is the exposure window in
+Chapter~\ref{ch:cost}, and the two are not comparable units.
+\item \textbf{``Being able to change algorithm means we can wait.''} It
+means the change is cheap. It does not make the change unnecessary, and
+waiting still costs the fraction of the window computed in the model.
 \end{commonmyths}
 
 \begin{keytakeaways}
-\item Four censuses measure four public universes, and none of them
-measures the reader's own internal estate.
-\item The blind spots are the shadow PKI, keys that never touch a disk,
-vendor products, the archive, embedded devices, and the age of what was
-found.
-\item Four of the six are found by an inventory; two are found by asking
-somebody, in a contract or a conversation.
-\item A census is a snapshot and cannot date a key, and the exposure model
-is entirely about time.
-\item The honest use of the census numbers is as evidence about the
-world, not as a measurement of the reader.
+\item Agility is a property, and it has to exist in the protocol, in the
+trust anchor and in the application. Being stuck in the third means the
+migration time is a release cycle.
+\item The cost is bytes in the handshake, code in every consumer, and
+process to decide and to act.
+\item The 30 November results are the argument for buying agility before
+you need it: a hybrid and a composite survive a scheme failure; a
+compiled-in algorithm does not.
+\item Keep the old algorithm and the old verifier. Deleting them converts
+a migration into an outage.
+\item Require agility of vendors in writing, because the device with the
+longest life is the one that will be asked to verify a signature in
+2037.
 \end{keytakeaways}

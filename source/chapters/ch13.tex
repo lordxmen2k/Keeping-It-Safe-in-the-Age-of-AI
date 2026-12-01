@@ -1,211 +1,281 @@
 % =====================================================================
-%  Chapter 13 — Crypto-agility
+%  Chapter 11 — The exposure model
 % =====================================================================
-\chapter{Crypto-agility}
-\label{ch:agility}
+\chapter{The exposure model}
+\label{ch:cost}
 
-\section{What agility is}
+\section{Turning "how long have we got" into arithmetic}
 
-Crypto-agility is the ability to change an algorithm without changing
-everything around it. It sounds like a feature and it is closer to a
-property, in the way that modifiability is a property of a design rather
-than a feature of a product.
+The hardest part of a migration plan is not the technology. It is that the
+question --- how long do we have --- has no answer, and the plan is
+usually written as though it did.
 
-The word entered the standards vocabulary through the European Union's
-work on post-quantum readiness, and it has been slightly spoiled ever
-since by the industry use of "crypto-agile" to mean "we support
-TLS~1.3", which is not agility at all but a version number.
+Gupta and Mittal's model, published in \emph{Cybersecurity} in 2026, is
+the most useful published attempt to make the question arithmetic.
+Their subject is enterprise cloud, and their instrument is a Monte Carlo
+simulation of the exposure risk that a cryptographically relevant quantum
+computer creates, evaluated against a plan with a start date and a
+duration.
 
-What follows is a more demanding definition, and the rest of the chapter
-is about where agility has to live and what it costs.
-
-\section{Three places agility has to live}
-
-An estate is not agile because one layer of it is. There are three layers,
-and an organisation can be completely stuck at any one of them.
+The model's inputs are five quantities, and four of them are things a
+reader can change.
 
 \begin{table}[htbp]
 \centering
 \small
-\begin{tabularx}{\textwidth}{@{}p{1.5in}X p{1.35in}@{}}
+\begin{tabularx}{\textwidth}{@{}p{0.95in}p{1.05in}X@{}}
 \toprule
-\textbf{Layer} & \textbf{What agility means here} & \textbf{Stuck looks like} \\
+\textbf{Symbol} & \textbf{Name} & \textbf{What it is} \\
 \midrule
-The protocol & The algorithm is negotiated rather than compiled in, and
-the negotiation is extended by the peers rather than by the protocol's
-authors & The protocol has a fixed algorithm list with no extension
-mechanism, or an extension mechanism that nobody implements \\
+$X$ & Confidentiality lifetime & How long the data must stay secret. Ten
+years is the paper's representative case \\
 \addlinespace
-The trust anchor & The certificate can carry more than one signature, and
-the policy says what counts & The certificate carries exactly one
-signature, so changing the algorithm means reissuing every certificate
-in the chain \\
+$Y$ & Migration duration & How long the migration takes once it starts.
+Six years is the paper's representative case \\
 \addlinespace
-The application & The key store, the configuration and the code path
-can be pointed at a different algorithm without a release & The algorithm
-name is a compile-time constant in a library, and changing it means
-shipping a binary \\
+$T_s$ & Migration start & The year the work begins. The variable the
+reader controls most easily \\
+\addlinespace
+$T_c$ & Migration completion & The year the work finishes, which is
+$T_s + Y$ \\
+\addlinespace
+$T_q$ & Q-day & The year a cryptographically relevant quantum computer\idx{Quantum computer, cryptographically relevant}\idx{CRQC}
+arrives. The variable nobody controls \\
 \bottomrule
 \end{tabularx}
-\caption{Where agility has to live, and what being stuck at each one
-looks like.}
-\label{tab:agility}
+\caption{The model's inputs. The plan is $T_s$ and $Y$; the exposure is
+$X$; the adversary is $T_q$.}
+\label{tab:factors}
 \end{table}
 
-The third row is where most estates are, and it is the row nobody
-measures, because it is a property of a codebase rather than of a
-configuration. An application whose key-exchange algorithm is a constant
-in a protocol library does not have a migration; it has a rewrite, and a
-rewrite has a duration, and a duration lands in the $Y$ of the exposure
-model.
+\section{The formula}
 
-\begin{seamnote}{The test}
-An organisation is agile in a given place if it can answer "what would we
-do on the morning we are told to change the algorithm?" with a plan that
-does not include "release a new version of everything".
+The exposed fraction\idx{Exposure fraction} of a confidentiality window\idx{Confidentiality window} is the fraction of the
+window that was still protected by vulnerable cryptography on the day the
+quantum computer arrived.
 
-If the answer includes a release, the algorithm is compiled in, and the
-migration time is the release cycle times the estate size.
-\end{seamnote}
+\begin{equation}
+f(T_q; T_s, X, Y) = \min\left(1,\ \max\left(0,\
+\frac{\min(T_q, T_c) - (T_q - X)}{X}\right)\right),
+\qquad T_c = T_s + Y .
+\end{equation}
 
-\section{What agility costs}
+Read it as an interval. The confidentiality window of a piece of data
+that has to stay secret for $X$ years, and which was encrypted
+classically at the moment the work started, runs from $T_q - X$ to
+$T_c$: the data is exposed if it was still classically protected when
+Q-day arrived and the migration had not yet finished. The numerator is
+the overlap; the denominator is the window.
 
-Agility is not free, and the bill has three lines.
+Two decision-support metrics come out of it.
 
-\textbf{Size.} An algorithm list in a handshake, a second signature in
-every certificate, a second algorithm in every trust store. The
-Certificate Transparency and signature-verification code paths have to
-handle two algorithms, and the second one has to be implemented correctly
-rather than merely accepted.
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
+  labelsep=0pt,font=\sffamily\bfseries\small,itemsep=4pt]
 
-\textbf{Code.} Every consumer of the algorithm has to handle the new one.
-This is the cost that is consistently underestimated, because it falls on
-every downstream system and on every library that wraps the primitive.
+\item[{$P(f > 0)$}] The probability that \emph{any} part of the last $X$
+years is exposed at Q-day. Whether the number is positive at all.
 
-\textbf{Process.} Somebody has to be able to decide, and somebody has to
-be able to act. An organisation with a change-advisory board and a
-quarterly release train has not bought agility; it has bought a schedule
-for changing algorithms, and a schedule is exactly what the 30 November
-results say not to rely on.
+\item[{$E[f]$}] The expected exposed fraction of the confidentiality
+window. How much of it, on average.
 
-\section{What the 30 November results do to agility}
+\end{description}
 
-This is where the chapter earns its place, and the argument is
-straightforward.
+Both are reported because they answer different questions. A plan can
+have a high probability of exposing a little, or a low probability of
+exposing a lot, and only one of those is a governance problem and the
+other a data-protection one.
 
-Suppose that the lattice advance of 30 November 2026 had been a break of
-ML-KEM at deployable parameters. What would an organisation have been
-able to do?
+\section{How the computation is done}
 
-\begin{itemize}
-\item In a hybrid deployment: replace the ML-KEM half with something
-else, and keep the traffic flowing. The hybrid was designed for this.
-\item In a composite certificate: present a second signature, and satisfy
-a policy that accepts either. The composite was designed for this.
-\item In an estate whose algorithm is compiled in: ship a new release of
-every dependent system, in the time remaining before the adversary
-arrives, which is measured in the same units as the exposure model in
-Chapter~\ref{ch:cost}.
-\end{itemize}
+The method is worth stating, because a Monte Carlo result without its
+inputs is a number with no meaning.
 
-The third case is the one the results make urgent. And the mitigation is
-not a better algorithm; it is an estate that can change algorithms without
-shipping binaries.
+The uncertainty in $T_q$ is represented by a distribution. The paper
+uses three --- a faster, a midline and a slower scenario for the arrival
+of the quantum computer --- and for the baseline work it constructs a
+piecewise-linear cumulative distribution through the stated points and
+adds a tail point at 40 years with cumulative probability 1, on the
+assumption that the remaining mass occurs between 30 and 40 years. The
+sampling is 200,000 runs, and for metrics bounded in $[0,1]$ the
+worst-case standard error is $\sqrt{0.25/N} \approx 1.1 \times 10^{-3}$.
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.94\textwidth]{../figures/fig_agility.pdf}
-\caption{The three layers and the time each takes to change. The protocol
-layer is measured in a configuration push, the trust layer in a renewal
-cycle, and the application layer in whatever it takes to ship a release
-to every dependent system. The exposure model prices the last one.}
-\label{fig:agility}
-\end{figure}
+The paper also computes two deterministic comparators against a single
+assumed Q-day $\tilde{T}_q$, because that is how organisations actually
+plan.
 
 \begin{table}[htbp]
 \centering
 \small
-\begin{tabularx}{\textwidth}{@{}p{1.9in}X@{}}
+\begin{tabularx}{\textwidth}{@{}p{1.7in}X@{}}
 \toprule
-\textbf{If the estate is} & \textbf{Then the time to change algorithm is} \\
+\textbf{Heuristic} & \textbf{The condition, and what it means} \\
 \midrule
-Negotiated in the protocol, with a second signature accepted by policy &
-A configuration push and a renewal cycle: weeks \\
+Forward-safety & No vulnerable cryptography at Q-day: $T_c \leq
+\tilde{T}_q$, so $T_s \leq \tilde{T}_q - Y$ \\
 \addlinespace
-Negotiated in the protocol, with the algorithm compiled into the
-application & A release, to every dependent system, validated and
-deployed: months to years \\
-\addlinespace
-Not negotiated at all & A rewrite of the estate, which for a large
-estate is a project with its own project \\
+Confidentiality-safety & No retroactive exposure within the window $X$:
+$T_c \leq \tilde{T}_q - X$, so $T_s \leq \tilde{T}_q - (X + Y)$ \\
 \bottomrule
 \end{tabularx}
-\caption{What agility buys, expressed as the time to change. These are
-the numbers that go into the migration duration $Y$, and $Y$ is in the
-exposure model.}
-\label{tab:agilitytime}
+\caption{The two deterministic planning rules. The second is stricter and,
+the paper notes, "often infeasible for long $X$".}
+\label{tab:heuristics}
 \end{table}
 
-\section{How to buy it, in the order that works}
+The second row is the one that hurts, and it is the single most
+important line in the chapter. If the data must stay secret for twenty
+years and the quantum computer arrives in 2035, then confidentiality-
+safety requires the migration to be finished by 2015 --- before the
+problem was visible. It is arithmetically impossible, which is exactly
+why the paper's conclusion is that the answer is prioritisation rather
+than omniscience.
 
-\textbf{Inventory first, because agility is a property of the list and
-not of the technology.} You cannot change an algorithm in a system you
-have not found, and Chapter~\ref{ch:census} is a measurement of how many
-systems nobody has found.
+\section{The results}
 
-\textbf{Negotiate rather than compile, wherever the protocol allows it.}
-For key establishment this is free: the hybrid groups of RFC 10024 are
-negotiated, and a client that does not support one falls back to a
-classical group. For certificates it is not free, and it is the subject
-of Chapter~\ref{ch:siggap}.
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{0.95in}c c c@{}}
+\toprule
+\textbf{Strategy} & \textbf{Start year} & \textbf{$P(f>0)$} & \textbf{$E[f]$} \\
+\midrule
+Early start & 2026 & 0.59 & 0.37 \\
+\addlinespace
+Moderate start & 2028 & 0.67 & 0.45 \\
+\addlinespace
+Delayed start & 2030 & 0.73 & 0.54 \\
+\addlinespace
+Reactive start & 2032 & 0.75 & 0.62 \\
+\bottomrule
+\end{tabularx}
+\caption{Table 6 of the paper: the comparative Monte Carlo result for
+$X = 10$ years and $Y = 6$ years under the midline Q-day distribution.
+Four years of delay in the start date moves the expected exposed
+fraction of the window from 37 per cent to 54 per cent.}
+\label{tab:exposure}
+\end{table}
 
-\textbf{Accept more than one signature, and write down the policy.} A
-certificate with two signatures and no rule about which one counts is
-worse than a certificate with one, because every implementation will
-guess differently. RFC 10073 defines the composite; the policy is the
-organisation's.
+Two readings of that table, and the second one is the useful one.
 
-\textbf{Keep the old algorithm, and keep the old verifier.} Agility is
-not the ability to forget. NIST's \emph{legacy use} category exists
-because a signature made in 2024 has to verify in 2054, and an estate
-that deleted its RSA verifier in 2027 has converted a migration into an
-outage.
+The first is that every plan exposes something. Even starting in 2026,
+with a six-year migration and a ten-year confidentiality requirement, the
+expected exposed fraction is 0.37 and the probability of any exposure is
+0.59. There is no plan in this family with a zero.
 
-\textbf{Demand it of vendors, in writing, before the purchase.} The
-device with a ten-year service life is the one that will be asked to
-verify a signature in 2037. If its supplier cannot say which algorithm
-it will use, the question will be answered by whoever is still
-maintaining it in 2037.
+The second is that the start date is doing most of the work. Moving from
+2026 to 2030 changes $E[f]$ by 0.17 --- and the difference between the
+four strategies in that table is entirely a difference in when the work
+began, not in how fast it was done. The paper holds $Y$ constant
+throughout.
 
-\begin{commonmyths}
-\item \textbf{``TLS 1.3 means we are agile.''} TLS 1.3 is a version
-number. Agility is the ability to add an algorithm to a negotiated list
-that your own code can then use, and many implementations today have a
-TLS~1.3 stack with a single hard-coded key exchange.
-\item \textbf{``A hybrid is agility.''} A hybrid is one specific
-instance of it, and it covers key establishment only. Certificates,
-signing keys, archives and device firmware each need their own version
-of the property.
-\item \textbf{``Agility is too expensive to be worth it.''} The bill is
-bytes and code. The alternative bill is the exposure window in
-Chapter~\ref{ch:cost}, and the two are not comparable units.
-\item \textbf{``Being able to change algorithm means we can wait.''} It
-means the change is cheap. It does not make the change unnecessary, and
-waiting still costs the fraction of the window computed in the model.
-\end{commonmyths}
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{1.0in}p{1.3in}p{1.3in}@{}}
+\toprule
+\textbf{Q-day scenario} & \textbf{Start 2026: $P(f>0)$ / $E[f]$} &
+\textbf{Start 2030: $P(f>0)$ / $E[f]$} \\
+\midrule
+Faster CRQC & 0.70 / 0.46 & 0.83 / 0.65 \\
+\addlinespace
+Midline & 0.59 / 0.37 & 0.73 / 0.54 \\
+\addlinespace
+Slower CRQC & 0.47 / 0.27 & 0.62 / 0.43 \\
+\bottomrule
+\end{tabularx}
+\caption{Table 7: the same two strategies under three Q-day scenarios.
+The order of the rows does not change --- a later start is worse under
+every scenario --- but the size of the penalty does, and a slower Q-day
+does not make delay free.}
+\label{tab:scenarios}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{0.95in}c c c@{}}
+\toprule
+\textbf{$X$ (years)} & \textbf{Start year} & \textbf{$P(f>0)$} & \textbf{$E[f]$} \\
+\midrule
+5 & 2026 & 0.36 & 0.17 \\
+\addlinespace
+5 & 2030 & 0.46 & 0.28 \\
+\addlinespace
+10 & 2026 & 0.59 & 0.37 \\
+\addlinespace
+10 & 2030 & 0.73 & 0.54 \\
+\addlinespace
+20 & 2026 & 0.81 & 0.59 \\
+\addlinespace
+20 & 2030 & 0.88 & 0.73 \\
+\bottomrule
+\end{tabularx}
+\caption{Table 8: sensitivity to the confidentiality window, with $Y = 6$.
+The longer the data has to stay secret, the more of it is exposed and
+the later the start has to be to make any difference.}
+\label{tab:sensitivity}
+\end{table}
+
+Table 8 is the table that should end an argument in a planning meeting.
+At $X = 20$, starting in 2026 exposes an expected 59 per cent of the
+window and starting in 2030 exposes 73 per cent. Four years of delay
+costs fourteen percentage points. At $X = 5$, the same delay costs
+eleven. And in both cases the probability of any exposure at all is above
+one third.
+
+\section{What the model does not claim}
+
+Three things, and they matter more than the numbers.
+
+\textbf{It is a model.} The exposure depends on a distribution for $T_q$
+that no one can measure. The paper is explicit that the three scenarios
+are assumptions, and that the tail assumption is a conservative
+simplification.
+
+\textbf{$E[f]$ is not the fraction of your data that leaks.} It is the
+fraction of a \emph{confidentiality window} that is exposed. Whether that
+corresponds to one database, one archive or one person's medical history
+depends on the estate, and that is the reason the plan in
+Chapter~\ref{ch:plan} sorts by confidentiality lifetime.
+
+\textbf{It assumes the migration is the only defence.} An organisation
+that reduces the lifetime of its secrets, or that encrypts the
+long-lived material with a hash-based scheme, or that accepts a smaller
+window of exposure by other means, is not described by this model.
 
 \begin{keytakeaways}
-\item Agility is a property, and it has to exist in the protocol, in the
-trust anchor and in the application. Being stuck in the third means the
-migration time is a release cycle.
-\item The cost is bytes in the handshake, code in every consumer, and
-process to decide and to act.
-\item The 30 November results are the argument for buying agility before
-you need it: a hybrid and a composite survive a scheme failure; a
-compiled-in algorithm does not.
-\item Keep the old algorithm and the old verifier. Deleting them converts
-a migration into an outage.
-\item Require agility of vendors in writing, because the device with the
-longest life is the one that will be asked to verify a signature in
-2037.
+\item The question "how long have we got" becomes arithmetic: the
+confidentiality lifetime $X$, the migration duration\idx{Migration duration} $Y$, the start year
+$T_s$ and the Q-day $T_q$.
+\item Even the best plan in the paper's family exposes something: with
+$X = 10$ and $Y = 6$, starting in 2026 gives $P(f>0) = 0.59$ and
+$E[f] = 0.37$.
+\item The start date dominates. Four years of delay costs seventeen
+percentage points of the window, with the migration duration held
+constant.
+\item The longer the data has to stay secret, the worse the arithmetic and
+the less a four-year delay can be recovered by working faster.
+\item The confidentiality-safety rule is often impossible for long-lived
+data, which is why prioritisation is the answer and not omniscience.
 \end{keytakeaways}
+
+\begin{commonmyths}
+\item \textbf{``The model says we will lose 37 per cent of our
+data.''} It says 37 per cent of a ten-year confidentiality window is
+expected to be exposed under a stated Q-day distribution. Those are
+different objects, and the difference is why the plan sorts by
+lifetime.
+\item \textbf{``We can make up the delay by migrating faster.''} Within
+the paper's results, the start year is the variable that moves the
+numbers; $Y$ is held constant across the strategy comparison. For long
+$X$, a faster migration does not rescue a late start, because the
+condition is about finishing before a date, not about finishing sooner.
+\item \textbf{``A 0.37 exposure is fine.''} It is a number about a
+planned uncertainty, and it has to be compared with what the data is
+worth and with the obligations attached to it. The model does not make
+that judgement.
+\item \textbf{``The distribution for Q-day is the real problem.''} It is
+the largest single uncertainty, and the paper handles it by running three
+scenarios rather than pretending to a point estimate. The ordering of the
+strategies is the same under all three.
+\end{commonmyths}

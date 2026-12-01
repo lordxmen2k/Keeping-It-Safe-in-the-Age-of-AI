@@ -11,7 +11,7 @@ different things, and the difference between them is the difference
 between a number that matters and a number that does not.
 
 One is the \emph{physical-qubit estimate}: how many physical qubits a
-quantum computer would need to factor a 2048-bit RSA modulus. This is
+quantum computer\idx{Quantum computer, cryptographically relevant} would need to factor a 2048-bit RSA modulus. This is
 the number that appears in policy papers and in vendor roadmaps, and it
 is the number that moved.
 
@@ -28,11 +28,11 @@ orders of magnitude closer.
 \begin{table}[htbp]
 \centering
 \small
-\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\begin{tabularx}{\textwidth}{@{}p{1.15in}p{1.2in}X@{}}
 \toprule
 \textbf{Result} & \textbf{Physical qubits} & \textbf{What it assumes, and what changed} \\
 \midrule
-Gidney and Eker\aa{}, 2021 & about 20 million & Eight hours of factoring
+Gidney\idx{Gidney, Craig} and Eker\aa{}, 2021 & about 20 million & Eight hours of factoring
 time. The number that anchored a decade of policy writing \\
 \addlinespace
 Gidney, 2025 & under one million & Less than a week. The same assumptions
@@ -74,7 +74,7 @@ figure depends.
 The algorithms are the same. Both estimates are for the same quantum
 algorithm, the same modulus and the same logical-qubit requirement. What
 changed is how many physical qubits the error-correction layer needs to
-deliver one logical qubit, and how many logical qubits must be alive at
+deliver one logical qubit\idx{Logical qubit}, and how many logical qubits must be alive at
 once.
 
 That is a real and important advance --- error correction is the part of
@@ -86,7 +86,7 @@ building the machine.
 \section{The threshold result, and what a threshold is}
 
 The hardware-side result of 2025 is Google's demonstration that quantum
-error correction works \emph{below} the surface-code threshold, published
+error correction works \emph{below} the surface-code threshold\idx{Threshold}, published
 in \emph{Nature} on 29 January 2025.
 
 The idea of a threshold is worth stating from first principles, because
@@ -157,7 +157,7 @@ second is fixed by the algorithm.
 \begin{table}[htbp]
 \centering
 \small
-\begin{tabularx}{\textwidth}{@{}l X@{}}
+\begin{tabularx}{\textwidth}{@{}p{1.25in}X@{}}
 \toprule
 \textbf{Quantity} & \textbf{Where it stands and what it means} \\
 \midrule
