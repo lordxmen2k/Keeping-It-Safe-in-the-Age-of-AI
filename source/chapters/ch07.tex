@@ -1,0 +1,241 @@
+% =====================================================================
+%  Chapter 7 — The assessment
+% =====================================================================
+\chapter{The assessment}
+\label{ch:assessment}
+
+\section{Fourteen days}
+
+The disclosure timeline is a fact about the field's norms, and it belongs
+in a book about deadlines, because norms are scheduling.
+
+On 16 November 2026, Anthropic shared a collection of mathematical
+results on lattice cryptography with several members of the Cryptography
+Incident Review Group and with the United States government. The group
+published its assessment on 30 November, the same day as the papers. The
+interval between sharing and publication was fourteen days.
+
+\begin{quote}
+``On November 16th, Anthropic shared with several of us a collection of
+mathematical results about lattice cryptography, a leading category of
+`post-quantum' cryptography (PQC) --- the term for cryptosystems meant to
+be secure against attacks by future quantum computers. We welcome
+cryptographic research of this kind by frontier AI labs, with responsible
+disclosure of the results.''
+\end{quote}
+
+Two things about the process are worth noticing. The first is that a
+group was assembled for it, and that the group's membership is public.
+The second is that the group existed before the event: a new body of
+twenty-one cryptographers, formed to "review and help navigate
+cryptanalytic advances", announced over the weekend before the release.
+
+\section{What the assessment says}
+
+The assessment is short, and it is the kind of document that is easy to
+quote and hard to write.
+
+On the substance:
+
+\begin{quote}
+``At present, when applied to NIST's structured-lattice standards
+(currently ML-KEM and ML-DSA), Anthropic's attack algorithm requires
+vastly more computation than the best previously known attacks. Those
+earlier attacks are already far beyond practical reach, and the scale of
+the new attack is \emph{galactic}.''
+\end{quote}
+
+\begin{quote}
+``The significance of the new attack is \emph{asymptotic}: it says that if
+these standards were scaled up in a certain way, their quantum security
+would increase much more slowly than previously believed. This
+asymptotic improvement comes from exploiting the kind of algebraic
+structure used in these standards. It is reasonable to expect that the
+attack will be improved in the near future. A key question is whether
+such improvements will actually reduce the cost of breaking the NIST
+standards or other practical structured-lattice systems.''
+\end{quote}
+
+And on the other three papers:
+
+\begin{quote}
+``Anthropic said it found no improvement in classical (non-quantum)
+attacks on any mainstream lattice cryptosystems of either flavor, or in
+quantum attacks on the unstructured ones. Moreover, other findings in its
+report strengthen the theoretical foundation for cryptography based on
+unstructured lattices. We view this as meaningful evidence in support of
+the post-quantum security of mainstream unstructured-lattice systems.''
+\end{quote}
+
+There is a precision in the last sentence that is worth stopping on.
+"We view this as meaningful evidence in support of the post-quantum
+security of mainstream unstructured-lattice systems" is a stronger claim
+than "we found nothing wrong", and it is the claim the group is entitled
+to make, because two of the four papers are converses that strengthen
+exactly those reductions.
+
+\section{The six recommendations}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{0.45in}X@{}}
+\toprule
+\textbf{No.} & \textbf{Recommendation, in the assessment's own terms} \\
+\midrule
+1 & Continue the transition to post-quantum cryptography. The reported
+attack falls far short of compromising the current standards, and
+delaying the transition would prolong reliance on existing systems that
+can be broken with far fewer quantum resources than this new attack
+requires \\
+\addlinespace
+2 & Choose the highest security level each application can support \\
+\addlinespace
+3 & Encourage hybrids that combine schemes based on different mathematical
+foundations, and design agile systems so that individual schemes can be
+replaced quickly if the need arises \\
+\addlinespace
+4 & Strongly recommend that NIST and other bodies prioritise standardising
+additional public-key cryptosystems based on diverse designs, even at some
+cost in efficiency \\
+\addlinespace
+5 & Provide a wider choice of alternatives \\
+\addlinespace
+6 & Urge frontier AI labs to work with the cryptographic community to
+assess the systems relied on today and those that may be relied on
+tomorrow, and to share their findings --- including what they tried,
+which systems resisted attack, and how much effort they devoted to each \\
+\bottomrule
+\end{tabularx}
+\caption{The Cryptography Incident Review Group's recommendations, 30
+November 2026. Recommendations 1 and 2 are about deployment. The last
+two are about what the field does next, and they have the longest lead
+times of anything in this book.}
+\label{tab:cirg}
+\end{table}
+
+Recommendation 1 is the one that matters most to an organisation reading
+this in January. The reasoning deserves to be stated, because it is
+counter-intuitive and it is the correct reasoning:
+
+\begin{quote}
+``At present, the reported attack falls far short of compromising the
+current NIST standards, and delaying the transition would prolong
+reliance on existing systems that can be broken with far fewer quantum
+resources than this new attack requires.''
+\end{quote}
+
+The new attack is enormous. The existing systems that the transition is
+supposed to replace are broken by something much smaller. Being safe
+from the enormous thing while remaining exposed to the much smaller thing
+is not a strategy.
+
+Recommendation 3 --- hybrids over different mathematical foundations ---
+is the interesting one, because it is the same advice that would have
+been given after a lattice break, applied to lattices. The advice is
+structure-independent: if you cannot know which family will hold, do not
+depend on one family. And this is exactly the advice the post-quantum
+transition gave to the RSA and elliptic-curve world, which is why the
+hybrid exists at all.
+
+Recommendation 4 is the one with the longest lead time, and
+Chapter~\ref{ch:nextfamily} is about it. If the group is right that the
+results lower long-term confidence in structured lattices, then the
+answer is not a better lattice. It is a second family, standardised, and
+the lead time for a new public-key standard is measured in years.
+
+Recommendation 6 is the one with no precedent, and it may be the most
+consequential. It asks frontier laboratories to publish what they tried
+and what resisted the attack. That is a disclosure norm that the field
+has never had, because the field has never had frontier laboratories
+producing cryptographic results at this rate.
+
+\section{What the laboratory itself said}
+
+Anthropic's statement is longer than the assessment and carries a
+sentence the assessment does not, which is the most useful sentence in
+the whole sequence of events:
+
+\begin{quote}
+``These results do, however, lower our long-term confidence in structured
+lattices, on which both schemes rely; we see the results as a limited
+signal that weaknesses in structured lattices could be found in the
+future. Notably, though, the other three papers we're releasing today
+raise our overall confidence in unstructured lattices.''
+\end{quote}
+
+And the recommendation:
+
+\begin{quote}
+``We recommend continuing the transition to post-quantum cryptography,
+using hybrid setups and agile systems that can be switched quickly if
+flaws are found in any given method.''
+\end{quote}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig_assessment.pdf}
+\caption{The sequence, 16 to 30 November 2026: the results shared with
+outside reviewers and the government; the papers, the formalisation and
+the assessment published on the same evening. Fourteen days of review
+is a short window for a result of this kind, and a long one compared with
+the norm for a security disclosure.}
+\label{fig:assessment}
+\end{figure}
+
+\section{What a reader should take from all this}
+
+\begin{itemize}
+\item The result is real, the risk is not present-tense, and the
+migration is unaffected. Those three statements are all in the primary
+sources and none of them is in most of the coverage.
+\item The one thing that did change is confidence: a frontier laboratory
+now believes, on the strength of a result it found itself, that
+structured lattices may have weaknesses found in future. That is a
+twenty-year statement about a family, and it is exactly the kind of
+statement a hybrid and a second family are designed to survive.
+\item The review process is the story that will outlast the result. A
+group of twenty-one cryptographers existed within days of the rumour,
+had the results for a fortnight, and published an assessment that
+separates the asymptotic advance from the practical claim in three
+paragraphs.
+\end{itemize}
+
+\begin{commonmyths}
+\item \textbf{``The reviewers said it was fine, so there is nothing to
+worry about.''} They said the attack does not reach the current
+standards and that the transition should continue. They also said the
+attack will probably be improved soon and that the field should standardise
+more families. That is not the same as "nothing to worry about".
+\item \textbf{``Fourteen days of review is fast, so it was rushed.''}
+Fourteen days for four papers and a formalisation, with twenty-one
+reviewers, is fast by any measure and was the right amount of time for a
+result whose practical relevance was nil. The process would have been
+wrong if it had been a week.
+\item \textbf{``Recommendation 6 is a detail.''} It asks for a new
+disclosure norm: publish what you tried, what resisted, and how long you
+spent. If a laboratory can find results in this field at this rate, the
+question of what the field learns from the failures becomes a
+first-order question about the deadline.
+\item \textbf{``The assessment is an endorsement of the standards.''} It
+is an assessment of one result, and one of its conclusions is that the
+field needs a second family of public-key schemes.
+\end{commonmyths}
+
+\begin{keytakeaways}
+\item The results were shared with outside reviewers and the government
+on 16 November and published on 30 November, with a public assessment by
+twenty-one cryptographers the same evening.
+\item The assessment is unambiguous: the attack is galactic, the current
+standards are unaffected, and the transition should continue.
+\item The six recommendations run from deployment advice --- highest
+security level, hybrids over different mathematical foundations, agility
+--- to institutional advice: standardise more public-key families, and
+publish what was tried.
+\item The laboratory's own statement is the one to keep: the results
+"lower our long-term confidence in structured lattices", which is a
+statement about a family over a horizon, not about a standard today.
+\item The advice not to delay is counter-intuitive and correct: the
+existing systems are broken by something much smaller than the new
+attack.
+\end{keytakeaways}

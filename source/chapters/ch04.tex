@@ -1,0 +1,210 @@
+% =====================================================================
+%  Chapter 4 — RSA-896
+% =====================================================================
+\chapter{RSA-896}
+\label{ch:rsa896}
+
+\section{Nineteen days, twice}
+
+On 3 September 2026, Eric Lu of Cognition factored RSA-260: a 260-digit,
+862-bit challenge number from the RSA Laboratories list that had been
+outstanding for six years. On 19 September 2026, sixteen days later,
+Stephen A. Weis of Anthropic factored RSA-896: a 270-digit, 896-bit
+number, the largest RSA challenge number ever factored in public.
+
+Both records were made with the help of an artificial-intelligence coding
+agent. Neither involved a new idea in cryptanalysis.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}l l l l X@{}}
+\toprule
+\textbf{Number} & \textbf{Bits} & \textbf{Digits} & \textbf{Date} & \textbf{Who, and how} \\
+\midrule
+RSA-250 & 829 & 250 & 28 February 2020 & Boudot, Gaudry, Guillevic,
+Heninger, Thom\acute{e} and Zimmermann \\
+\addlinespace
+RSA-260 & 862 & 260 & 3 September 2026 & Eric Lu, Cognition \\
+\addlinespace
+RSA-896 & 896 & 270 & 19 September 2026 & Stephen A. Weis, with
+Claude \\
+\addlinespace
+RSA-270 & 895 & 270 & 12 November 2026 & Eric Lu, Cognition \\
+\bottomrule
+\end{tabularx}
+\caption{The RSA challenge record in 2026. The naming is a trap: the number
+after the letters is the number of \emph{bits} in RSA-896 and the number of
+\emph{digits} in RSA-270, and they are different numbers. Both were
+factored within ten weeks, both with an AI coding agent in the loop.}
+\label{tab:rsa}
+\end{table}
+
+The naming trap is worth dwelling on, because it is the kind of thing that
+turns a record into a headline. RSA-896 is 896 bits and 270 digits.
+RSA-270 is 270 digits and about 895 bits. They are different numbers, and
+the challenge list contains both. A reader who saw "RSA-270 factored" and
+"RSA-896 factored" and assumed they were the same would draw a
+conclusion about the size of the advance that the sources do not support.
+
+\section{What was actually done}
+
+The write-up is unusually complete, and the house rule for this book is
+that the primary source is read rather than the coverage. Here is what
+Weis reports.
+
+The algorithm was the general number field sieve, unmodified. The
+contribution was a GPU port of CADO-NFS and the orchestration of it. The
+computation ran on up to 2,048 H100s --- as 256 preemptible nodes of
+eight --- as a low-priority job in idle time between other work. Total
+compute was about 30 GPU-years, of which 177,929 GPU-hours was sieving.
+Wall-clock time was 10.07 days, or 870,124 seconds, and the run survived
+three whole-fleet outages of 35 to 90 minutes, a four-times-restarted
+linear algebra stage, and an out-of-memory failure that cost about three
+hours.
+
+The sieve was run with a degree-6 polynomial, a factorisation base of
+$2^{32}-1$ on both sides, large-prime bounds of 74 and 120, and a
+$q$-range stopped at $4.90 \times 10^{10}$, which the write-up describes
+as the frontier at the stop. A sublattice optimisation from about four
+hours in skipped cells with both indices even, keeping three quarters of
+the cells for identical relations; a mismatch between the sieve and matrix
+bounds dropped 35.0 per cent of the relations. The final linear algebra
+was a $5{,}913{,}776{,}340 \times 5{,}913{,}776{,}180$ matrix with
+$296{,}475{,}150{,}709$ nonzeros, solved by Block Wiedemann with
+$m = n = 3{,}584$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig_rsa_ladder.pdf}
+\caption{The challenge record, with the two 2026 records marked. The
+vertical axis is the modulus size in bits; the two 2026 entries are the
+largest ever factored in public. The relevant comparison is not with the
+records but with the size of a key actually in use: RSA-2048 is still
+unfactored and is not on this chart.}
+\label{fig:rsaladder}
+\end{figure}
+
+\section{The sentence that answers the question}
+
+The write-up's own conclusion is the answer to the question this book was
+asked, and it deserves to be quoted in full because the coverage
+generally did not:
+
+\begin{quote}
+``This work did not meaningfully improve the runtime of the General Number
+Field Sieve (GNFS) algorithm. It does not impact the security of deployed
+RSA-2048 keys. However, it does demonstrate that RSA-1024 keys are
+vulnerable to many actors with data center-level fleets of GPUs.''
+\end{quote}
+
+Three claims, and they are separable.
+
+\textbf{The mathematics did not move.} The general number field sieve is
+the same algorithm it was in 2021 and in 1990. What moved was the cost of
+running it: a 896-bit factorisation was a national-laboratory project
+with a dedicated machine, and it is now a ten-day job on hardware that
+somebody else was already paying for.
+
+\textbf{RSA-2048 is not a target.} The primary source says so directly,
+and the coverage mostly did not, in a week when several headlines said
+that frontier laboratories had broken encryption.
+
+\textbf{RSA-1024 is.} And this is the part that has practical
+consequences, because RSA-1024 was still in use in 2026 --- it has been
+deprecated by NIST since 2013 and it is still there, and "vulnerable to
+many actors with data center-level fleets of GPUs" is a statement about
+the present, not about the future.
+
+\begin{seamnote}{What "demonstrates" means here}
+It means: the engineering barrier to a 896-bit factorisation has fallen to
+the point where the spare capacity of a large fleet is enough. The
+barrier to RSA-1024 has the same shape, and the general number field
+sieve is sub-exponential in the modulus size --- each additional bit
+multiplies the cost by a constant factor, and 128 further bits is a large
+but bounded multiple rather than a change of kind.
+
+A bounded multiple is not the same as a reach. But it is also not the
+situation in 2020, when the answer to "who can factor a 1024-bit modulus"
+was "a state-level actor with a dedicated cluster and several years".
+\end{seamnote}
+
+\section{What it means for a plan}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{1.5in}X@{}}
+\toprule
+\textbf{If your estate contains} & \textbf{Then} \\
+\midrule
+RSA-2048 keys & The risk is unchanged by this work. The quantum clock
+still governs them, and the practical measure --- how long the data must
+stay secret, not how big the key is --- is what the plan should be
+sorted by \\
+\addlinespace
+RSA-1024 keys & The risk has changed. A key that was a curiosity in 2020
+is now within reach of a well-resourced adversary, and the reason is
+compute, not mathematics. This is the case where a census matters
+today rather than in 2030 \\
+\addlinespace
+Certificates on internal services & Often RSA-1024 or RSA-2048 with a
+private key on a host. The interesting number in the write-up is not the
+modulus, it is the 2,048 GPUs and the ten days \\
+\addlinespace
+Anything that depends on the general number field sieve being expensive
+& The cost model moved. The general rule for every deployment is the same:
+the attack cost is what has to be compared against the data's lifetime,
+and the attack cost is not a constant \\
+\bottomrule
+\end{tabularx}
+\caption{What the RSA-896 record changes, by what is in the estate. The
+record's practical significance is as a cost measurement, not as a
+break.}
+\label{tab:rsa996}
+\end{table}
+
+\section{The second, larger point}
+
+The most important thing about the two 2026 records is not the number of
+bits. It is \emph{who did the work and with what}.
+
+The work was a port and an orchestration. The port --- moving CADO-NFS
+onto GPUs --- is a competent but ordinary piece of systems engineering. The
+orchestration --- running a ten-day, 2,048-node preemptible job as a
+background task on spare capacity, surviving three fleet-wide outages,
+and restarting one stage four times --- is what a coding agent is for.
+Nobody involved claims that the agent found a mathematical idea. The
+claim is that the agent did the engineering.
+
+\begin{commonmyths}
+\item \textbf{``AI broke RSA.''} RSA-2048 remains unfactored. The
+primary source says the work "does not impact the security of deployed
+RSA-2048 keys". What changed is the cost of running the existing
+algorithm.
+\item \textbf{``A 896-bit modulus is close to a 1024-bit one.''} The
+general number field sieve is sub-exponential: the cost grows by a
+constant factor per bit, and 128 bits is a large but bounded factor. "Close"
+is not a claim the sources support, and the difference matters for what an
+organisation should do this year.
+\item \textbf{``The AI found a new factoring algorithm.''} It did not. The
+write-up is explicit: the runtime of the general number field sieve was
+not meaningfully improved.
+\item \textbf{``RSA-260 and RSA-896 are the same record twice.''} They are
+different numbers. RSA-896 is named for its bits and RSA-270 for its
+digits, and both RSA-896 and RSA-270 were factored within ten weeks of
+each other.
+\end{commonmyths}
+
+\begin{keytakeaways}
+\item Two challenge records in ten weeks, both with an AI coding agent in
+the loop, neither using a new algorithm.
+\item The contribution was a GPU port and an orchestration: 2,048 H100s,
+about 30 GPU-years, 10.07 days, run in idle time between other jobs.
+\item The primary source is explicit: RSA-2048 is unaffected, and RSA-1024
+is now within reach of anyone with a datacentre.
+\item The general number field sieve did not change. The cost of running
+it did, and cost is what a deadline is made of.
+\item The lesson generalises past RSA: the fall is in the cost of
+attacking, not in the strength of the mathematics.
+\end{keytakeaways}

@@ -1,0 +1,237 @@
+% =====================================================================
+%  Chapter 5 — The galactic attack
+% =====================================================================
+\chapter{The galactic attack}
+\label{ch:galactic}
+
+\section{What was released}
+
+At 20:54 UTC on 30 November 2026, the \texttt{formal-math} repository of
+Anthropic received a commit adding a folder called \texttt{lattices},
+containing four papers and a Lean 4 formalisation of their theorems. The
+work had been shared in draft form with a group of outside cryptographers
+and the United States government, and the group published its assessment
+the same evening.
+
+The four papers are these.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+\textbf{No.} & \textbf{Title} & \textbf{What it establishes} \\
+\midrule
+1 & \emph{Galactic quasi-polynomial quantum algorithms for integral and
+module lattices} & Quantum algorithms in quasi-polynomial time for
+several lattice problems: shortest vector, shortest independent
+vectors, closest vector in module lattices of polylogarithmic rank over
+power-of-two cyclotomic rings, and random instances of search
+Module-LWE with short secret and error for suitable moduli. Also the
+key-carrying submodule of NTRU lattices when the key norm is below
+$\sqrt{q}$ \\
+\addlinespace
+2 & \emph{Approximate search SVP reduces to SIS and SIVP and, quantumly,
+to LWE and GapSVP} & A converse to the usual direction: that finding
+short vectors in one problem lets you find them in another, which
+raises confidence in the reductions the other way \\
+\addlinespace
+3 & \emph{A converse of the dual attack, and a quantum equivalence of SIVP
+and LWE at small noise rates} & The dual attack has a converse, and at
+small noise rates the two problems are quantumly equivalent \\
+\addlinespace
+4 & \emph{Public-key encryption from GapSVP within
+$\tilde{O}(n)$, classically: an adaptive reduction to decision LWE in
+dimension $kn$ with exponential modulus} & A classical construction of
+public-key encryption from a hard lattice problem, with an adaptive
+reduction \\
+\bottomrule
+\end{tabularx}
+\caption{The four papers, as titled in the repository. The first is the
+attack paper; the other three strengthen the theoretical position of
+lattices in general.}
+\label{tab:papers}
+\end{table}
+
+\section{What a quasi-polynomial quantum algorithm is}
+
+The phrase in the title is the technical content, and it is worth
+unpacking, because it is the difference between a result that changes
+the standards and one that does not.
+
+An algorithm's running time is expressed as a function of the size of its
+input. A polynomial algorithm is one whose cost is $n^{k}$ for some
+constant $k$: fast, and unlikely to be bettered. A quasi-polynomial
+algorithm is one whose cost is $\exp((\log n)^{O(1)})$ --- faster than
+exponential, slower than polynomial, and the first complexity class that
+resists the standard categorisation.
+
+The significance is comparative and asymptotic, and the distinction is
+exactly where the argument lives. Before this work, the best known
+quantum algorithms for the relevant lattice problems were exponential in
+the dimension. A quasi-polynomial algorithm is therefore a genuine
+asymptotic improvement --- and an improvement that matters only if the
+constant factors and the parameter regimes cooperate.
+
+The paper's own framing is the cleanest statement of the scope, and it is
+worth giving in the authors' words because the coverage did not:
+
+\begin{quote}
+``The algorithms are galactic: the bounds on their running times are
+asymptotic, and the algorithms are not practical for the parameter sets of
+ML-KEM and ML-DSA.''
+\end{quote}
+
+And, from the body of the paper, the definition is explicit:
+"The algorithms are galactic, that is, asymptotically fast but too slow for
+inputs of realistic size; in particular, they are not practical for the
+parameter sets of cryptographic standards."
+
+\begin{seamnote}{Galactic, in the authors' sense}
+The word is doing a precise job and it is worth preserving it. The
+algorithms are not slow because the theory is weak; they are slow because
+the parameters at which the asymptotic bound bites are far outside the
+parameters anyone deploys. A method that is asymptotically the best known
+and is never the best known at any size you will ever use is a result
+about the future, not about today.
+
+The review group uses the same word for the same reason: "the scale of
+the new attack is \emph{galactic}".
+\end{seamnote}
+
+\section{What it does not attack}
+
+Three exclusions, and each of them is load-bearing.
+
+\textbf{It does not attack ML-KEM or ML-DSA.} The papers say so in the
+abstract. The review group says so in the first section of its
+assessment. Neither organisation is being coy; the parameter sets of the
+standards are outside the regime where the algorithms are fast.
+
+\textbf{It does not improve classical attacks.} Anthropic's statement:
+it "found no improvement in classical (non-quantum) attacks on any
+mainstream lattice cryptosystems of either flavor, or in quantum attacks
+on the unstructured ones."
+
+\textbf{It does not threaten Bitcoin, Ethereum or the deployed web.} The
+structured lattice problems are the ones the NIST standards use. The
+cryptosystems that the coverage reached for are not built on module
+lattices in the affected regime.
+
+\section{What it does change}
+
+This is the part the coverage got wrong, and it is the part that should
+survive into a book's chapter.
+
+The significance, as the review group puts it, is asymptotic and
+structural: "it says that if these standards were scaled up in a certain
+way, their quantum security would increase much more slowly than
+previously believed."
+
+\begin{quote}
+``This asymptotic improvement comes from exploiting the kind of algebraic
+structure used in these standards. It is reasonable to expect that the
+attack will be improved in the near future. A key question is whether
+such improvements will actually reduce the cost of breaking the NIST
+standards or other practical structured-lattice systems.''
+\end{quote}
+
+Read that carefully, because it is the sentence the book is built on.
+The result does not lower the cost of breaking anything. It lowers the
+rate at which the cost of breaking would grow if the standards were
+scaled up --- and the standards are not going to be scaled up, because
+they are standardised at fixed parameter sets.
+
+Which means the result is not a threat to the current standards and is
+not a reason to delay the migration. It is a reason to think harder
+about what happens in twenty years, and to hedge accordingly.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig_galactic.pdf}
+\caption{Asymptotic against practical. The improvement is in the shape of
+the running-time bound, not in the bound at any deployable size. The
+practical region is marked, and the standards' parameter sets sit inside
+it, on the side of the curve where the known attacks are still the best
+ones.}
+\label{fig:galactic}
+\end{figure}
+
+\section{The four papers read together}
+
+The other three papers are not consolation prizes, and it is a mistake to
+read them as such.
+
+Paper 2 establishes that approximate search SVP reduces to SIS and SIVP,
+and quantumly to LWE and GapSVP --- a converse to the reductions that
+carry the security of the standards. Reductions of this kind are the
+machinery of worst-case security arguments, and a converse that holds is
+evidence that the machinery is not an artefact of one direction of
+reasoning.
+
+Paper 3 gives a converse of the dual attack and a quantum equivalence of
+SIVP and LWE at small noise rates.
+
+Paper 4 constructs public-key encryption from GapSVP classically, with an
+adaptive reduction to decision LWE.
+
+Together, the other three say that the theoretical position of lattices
+is stronger than it was, not weaker. Anthropic's own statement says the
+same: "the other three papers we're releasing today raise our overall
+confidence in unstructured lattices."
+
+\section{How the result was found}
+
+The last fact about the release is the one with the longest reach, and it
+is the reason a book about deadlines has to treat this as a scheduling
+problem rather than a cryptographic one.
+
+The results "were found using unreleased Claude models". A frontier
+laboratory's research model produced a research result in a field where
+the frontier is human mathematical originality, and the result was
+concrete enough to be formalised in Lean 4 and reviewed by twenty-one
+cryptographers.
+
+Nobody should read that as "mathematics is now automated". It is one
+result, in a field where the published standards have been under
+continuous analysis for two years. But the interval between "a model
+found something" and "the field's leading model said so" was one day, and
+the interval between "the result was shared with outside reviewers" and
+"it was published" was fourteen.
+
+\begin{commonmyths}
+\item \textbf{``The result is asymptotic, so it is nothing.''} It is
+something: it is a genuine asymptotic improvement against the problems
+underneath two NIST standards, and it changes how those standards should
+be reasoned about over a twenty-year horizon. "Nothing" and "something"
+are both wrong.
+\item \textbf{``It only matters for larger parameters, so larger
+parameters will never be used.''} Correct, and that is the point. The
+result is about the future of the family, not about the deployed
+instances.
+\item \textbf{``Three of the four papers are unrelated.''} They are the
+counterweight. Two of them are converses that strengthen reductions
+carrying the standards' security, and one is a classical construction
+from the same hard problems.
+\item \textbf{``A model found this, so models can now break
+cryptography.''} A model found one result in a field of tens of
+thousands. The generalisation from one published instance to a general
+capability is exactly the inference the review group was assembled to
+prevent.
+\end{commonmyths}
+
+\begin{keytakeaways}
+\item The lead paper gives quantum algorithms in quasi-polynomial time
+for module-lattice problems, and says in its abstract that they are not
+practical for ML-KEM or ML-DSA.
+\item "Galactic" is the authors' own word for asymptotically fast and
+practically out of reach, and the review group adopts it.
+\item The significance is structural: if the standards were scaled up,
+their quantum security would grow more slowly than previously believed.
+They are not going to be scaled up.
+\item No classical attack improved, and no quantum attack on unstructured
+lattices improved. The other three papers strengthen the theoretical
+position of lattices.
+\item The results were found by an unreleased model, shared with outside
+reviewers on 16 November, and published on 30 November.
+\end{keytakeaways}

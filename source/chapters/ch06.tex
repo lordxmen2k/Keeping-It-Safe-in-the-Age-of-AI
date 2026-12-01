@@ -1,0 +1,187 @@
+% =====================================================================
+%  Chapter 6 — The Lean
+% =====================================================================
+\chapter{The Lean}
+\label{ch:lean}
+
+\section{A theorem you can run}
+
+On the evening of 30 November 2026, the thing that made the lattice
+results checkable was not the mathematics. It was a folder of Lean 4
+source code.
+
+The repository that holds the four papers also holds a formalisation of
+them: the machine-checked proofs of the printed theorems, with the cited
+results they depend on also formalised and proved, the machine model the
+algorithms run on, and a checker that compares the Lean statements
+against the text of the papers. A reader can clone it, install
+\texttt{elan}, and check the claims.
+
+That is a different kind of primary evidence from anything else in this
+book, and the comparison is worth making.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{1.7in}X@{}}
+\toprule
+\textbf{What is checked} & \textbf{How many, and by what} \\
+\midrule
+Main theorems & 132 statements containing the main theorems, under their
+printed numbers in \texttt{PaperDefs/}. Checked by \emph{Comparator}, a
+tool that compares the Lean statements against the papers \\
+\addlinespace
+Intermediate results & 190 statements containing intermediate theorems,
+remarks and detailed forms \\
+\addlinespace
+The machine model & 63 theorems concerning the definitions of the
+standard complexity classes --- P, BPP, PSPACE and BQP --- together with
+simulations, oracles and resources \\
+\addlinespace
+The algorithms & That the lemmas and the executable programs do what the
+papers say, checked by \texttt{lake build} \\
+\bottomrule
+\end{tabularx}
+\caption{What the formalisation contains, in the repository's own
+classification. The programs are about a thousand lines defining a
+quantum word RAM, in \texttt{CryptoDefs/}.}
+\label{tab:lean}
+\end{table}
+
+\section{What it does and does not establish}
+
+The repository's description of its own scope is unusually precise, and
+the precise parts are what a book should quote.
+
+\begin{quote}
+``The main theorems are stated in \texttt{PaperDefs/}, under their printed
+numbers. They assume no conjecture and no published theorem: the cited
+results that the proofs use are formalized as well, with their proofs.
+Algorithms are programs of a quantum word RAM, defined in about 1,000
+lines in \texttt{CryptoDefs/}, and time is the number of its steps.''
+\end{quote}
+
+Three things follow from that paragraph, and each of them is worth
+stating plainly.
+
+\textbf{No conjecture is assumed.} The lattice reductions the standards
+rest on are conditional on hardness conjectures; a proof that assumed one
+would be proving less than it appears to. This one assumes none. The
+only axioms used are the three that every Lean development uses ---
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} ---
+and \texttt{lake env lean scripts/PrintAxioms.lean} will show a reader
+that there are no others.
+
+\textbf{The cited results are proved too.} A theorem that leans on a
+prior paper inherits that paper's assumptions unless the prior result is
+also formalised. Here it is, with its proofs.
+
+\textbf{The algorithms are programs.} Not prose descriptions of programs:
+programs, on a defined machine, whose running time is the number of
+steps taken.
+
+\section{The honest qualifications
+
+The repository states its own limits, and a book that quotes only the
+strong parts would be misrepresenting it.
+
+\begin{quote}
+``Running times count steps of the machine, so some bounds differ from
+the printed ones by logarithmic factors.''
+\end{quote}
+
+\begin{quote}
+``Two remarks, one heuristic and one with open questions, are not
+formalized, and Remark 7.17 of paper 4 is conditional on an open
+question, as in the paper.''
+\end{quote}
+
+And one more, which is the kind of thing a formalisation cannot fix:
+
+\begin{quote}
+``That a program executes a printed algorithm means that it records the
+printed values and makes the printed calls and random choices, in
+order.''
+\end{quote}
+
+That last sentence is the whole of the gap between a machine-checked
+theorem and a physical machine, and it is worth reading twice. The
+formalisation checks that the program does what the paper says. It does
+not check that the paper's model of a quantum computer corresponds to
+anything that could be built, that the machine's step count corresponds
+to a wall-clock duration, or that the physical assumptions in
+Chapter~\ref{ch:records} hold.
+
+There is one place where the formalisation stops, and the repository
+names it: the \texttt{Challenge/} directory contains the only
+\texttt{sorry} in the tree --- the Lean keyword for an admitted gap. One
+gap, in one directory, in a body of work whose stated aim is that the
+machine does not need to be trusted.
+
+\section{Why this belongs in a book about deadlines
+
+The house method for these books is: pin the artefact, read the primary
+record, recompute what can be recomputed, and say what survives. Most
+cryptographic claims cannot be recomputed by a reader. This one can.
+
+That has a consequence for how a migration plan should treat a lattice
+result. A conventional result arrives as a claim in a paper, is reviewed
+by a committee, and is believed or disbelieved on the basis of the
+reviewers' expertise. A formalised result arrives with its own
+verification, and a reader with a laptop can find out for themselves what
+was proved.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\textwidth]{../figures/fig_lean.pdf}
+\caption{The formalisation, from the papers to the checker. The papers
+carry the printed theorem numbers; \texttt{PaperDefs} states them under
+those numbers; \texttt{CryptoDefs} defines the quantum word RAM the
+algorithms run on and the complexity classes; \texttt{Comparator} checks
+the Lean statements against the papers; \texttt{lake build} checks the
+programs.}
+\label{fig:lean}
+\end{figure}
+
+It also changes what "trust" means in the argument. The twenty-one
+reviewers of the CIRG assessment are still needed --- the machine checks
+the theorems, not the judgement that the theorems are the right ones to
+state, and certainly not that the threat model is right. But the part of
+the assessment that says "this is not practical at the standardised
+parameter sets" does not rest on anybody's authority. It rests on a
+running time, and the running time is in the repository.
+
+\begin{commonmyths}
+\item \textbf{``A machine-checked proof means the result is beyond
+doubt.''} It means the theorems are true as stated. Whether the
+statements are the right ones, whether the model of computation is
+realistic, and whether the parameters are the ones anybody uses are
+judgements that the machine does not make.
+\item \textbf{``The formalisation assumes the lattice conjectures, so it
+proves nothing new.''} It assumes no conjecture and no published
+theorem. The cited results the proofs use are formalised too, with their
+proofs.
+\item \textbf{``There is a gap in the proof.''} There is one admitted
+gap, in a directory called \texttt{Challenge}, and the repository names
+it. The two remarks that are not formalised are named as well.
+\item \textbf{``This is how cryptography now works.''} It is how this
+result was delivered. One laboratory published a formalised result; that
+is a precedent worth noting and not a standard to assume.
+\end{commonmyths}
+
+\begin{keytakeaways}
+\item The release included a Lean 4 formalisation: 132 statements with
+the main theorems, 190 intermediate, and 63 about the definitions of
+P, BPP, PSPACE and BQP.
+\item The theorems assume no conjecture and no unproved published result;
+the cited results are formalised with their proofs.
+\item The algorithms are programs on a defined quantum word RAM, and
+running time is the number of steps.
+\item The repository states its own limits: some bounds differ from the
+printed ones by logarithmic factors, two remarks are not formalised, one
+remark is conditional on an open question, and one directory contains
+the tree's only admitted gap.
+\item The machine checks the theorems. It does not check the judgement
+that they are the right theorems, and it does not check that the model
+is a machine anybody will build.
+\end{keytakeaways}
