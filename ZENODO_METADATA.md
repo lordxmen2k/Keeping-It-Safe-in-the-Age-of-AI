@@ -75,6 +75,6 @@ migration planning; exposure model; reference monitor
 
 | File | What it is |
 |---|---|
-| `output/The-Quantum-Deadline.pdf` | The book: 147 leaves, covers included |
+| `output/Keeping-It-Safe-in-the-Age-of-AI.pdf` | The book: 147 leaves, covers included |
 | `figures/cover_front.pdf` | The front cover, 6 × 9 in |
 | `figures/cover_back.pdf` | The back cover, 6 × 9 in |

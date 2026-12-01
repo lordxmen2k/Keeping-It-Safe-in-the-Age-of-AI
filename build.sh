@@ -78,6 +78,6 @@ if [ "$FINAL" != "$PAGES" ]; then
   exit 1
 fi
 cd ..
-cp "$SRC/main.pdf" "$OUT/The-Quantum-Deadline.pdf"
+cp "$SRC/main.pdf" "$OUT/Keeping-It-Safe-in-the-Age-of-AI.pdf"
 echo "PAGES=$PAGES (of $TOTAL including covers)  WORDS=$WORDS"
-pdfinfo "$OUT/The-Quantum-Deadline.pdf" | head -12
+pdfinfo "$OUT/Keeping-It-Safe-in-the-Age-of-AI.pdf" | head -12
