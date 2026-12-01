@@ -1,0 +1,242 @@
+% =====================================================================
+%  Chapter 2 — The 2026 records field
+% =====================================================================
+\chapter{The 2026 records field}
+\label{ch:records}
+
+\section{What the records are}
+
+When people say "the 2026 records", they usually mean one of two
+different things, and the difference between them is the difference
+between a number that matters and a number that does not.
+
+One is the \emph{physical-qubit estimate}: how many physical qubits a
+quantum computer would need to factor a 2048-bit RSA modulus. This is
+the number that appears in policy papers and in vendor roadmaps, and it
+is the number that moved.
+
+The other is the \emph{logical-qubit count}: how many error-corrected
+qubits exist in the world. This is the number that matters for whether a
+machine is close, and it is small.
+
+The two are routinely conflated, and the conflation is how a two-order-of-
+magnitude improvement in an estimate gets reported as a machine being two
+orders of magnitude closer.
+
+\section{The estimate, and how it moved}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+\textbf{Result} & \textbf{Physical qubits} & \textbf{What it assumes, and what changed} \\
+\midrule
+Gidney and Eker\aa{}, 2021 & about 20 million & Eight hours of factoring
+time. The number that anchored a decade of policy writing \\
+\addlinespace
+Gidney, 2025 & under one million & Less than a week. The same assumptions
+as 2019 --- a square grid, a uniform 0.1 per cent gate error, a one
+microsecond surface-code cycle, a ten microsecond reaction time. The
+reduction came from approximate residue arithmetic, from yoked surface
+codes that store idle logical qubits, and from allocating less space to
+each \\
+\addlinespace
+Webster and colleagues, 2026 & under 100\,000 & The Pinnacle
+architecture, using quantum low-density parity-check codes rather than
+the surface code. A physical error rate of $10^{-3}$, a one microsecond
+cycle and a ten microsecond reaction time. The authors' claim is an
+order of magnitude fewer physical qubits "than has previously been
+believed necessary" \\
+\bottomrule
+\end{tabularx}
+\caption{The physical-qubit estimate for factoring RSA-2048, 2021 to 2026.
+The figures are not measurements of a machine. They are the output of a
+cost model under stated assumptions.}
+\label{tab:qubits}
+\end{table}
+
+The sequence is 20 million, then one million, then one hundred
+thousand. Read as a curve, it looks like a countdown. Read correctly, it
+looks like three successive improvements in \emph{accounting}, and the
+words of the papers are unambiguous about which it is.
+
+Gidney's 2025 paper is careful to say that it makes the same assumptions
+as 2019 and that the reduction comes from "approximate residue
+arithmetic", from storing idle logical qubits with yoked surface codes,
+and from allocating less space. Webster and colleagues are careful to
+present the Pinnacle architecture as a change of code family --- quantum
+low-density parity-check codes, whose overhead is smaller than the
+surface code's --- and to state the error rate and timings on which the
+figure depends.
+
+\begin{seamnote}{What did not change}
+The algorithms are the same. Both estimates are for the same quantum
+algorithm, the same modulus and the same logical-qubit requirement. What
+changed is how many physical qubits the error-correction layer needs to
+deliver one logical qubit, and how many logical qubits must be alive at
+once.
+
+That is a real and important advance --- error correction is the part of
+the problem that is hardest to do with anything other than enormous
+numbers of parts --- and it is also a different kind of advance from
+building the machine.
+\end{seamnote}
+
+\section{The threshold result, and what a threshold is}
+
+The hardware-side result of 2025 is Google's demonstration that quantum
+error correction works \emph{below} the surface-code threshold, published
+in \emph{Nature} on 29 January 2025.
+
+The idea of a threshold is worth stating from first principles, because
+the word is used loosely and the result is stronger than the word
+suggests. In a surface code, a logical qubit is encoded in a two
+dimensional grid of physical qubits, and the reliability of the encoding
+improves as the grid grows: each round of error correction can detect
+and correct more errors than the previous round introduced, so the logical
+error rate falls as the code distance rises.
+
+Below the threshold, that improvement continues indefinitely. Above it,
+the correction circuitry introduces more errors than it removes, and
+making the code larger makes it worse. The threshold is the point where
+the two curves cross.
+
+The 2025 result is that the logical error rate was demonstrated to fall
+as the code distance grew, on hardware that is below threshold. The
+consequence is that arbitrarily long computation becomes possible in
+principle. It is the result the field had been working towards for
+thirty years.
+
+In the same month, a second threshold result appeared: error correction
+well below the colour-code threshold, from a group working on a code
+family with a different structure. Its significance is that it is not
+one company's code.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig_records.pdf}
+\caption{The physical-qubit estimate for factoring RSA-2048, 2021 to 2026,
+on a logarithmic scale. The three points are not measurements of machines;
+each is a cost model under stated assumptions. The 2026 point assumes a
+physical error rate of $10^{-3}$ and a different error-correcting code
+family from the two before it, which is why the assumptions are printed
+beside the points.}
+\label{fig:records}
+\end{figure}
+
+\section{Logical qubits, and the requirement}
+
+The requirement side of the arithmetic is steadier, and it comes from
+Gidney's 2025 paper: factoring an $n$-bit RSA integer requires roughly
+$(0.5 + \varepsilon)n$ logical qubits, alive at the same time.
+
+For RSA-2048 that is about a thousand logical qubits. For the same
+modulus, the physical-qubit estimates differ by two orders of magnitude
+because the physical-to-logical overhead differs by two orders of
+magnitude --- and the overhead is the thing that error-correcting codes
+control.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\textwidth]{../figures/fig_logical.pdf}
+\caption{What exists against what would be required. The requirement,
+about a thousand error-corrected logical qubits for RSA-2048, comes from
+Gidney's 2025 estimate. The count of logical qubits that exist in the
+world is in the low dozens, and the honest comparison is between a
+requirement and a count, not between a record and a deadline.}
+\label{fig:logical}
+\end{figure}
+
+This is the number that should govern a plan. A physical-qubit estimate
+of a hundred thousand is a statement about how well a code works. A
+logical-qubit requirement of a thousand is a statement about how much of
+the machine must work at once. The first is improving by accounting; the
+second is fixed by the algorithm.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{Quantity} & \textbf{Where it stands and what it means} \\
+\midrule
+Physical qubits needed & About 100\,000 under the most recent estimate,
+and the number has fallen by two orders of magnitude in five years
+through changes to the accounting rather than to any machine \\
+\addlinespace
+Logical qubits needed & About a thousand for RSA-2048, from
+$(0.5+\varepsilon)n$ for an $n$-bit modulus. This is fixed by the
+algorithm and does not move \\
+\addlinespace
+Logical qubits that exist & In the low dozens, across the best machines
+demonstrated to date. Google\'s 2025 result establishes that the error
+correction works below threshold; it is a single logical qubit at a
+useful distance, not a thousand \\
+\addlinespace
+Time to factor & Gidney\'s 2025 estimate is under a week of machine
+time. Whether that is fast enough depends entirely on what the machine
+costs to run \\
+\bottomrule
+\end{tabularx}
+\caption{The four quantities that get confused with one another. A plan
+built on the first row is a plan about accounting.}
+\label{tab:qubits2}
+\end{table}
+
+\section{What the records mean for a deadline}
+
+They mean that the quantum clock moved, and that it is still the slowest
+of the five.
+
+The right way to use a physical-qubit estimate is comparative. A hundred
+thousand physical qubits is a number that a specific architecture
+reaches under a specific error rate; the useful question is not "is that
+a lot" but "what has to happen for that number to become a machine", and
+the answer is a decade of engineering on error correction, control
+electronics, cryogenics and manufacturing, none of which is a
+cryptographic event.
+
+What the records do \emph{not} do is move the standards clock. NIST's
+schedule is not a function of how many qubits exist; it is a function of
+how long the data has to stay confidential, and the dates in IR 8547 were
+chosen before the 2025 and 2026 results were published. A plan that
+tracks the physical-qubit curve is tracking a curve that has already
+moved twice without changing a single date.
+
+\begin{keytakeaways}
+\item Two different numbers get called "the record": the physical-qubit
+estimate for factoring RSA-2048, and the count of logical qubits that
+exist. The first moved by two orders of magnitude; the second is in the
+low dozens.
+\item The 2021, 2025 and 2026 estimates --- twenty million, under a
+million, under a hundred thousand --- are three improvements in error-
+correction accounting, not three machines.
+\item The 2025 result that error correction works below the surface-code
+threshold removes the theoretical objection to long computation. The
+colour-code result shows it is not one company's code.
+\item The requirement is about a thousand logical qubits at once. That
+number is fixed by the algorithm and does not move.
+\item None of it moves a single date in NIST's schedule, because the
+schedule was set by data lifetimes rather than by hardware.
+\end{keytakeaways}
+
+\begin{commonmyths}
+\item \textbf{``The estimate fell by two orders of magnitude, so the
+machine is two orders of magnitude closer.''} The estimate is a function
+of the error-correction overhead. Improving the accounting improves the
+estimate without improving the machine, and the two estimates in the
+sequence use different code families.
+\item \textbf{``Below threshold means long computations are now
+possible.''} It means they are possible in principle, on hardware that
+does not yet exist at the scale required. The demonstration is of a
+logical qubit at a useful distance.
+\item \textbf{``RSA-2048 will fall in a decade.''} Nobody knows, and the
+estimates have been wrong before --- in the direction of pessimism, which
+is the safe direction, but it is still a direction. The book treats the
+quantum clock as real and slow, which is the only defensible position.
+\item \textbf{``The 2026 record means the NIST dates are wrong.''} The
+dates are set by how long data has to stay secret. A faster quantum
+clock would pull them earlier; a faster quantum clock is not the thing
+that changed.
+\end{commonmyths}

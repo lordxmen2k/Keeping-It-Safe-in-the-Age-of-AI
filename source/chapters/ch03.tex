@@ -1,0 +1,238 @@
+% =====================================================================
+%  Chapter 3 — What NIST standardised, and what it did not
+% =====================================================================
+\chapter{What NIST standardised, and what it did not}
+\label{ch:standards}
+
+\section{Three standards and a date}
+
+On 13 August 2024 NIST published three standards. They are the whole of
+the post-quantum standards programme, and the first thing to say about
+them is that they are unusually complete.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}l l l X@{}}
+\toprule
+\textbf{Standard} & \textbf{Replaces} & \textbf{Scheme} & \textbf{What it is for} \\
+\midrule
+FIPS 203 & RSA key transport, finite-field and elliptic-curve
+Diffie--Hellman & ML-KEM-512, 768, 1024 & Key establishment. The
+encapsulation mechanism, with implicit rejection, in three parameter
+sets \\
+\addlinespace
+FIPS 204 & RSA and ECDSA signatures & ML-DSA-44, 65, 87 & Signatures.
+The lattice scheme that is fast enough to use everywhere a signature
+was used before \\
+\addlinespace
+FIPS 205 & RSA and ECDSA signatures, where the lifetime outlives the
+migration & SLH-DSA, twelve parameter sets & Signatures whose security
+reduces to hash preimage resistance rather than to a lattice conjecture \\
+\bottomrule
+\end{tabularx}
+\caption{The three post-quantum standards, all published on 13 August 2024.
+The split is not a matter of taste: FIPS 205 exists because the first two
+rest on a mathematical belief that could in principle be overturned.}
+\label{tab:fips}
+\end{table}
+
+The timing matters more than it is usually given credit for. The
+algorithms were selected in 2022, and the standards were final four days
+after the announcement of the selection in 2024. An implementer in 2024
+had a complete specification, test vectors and a conformance programme.
+There was no decade of "provisional" standards to wait for.
+
+What followed was slower, and what follows is the subject of the rest of
+this book.
+
+\section{IR 8547, and the four words that matter}
+
+On 27 October 2026 NIST published IR 8547, \emph{Transition to
+Post-Quantum Cryptography Standards}. It is the document that turns three
+standards into a schedule, and its value is in its definitions as much as
+in its dates.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{1.35in}X@{}}
+\toprule
+\textbf{Word} & \textbf{What NIST says it means} \\
+\midrule
+Acceptable & The algorithm and key length are approved for use in
+accordance with the associated guidance \\
+\addlinespace
+Deprecated & The algorithm and key length may still be used, but there
+is a security risk; \emph{the data owner must examine the risk and
+decide whether to continue} \\
+\addlinespace
+Disallowed & The algorithm, key length, parameter set or scheme is no
+longer allowed for the stated purpose \\
+\addlinespace
+Legacy use & The algorithm may only be used to process
+already-protected information --- to decrypt data that was encrypted
+earlier, or to verify a signature made earlier \\
+\bottomrule
+\end{tabularx}
+\caption{The four terms of approval in NIST IR 8547, quoted from the
+document. The third and fourth are where the operational difficulty
+lives.}
+\label{tab:terms}
+\end{table}
+
+The third and fourth rows are where the work is. \emph{Disallowed} means
+an algorithm cannot be used for anything new after a date. \emph{Legacy
+use} means it can be used only to read what was already protected --- and
+that category is where archival data, long-lived signatures and stored
+audit trails live. There is no exit from \emph{legacy use}. An RSA
+signature made in 2024 has to stay verifiable in 2054, and the only way
+to do that is to keep a way of verifying it.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}l l l X@{}}
+\toprule
+\textbf{Family} & \textbf{Deprecated} & \textbf{Disallowed} & \textbf{Notes from the document} \\
+\midrule
+ECDSA & after 2030 & after 2035 & 112 bits of classical security strength
+or better \\
+\addlinespace
+EdDSA & after 2030 & after 2035 & 128 bits of classical security strength
+or better \\
+\addlinespace
+RSA & after 2030 & after 2035 & 112 bits of classical security strength
+or better \\
+\bottomrule
+\end{tabularx}
+\caption{Table 2 of NIST IR 8547, the quantum-vulnerable digital signature
+families and their transition dates. The key-establishment families are
+handled in the same document and on the earlier date.}
+\label{tab:8547}
+\end{table}
+
+Two dates in the document sit outside the standards themselves. National
+Security Memorandum~10 establishes 2035 as the target for completing the
+transition. And Executive Order~14412 with OMB Memorandum~M-26-15 direct
+federal agencies to adopt post-quantum cryptography for key establishment
+by 31 December 2030 and for digital signatures by 31 December 2031.
+
+The four-year gap between the two deadlines is not arbitrary, and it is
+the single most useful thing in the document for a private organisation.
+It reflects the two halves of the problem: key establishment can be
+replaced at the edge of a network, in a week of work per endpoint, and
+the data it protects is usually going to be re-encrypted within its
+lifetime anyway. Signatures cannot. A signature is a permanent artefact,
+and the thing that verifies it --- a certificate, a trust anchor, a
+revocation path --- has its own schedule, its own compatibility
+requirements and its own installed base.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig_nist.pdf}
+\caption{The schedule as NIST states it, with the two federal deadlines
+and the deprecation and disallowance dates for the quantum-vulnerable
+families. The gap between the 2030 key-establishment date and the 2035
+disallowance date is the window in which the signature problem has to be
+solved, and it is the reason Chapter~\ref{ch:siggap} exists.}
+\label{fig:nist}
+\end{figure}
+
+\section{What the standard does not do}
+
+Three omissions matter, and they are the reason a standards-compliant
+organisation can still be unprepared.
+
+\textbf{The standards do not know where your cryptography is.} FIPS 203
+specifies an algorithm. It says nothing about the four hundred places in
+an estate where RSA is still used, and the census in Part~III is a
+measurement of how common that is.
+
+\textbf{The standard is not the deployment.} A standard is a
+specification; a conforming implementation is a separate matter with its
+own evidence; and a deployed system is a third thing. The measurement
+studies in Part~III were done against deployed systems.
+
+\textbf{The transition schedule covers the algorithms, not the estate.}
+The Certification Authorities' Forum's decision to shorten public TLS
+certificate validity periods applies to publicly trusted certificates
+only. It does not apply to SSH keys, to IPsec and VPN key exchange, to
+storage encryption that wraps keys with RSA, to root keys held in hardware
+security modules, to code- and firmware-signing roots, to payment systems,
+to operational-technology devices, or to the cryptography inside a
+vendor's product. Those are the majority of what a large estate actually
+contains.
+
+\section{The Internet side of the same standard
+
+The IETF's work is the other half of the record, and it moved in 2026.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+\textbf{Document} & \textbf{Date} & \textbf{What it does} \\
+\midrule
+RFC 10024 & August 2026 & Defines three hybrid key agreement groups for
+TLS~1.3, combining ML-KEM with an ECDHE exchange. The group a
+deployment actually negotiates \\
+\addlinespace
+RFC 9954 & July 2026 & The design of the hybrid combiner itself: how two
+secrets are combined into one key, and why the construction is
+sound \\
+\addlinespace
+RFC 9881 & October 2025 & Algorithm identifiers for ML-DSA in Internet
+X.509, so that a certificate can carry a lattice signature at all \\
+\addlinespace
+RFC 10073 & November 2026 & Composite ML-DSA for Internet X.509, so that
+a certificate can carry both a lattice and a classical signature and be
+verified under a policy that requires both \\
+\bottomrule
+\end{tabularx}
+\caption{The Internet standards that make the NIST standards deployable.
+Without the last two, there is no way to put a post-quantum signature in
+a certificate that a browser will accept.}
+\label{tab:ietf}
+\end{table}
+
+The last two rows are the ones with a date on them, and they are the
+reason Chapter~\ref{ch:siggap} has the shape it does. A post-quantum
+signature that cannot go into an X.509 certificate is a signature that
+cannot be used for a website, and the IETF spent three years fixing that.
+
+\begin{keytakeaways}
+\item Three standards, published complete on 13 August 2024, with no
+provisional period to wait out.
+\item IR 8547's four terms of approval --- acceptable, deprecated,
+disallowed, legacy use --- are where the operational work lives, and
+\emph{legacy use} has no exit.
+\item The four-year gap between the 2030 key-establishment deadline and
+the 2035 disallowance date is the signature problem's window.
+\item A standard does not know your inventory, does not certify your
+deployment, and does not cover the estate.
+\item The IETF's work in 2025 and 2026 --- RFC 10024, RFC 9954, RFC 9881,
+RFC 10073 --- is what makes a lattice signature usable in a certificate at
+all.
+\end{keytakeaways}
+
+\begin{commonmyths}
+\item \textbf{``FIPS 203 and 204 are done, so the migration is a
+formality.''} The standards are done. The migration is the part with a
+census, a schedule and an exposure model attached to it, which is why the
+rest of this book is about the estate rather than about the
+specifications.
+\item \textbf{``Deprecated means it is broken.''} It means there is a
+security risk and the data owner has to make a decision. For an archived
+RSA signature that nobody can re-sign, the decision is to keep verifying
+it, and that decision needs to be recorded.
+\item \textbf{``Short certificate lifetimes fix the problem.''} They fix
+it for publicly trusted TLS certificates, which is a small part of a large
+estate.
+\item \textbf{``We will use the highest security level everywhere.''}
+CIRG recommends it --- "choose the highest security level each
+application can support" --- and it is right advice with a size cost
+attached. A 1024-bit ML-KEM key is not free, and on constrained devices
+it may not be affordable.
+\end{commonmyths}

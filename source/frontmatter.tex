@@ -1,0 +1,302 @@
+% =====================================================================
+%  The Quantum Deadline
+%  Front matter: half-title, title page, copyright, public content
+%  notice, dedication, epigraph, contents, figures, tables, preface,
+%  how to use.
+% =====================================================================
+
+% ---- Half-title ---------------------------------------------------------
+\pagestyle{plain}
+\clearpage
+\thispagestyle{empty}
+\vspace*{1.15in}
+{\sffamily\fontsize{22}{26}\selectfont\color{txt}\bookTitle\par}
+\vspace{10pt}
+{\sffamily\fontsize{11}{14}\selectfont\color{txtdim}\bookSubtitle\par}
+\vfill
+{\sffamily\small\color{txtdim}\bookAuthor\par}
+\vspace{6pt}
+{\sffamily\small\color{txtdim}\bookImprint\par}
+\clearpage
+
+% ---- Title page ---------------------------------------------------------
+\clearpage
+\thispagestyle{empty}
+\vspace*{0.62in}
+{\sffamily\fontsize{26}{30}\selectfont\bfseries\color{txt}\bookTitle\par}
+\vspace{12pt}
+{\sffamily\fontsize{12}{16}\selectfont\color{accent}\bookSubtitle\par}
+\vspace{22pt}
+\noindent{\color{accent}\rule{\textwidth}{1.8pt}}\par
+\vspace{18pt}
+{\sffamily\large\color{txt}\bookAuthor\par}
+\vspace{6pt}
+{\sffamily\small\color{accent}On the five clocks running against your keys, and
+the one that binds first\par}
+\vspace{8pt}
+{\sffamily\color{txtdim}\bookImprint, publisher\par}
+\vspace{4pt}
+{\sffamily\color{txtdim}\bookEdition\par}
+\vspace{18pt}
+{\sffamily\small\color{txtdim}
+Facts current as of \bookFactsDate.\par}
+\vfill
+\clearpage
+
+% ---- Copyright page -----------------------------------------------------
+\clearpage
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\color{txt}\bookTitle}\par
+\noindent{\sffamily\small\color{txtdim}\bookSubtitle}\par
+\vspace{14pt}
+\noindent\rule{\textwidth}{0.4pt}\par
+\vspace{14pt}
+\noindent{\color{txtdim}
+Copyright \textcopyright\ \bookCopyright\ \bookAuthor. All rights reserved.\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+\bookImprint, publisher.\par}
+\vspace{4pt}
+\noindent{\color{txtdim}
+Edition: \bookEdition.\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+Subject headings: Computer security; Cryptography; Public key cryptography;
+Post-quantum cryptography; Cryptanalysis; Data protection; Systems
+migration; Information security -- Risk.\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+Licence. This work is published under the Apache License, Version 2.0. The complete
+licence text is available at apache.org/licenses/LICENSE-2.0. The book may be copied,
+modified and redistributed, including for commercial purposes, provided that this
+notice and the attribution required by the licence are retained.\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+DOI: \bookDOI.\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+ISBN: 978-1-0000-0000-0 (placeholder; to be assigned on publication).\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+Source code. The sources of this book, the build scripts, the research ledger and
+the figures are published at \texttt{\bookRepository}.\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+Attribution. This book reports on the work of others, and the reporting is the
+work. The 30 November 2026 lattice results are Anthropic's, read from the
+papers and from the Lean 4 formalisation in the \texttt{formal-math}
+repository; the assessment that accompanies them is the Cryptography Incident
+Review Group's; the 19 September 2026 factorisation of RSA-896 is Stephen A.
+Weis's; the standards are NIST's, in FIPS 203, FIPS 204 and FIPS 205 and in
+NIST IR 8547; the hybrid construction is the IETF's, in RFC 10024. The census
+figures are Kapelinski and Kreutz's, and those of the wider measurement
+studies are theirs. The migration-cost model is Gupta and Mittal's. This book
+reads that work, reproduces what it can reproduce, and reports what it
+establishes and what it does not.\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+Disclaimer. This book is about risk, deadlines and engineering decisions. It is
+not legal advice, and it is not a compliance plan. The statements about
+practical impact are the statements of the authors whose work is being
+reported, and where this book draws an inference that inference is marked as
+such.\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+A note on the date. The facts in this book are current as of \bookFactsDate.
+That date is not incidental: the lattice results this book reports were
+published at 20:54 UTC on 30 November 2026, and the assessment that
+accompanies them the same evening. A book about deadlines that was written a
+month earlier would have been a different book.\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+Facts current as of \bookFactsDate. Statements that are likely to change --- the
+records, the standards, the census, the migration schedules, the measured
+adoption rates --- are date-stamped where they appear. Nothing in this book
+should be read as a statement about events after that date.\par}
+\vspace{8pt}
+\noindent{\color{accent}\rule{\textwidth}{0.4pt}}\par
+\vspace{8pt}
+\clearpage
+
+% ---- Public content notice ---------------------------------------------
+\clearpage
+\thispagestyle{empty}
+\begin{notice}{Public content notice}
+This book is about cryptography, about cryptanalysis, and about the decisions
+an organisation has to make about deadlines. It is published in full, in
+public, and in the open.
+
+Every fact in it comes from a public source: a standard published by NIST or
+the IETF, a paper or a preprint with a public identifier, an institutional
+measurement study, or a published repository. Nothing here is classified,
+restricted, or derived from any non-public material.
+
+The material it reports is defensive in character. The lattice results are
+published precisely so that they can be examined, criticised and improved
+upon; the factorisation is published because its authors believe the
+engineering cost, not the mathematics, is the news. The book's purpose is to
+help people decide what to do about that, and to be honest about what the
+evidence does and does not settle.
+
+Two things a reader should know before starting. First, the citation
+practices of the field are uneven: the work reported here was released on the
+day it was published, under a disclosure process that the Cryptography
+Incident Review Group describes and that a reader may wish to read in full.
+Second, the risk arithmetic in this book is a model, not a forecast. Its
+inputs are stated, and the book states which of them a reader can change and
+which they cannot.
+\end{notice}
+\clearpage
+
+% ---- Dedication ---------------------------------------------------------
+\clearpage
+\thispagestyle{empty}
+\vspace*{1.6in}
+{\sffamily\large\color{txtdim}
+For the cryptographers who publish the attack,\par}
+\vspace{6pt}
+{\sffamily\large\color{txtdim}
+and for the operators who have to read it.\par}
+\clearpage
+
+% ---- Epigraph ------------------------------------------------------------
+\clearpage
+\thispagestyle{empty}
+\vspace*{1.25in}
+{\sffamily\itshape\fontsize{12}{17}\selectfont\color{txtdim}
+``The algorithms are galactic: the bounds on their running times are
+asymptotic, and the algorithms are not practical for the parameter sets of
+ML-KEM and ML-DSA.''\par}
+\vspace{14pt}
+{\sffamily\small\color{txtdim}
+--- Anthropic, \emph{Galactic quasi-polynomial quantum algorithms for
+integral and module lattices}, November 2026.\par}
+\vspace{30pt}
+{\sffamily\small\color{txtdim}
+That sentence is the most careful sentence written in the last year of
+cryptography, and this book is about what it does and does not mean.\par}
+\clearpage
+
+% ---- Contents -----------------------------------------------------------
+\clearpage
+\thispagestyle{plain}
+\tableofcontents
+\clearpage
+
+% ---- List of figures ----------------------------------------------------
+\clearpage
+\thispagestyle{plain}
+\listoffigures
+\clearpage
+
+% ---- List of tables -----------------------------------------------------
+\clearpage
+\thispagestyle{plain}
+\listoftables
+\clearpage
+
+% ---- Preface ------------------------------------------------------------
+\chapter*{Preface}
+\addcontentsline{toc}{chapter}{Preface}
+\markboth{Preface}{Preface}
+
+On 19 September 2026 an engineer at Anthropic published the two prime
+factors of a 896-bit RSA challenge number. It had been factored in ten days
+on spare graphics hardware, between other jobs, with a coding agent doing the
+porting and the orchestration. The number field sieve was not improved. The
+engineering was.
+
+On 27 November, a professor who has spent two decades arguing about
+quantum computation wrote that an artificial-intelligence laboratory was
+sitting on a mathematical result, and that it would be released within
+days. On 30 November at 20:54 UTC, it was: four papers, and a Lean 4
+formalisation of their theorems, on the mathematics underneath two of
+NIST's post-quantum standards. The lead paper described quantum algorithms
+for module-lattice problems in quasi-polynomial time, and called them
+\emph{galactic} --- asymptotically fast, and too slow for any realistic
+input.
+
+That evening, twenty-one cryptographers who had been given the results
+fourteen days earlier published an assessment of them. Their first
+recommendation was to carry on migrating.
+
+\begin{quote}
+\textbf{The question this book asks.} A deadline is not a date. It is the
+moment at which the cost of acting exceeds the cost of not acting, and it
+is set by whichever constraint binds first. For twenty years the answer in
+cryptography has been the arrival of a quantum computer.
+
+It is still an answer. It is just no longer the nearest one.
+\end{quote}
+
+This book takes the five clocks that are running against an organisation's
+keys, measures them against each other, and argues that the quantum clock
+is the slowest of them. It does this with the sources rather than with
+opinions: the lattice papers and their formalisation, read as the authors
+wrote them; the factorisation write-up with its compute breakdown and
+sieve parameters; the NIST transition instruction with its own definitions
+of \emph{deprecated} and \emph{disallowed}; four separate censuses of
+deployed cryptography, read against each other; and a peer-reviewed model
+that converts "how long do we have" into a number an operator can act on.
+
+Three things this book will not do, stated here so that a reader can hold
+it to them.
+
+\textbf{It will not say the lattice standards are broken.} The papers say
+the opposite, in the abstract, in the repository README, and in the
+assessment. An asymptotic advance against a parameter family nobody uses is
+a serious result and not a broken standard, and the difference is not a
+matter of emphasis.
+
+\textbf{It will not say the quantum threat is imaginary.} The honest
+statement is that the physical-qubit estimate for breaking RSA-2048 moved
+by two orders of magnitude in five years, that the improvement came from
+the error-correction accounting rather than from the processors, and that
+the machines which would do it do not exist.
+
+\textbf{It will not tell an organisation what to do on Tuesday.** It will
+give the model, the inputs and the order of operations, and the order is
+the part that matters: the census first, because for most estates the
+binding constraint is not knowing where the cryptography is.
+
+% ---- How to Use This Book ------------------------------------------------
+\chapter*{How to Use This Book}
+\addcontentsline{toc}{chapter}{How to Use This Book}
+\markboth{How to Use This Book}{How to Use This Book}
+
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
+  labelsep=0pt,font=\sffamily\bfseries\small,itemsep=6pt]
+
+\item[\textbf{If you have ninety minutes.}]
+Chapter~\ref{ch:clocks} and Chapter~\ref{ch:cost}. The first is the
+argument; the second is the number. Read them and you will know whether
+your deadline is the quantum one.
+
+\item[\textbf{If you are migrating now.}]
+Part~IV. Chapter~\ref{ch:hybrid} explains what to deploy and why the
+standard answer is a hybrid; Chapter~\ref{ch:cost} gives the exposure
+model; Chapter~\ref{ch:plan} is the ordered plan, and it is short on
+purpose.
+
+\item[\textbf{If you run a census.}]
+Chapter~\ref{ch:census} and Chapter~\ref{ch:siggap}. Four independent
+measurements of how much of the deployed estate is quantum-vulnerable,
+what each of them can and cannot see, and why the answer for key
+establishment and the answer for signatures are not the same.
+
+\item[\textbf{If you are a cryptographer reading the 30 November
+results.}]
+Part~II. Chapter~\ref{ch:galactic} is the papers, Chapter~\ref{ch:lean}
+is the formalisation, and Chapter~\ref{ch:assessment} is what the
+twenty-one reviewers concluded.
+
+\item[\textbf{If you are responsible for something you cannot lose.}]
+Chapter~\ref{ch:plan} and Chapter~\ref{ch:agility}. The first is the
+order of operations; the second is the only answer that survives being
+surprised.
+
+\item[\textbf{If you are here for the quantum hardware record.}]
+Chapter~\ref{ch:records} and Chapter~\ref{ch:logical}. What was achieved
+in 2026, how many error-corrected qubits exist, and why the two numbers
+are not the same thing.
+\end{description}

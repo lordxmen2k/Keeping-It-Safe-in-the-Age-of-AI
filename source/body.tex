@@ -1,0 +1,38 @@
+% =====================================================================
+%  BODY — Parts I to V
+%  The \part{} commands live in the first chapter file of each part.
+% =====================================================================
+
+% The body opens on the next page whatever the parity of the last
+% front-matter page. \mainmatter would insert a blank verso so that the
+% body starts on a right-hand page: correct for a printed book, and a
+% blank page carrying a stray folio in a PDF. The break is made here, by
+% hand, and the first \part does not make another.
+\clearpage
+\pagenumbering{arabic}
+\makeatletter\@mainmattertrue\makeatother
+\pagestyle{fancy}
+
+\let\rootsmith@part@normal\part
+\def\part{\thispagestyle{plain}\if@twocolumn\onecolumn\@tempswatrue\else\@tempswafalse\fi\null\vfil\secdef\@part\@spart}
+
+\input{chapters/ch01}   % Part I  — The field
+\input{chapters/ch02}
+\input{chapters/ch03}
+
+\input{chapters/ch04}   % Part II — The cryptanalytic clock
+\input{chapters/ch05}
+\input{chapters/ch06}
+\input{chapters/ch07}
+
+\input{chapters/ch08}   % Part III — The census
+\input{chapters/ch09}
+
+\input{chapters/ch10}   % Part IV — The cost
+\input{chapters/ch11}
+\input{chapters/ch12}
+
+\input{chapters/ch13}   % Part V — The long tail
+\input{chapters/ch14}
+\input{chapters/ch15}
+\input{chapters/ch16}

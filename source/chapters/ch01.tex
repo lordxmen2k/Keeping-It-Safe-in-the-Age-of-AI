@@ -1,0 +1,206 @@
+% =====================================================================
+%  Chapter 1 — Five clocks
+% =====================================================================
+\chapter{Five clocks}
+\label{ch:clocks}
+
+\section{A deadline is not a date}
+
+The word \emph{deadline} suggests a date on a calendar, and the way the
+quantum threat has been discussed for twenty years has been a search for
+that date. When does the cryptographically relevant quantum computer
+arrive? When does RSA fall? When does the harvest-now-decrypt-later
+adversary start reading?
+
+But a deadline, in the sense that matters to somebody who has to act, is
+not a date at all. It is the moment at which the cost of acting exceeds
+the cost of not acting. And the cost of acting is not one number either:
+it is the sum of an inventory nobody has taken, a procurement cycle nobody
+has started, a set of systems that will break when the algorithms change,
+and a compliance argument that has to be made to somebody who will not
+read it.
+
+\begin{seamnote}{The question this book answers}
+Which constraint binds first?
+
+Not the quantum one. And the reason is not that the quantum threat is
+small. It is that four other clocks are running, and in 2026 three of them
+moved faster than the one everybody has been watching.
+\end{seamnote}
+
+The result is a book with a position, and the position is worth stating
+plainly before any evidence is presented:
+
+\begin{quote}
+\rule{\textwidth}{0.4pt}
+
+\textbf{Five clocks run against an organisation's keys. The quantum clock
+is the slowest of them. In the second half of 2026 the binding clock
+changed twice, and neither change involved a quantum computer.}
+
+\rule{\textwidth}{0.4pt}
+\end{quote}
+
+This is not a claim that the quantum threat is imaginary, or that
+post-quantum migration is unnecessary, or that the standards are wrong.
+NIST's schedule, the hybrid construction, the census and the cost model
+are all still exactly what they were in October. The claim is narrower and
+more useful: **a migration plan whose only deadline is the quantum one
+will be late**, because the things that actually determine the date a
+migration finishes --- inventory, procurement, the ability to replace an
+algorithm at all --- are the same things that determine it when the threat
+is an adversary with a datacentre rather than a cryptographer with a
+laptop.
+
+\section{The five clocks}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{1.25in}p{1.5in}X p{1.1in}@{}}
+\toprule
+\textbf{Clock} & \textbf{Set by} & \textbf{Where it stood on 30 November 2026} &
+\textbf{Source} \\
+\midrule
+Cryptanalytic & The cost of discovering an attack & A factoring record set on
+19 September 2026; a quasi-polynomial quantum algorithm for module lattices
+published on 30 November 2026 & Ch.~4--7 \\
+\addlinespace
+Quantum & The arrival of a fault-tolerant machine & The physical-qubit
+estimate for factoring RSA-2048 fell from about twenty million in 2021 to
+under a million in 2025 to about a hundred thousand in 2026 & Ch.~2 \\
+\addlinespace
+Standards & NIST's published schedule & Quantum-vulnerable public-key
+cryptography deprecated after 2030, disallowed after 2035 & Ch.~3 \\
+\addlinespace
+Deployment & What is actually running & Key establishment is
+half-migrated; certificates have not started & Ch.~8--9 \\
+\addlinespace
+Cost & The exposure window & Starting the migration in 2030 rather than
+2026 raises the expected exposed fraction of a ten-year confidentiality
+window from 0.37 to 0.54 & Ch.~11 \\
+\bottomrule
+\end{tabularx}
+\caption{The five clocks. Each is set by something outside the
+organisation's control, and each moves on its own schedule. The book
+takes them in that order, because the argument is that the list itself is
+the finding.}
+\label{tab:clocks}
+\end{table}
+
+The rows are not independent of one another, and it is worth saying how
+they interact before the evidence is laid out.
+
+The \textbf{standards clock} is the one everybody quotes. NIST IR 8547,
+final on 27 October 2026, gives the schedule: quantum-vulnerable
+public-key cryptography deprecated after 2030 and disallowed after 2035,
+with key establishment to be adopted by federal agencies by 31 December
+2030 and signatures by 31 December 2031. It is a firm date, and it is the
+date most organisations have written on their plan.
+
+The \textbf{deployment clock} is the one that decides whether the plan
+happens. Four independent censuses, measured over four different
+universes, agree: the key establishment in a TLS connection is being
+replaced, and the signature on the certificate is not. In a measurement
+across 32,011 domains, 49.3 per cent of the servers negotiated a hybrid
+post-quantum key exchange and 0 per cent served a post-quantum
+certificate. That gap is the whole difficulty of the next five years, and
+it is not a quantum problem.
+
+The \textbf{cost clock} converts all of this into a number. Gupta and
+Mittal's model, in \emph{Cybersecurity} in 2026, asks how much of a
+confidentiality window is exposed by the day a cryptographically relevant
+quantum computer arrives, given a migration that starts in a particular
+year and takes a particular time. The answer for a ten-year
+confidentiality window and a six-year migration is that starting in 2026
+exposes an expected 37 per cent of the window, and starting in 2030
+exposes 54 per cent. That is the cost of four years of delay, stated in
+the unit that matters.
+
+The \textbf{quantum clock} is real, and the 2026 records are genuinely
+good. They are also the slowest of the five, for reasons that
+Chapter~\ref{ch:records} sets out: the improvement in the estimate came
+from the error-correction accounting rather than from the processors, and
+the machines that would break RSA-2048 do not exist.
+
+And the \textbf{cryptanalytic clock} is the one that moved twice in one
+quarter, and it is new. It is worth being careful about what it is, and
+what it is not, because the coverage was bad.
+
+\section{What the coverage got wrong}
+
+The story of 30 November 2026 is a study in how a result travels.
+
+On 27 November a professor wrote that an artificial-intelligence laboratory
+was sitting on a mathematical result. On 30 November, a researcher in
+Paris said he had seen a copy of a cryptanalytic result that was "very
+significant" but, importantly, did not concern RSA. By the afternoon, a
+paper title was circulating that had been hashed rather than read --- a
+matching hash proves the title, not the result. By the evening, the
+papers were public, and the headline in at least one outlet was that
+frontier laboratories "may have broken one of the key pillars of
+cryptography."
+
+What had actually happened: a laboratory had published four theoretical
+papers and a machine-checked formalisation of their theorems, with a
+statement by twenty-one outside cryptographers who had been given the
+results fourteen days earlier.
+
+The distinction that matters for a book is this. The result is a genuine
+advance in the theory, and it is not an attack on anything that exists.
+The papers say so themselves: "The algorithms are galactic: the bounds on
+their running times are asymptotic, and the algorithms are not practical
+for the parameter sets of ML-KEM and ML-DSA." The review group says the
+same in stronger words: "the scale of the new attack is galactic", and
+"At present, when applied to NIST's structured-lattice standards
+(currently ML-KEM and ML-DSA), Anthropic's attack algorithm requires
+vastly more computation than the best previously known attacks. Those
+earlier attacks are already far beyond practical reach."
+
+\begin{commonmyths}
+\item \textbf{``A frontier laboratory broke post-quantum encryption.''}
+The laboratory published a theoretical result whose own abstract says
+the algorithms are not practical for the standardised parameter sets, and
+whose reviewers say the attack is "far beyond practical reach" in the
+other direction.
+\item \textbf{``The lattice standards are broken.''} No attack on ML-KEM or
+ML-DSA has been demonstrated, proposed or implied. What the results lower
+is the laboratory's own long-term confidence in structured lattices.
+\item \textbf{``A quantum computer is nearly here.''} The 2026 record
+concerns how many physical qubits a factorisation would need, and the
+answer moved because the accounting of error correction improved. The
+answer is still far from any machine that exists.
+\end{commonmyths}
+
+\section{What this book does with it}
+
+Two commitments, and they are the reason the book can be read by somebody
+who has to make a decision.
+
+\textbf{The claims are dated and sourced.} Every number in the next four
+parts is taken from a document, and the document is named. Where the
+primary source and the coverage disagree, the primary source is used and
+the disagreement is noted. Where a figure is a vendor's own survey of its
+own customers, it is labelled as one.
+
+\textbf{The conclusion is an order of operations, not a slogan.} A reader
+who does not accept the thesis about which clock binds can still use
+Chapters~\ref{ch:census} to~\ref{ch:plan}, which are the reference
+chapters: what is deployed, what the standard says, what the migration
+costs, and what to do on Monday. The thesis is Chapter~\ref{ch:clocks}; the
+reference is everything after it.
+
+\begin{keytakeaways}
+\item A deadline is the moment the cost of acting exceeds the cost of not
+acting, not a date on a calendar.
+\item Five clocks run against an organisation's keys: cryptanalytic,
+quantum, standards, deployment and cost. The quantum clock is the slowest.
+\item The cryptanalytic clock moved twice in the second half of 2026: a
+factoring record on 19 September and a lattice advance on 30 November.
+Neither involved breaking anything that exists.
+\item The deployment clock shows key establishment half-migrated and
+certificates not started, and that gap, not the threat, is what sets the
+migration's difficulty.
+\item The cost clock puts a four-year delay at seventeen percentage points
+of a ten-year confidentiality window.
+\end{keytakeaways}
