@@ -92,8 +92,8 @@ def front():
         label(ax, cx + (r + 0.34) * math.cos(aa),
               cy + (r + 0.34) * math.sin(aa), txt, size=4.9, c=INK2,
               ha="center")
-    label(ax, cx, cy - r - 0.42, "FIVE CLOCKS", size=6.2, c=INK, ha="center",
-          weight="bold")
+    label(ax, cx, cy - r - 0.30, "FIVE CLOCKS", size=5.4, c=INK2,
+          ha="center")
 
     # ---- the deadline map ------------------------------------------------
     x0, x1 = 0.70, 5.30

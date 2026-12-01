@@ -1,0 +1,103 @@
+% =====================================================================
+%  Back cover — Keeping It Safe in the Age of AI
+%  Typeset standalone at the 6 x 9 in trim, full bleed.
+%  Vertical positions are measured in inches from the foot of the page.
+% =====================================================================
+\documentclass{article}
+\usepackage[paperwidth=6in,paperheight=9in,margin=0pt]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{microtype}
+
+\setmainfont[
+  UprightFont={Outfit Regular}, BoldFont={Outfit Bold},
+  ItalicFont={Outfit Regular}, ItalicFeatures={FakeSlant=0.20},
+  BoldItalicFont={Outfit Bold}, BoldItalicFeatures={FakeSlant=0.20},
+  Ligatures={TeX}]{Outfit}
+\setsansfont[
+  UprightFont={Outfit Regular}, BoldFont={Outfit Bold},
+  ItalicFont={Outfit Regular}, ItalicFeatures={FakeSlant=0.20},
+  BoldItalicFont={Outfit Bold}, BoldItalicFeatures={FakeSlant=0.20},
+  Ligatures={TeX}]{Outfit}
+\setmonofont[
+  UprightFont={DejaVu Sans Mono}, BoldFont={DejaVu Sans Mono Bold},
+  Ligatures={TeX}]{DejaVu Sans Mono}
+
+\definecolor{ground}{HTML}{F3EEE4}
+
+% ---- Standing identity, shared with the book and the front cover --------
+\input{identity.tex}
+\definecolor{ink}{HTML}{16181A}
+\definecolor{inkdim}{HTML}{4A4E52}
+\definecolor{accent}{HTML}{9C3B2E}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+\begin{tikzpicture}[remember picture,overlay]
+  % ---- the plate, full bleed ---------------------------------------------
+  \node[anchor=south west,inner sep=0] at (current page.south west)
+    {\includegraphics[width=\paperwidth,height=\paperheight]{../figures/cover_back_art.png}};
+
+  % ---- title --------------------------------------------------------------
+  \node[anchor=south west,inner sep=0,text=accent] at ([xshift=0.90in,yshift=8.72in]current page.south west)
+    {\fontsize{7.4}{8.8}\selectfont\sffamily
+     \addfontfeatures{LetterSpace=22}KEEPING IT SAFE IN THE AGE OF AI};
+
+  \node[anchor=south west,inner sep=0,text=ink,align=left] at ([xshift=0.90in,yshift=8.38in]current page.south west)
+    {\fontsize{16.6}{20}\selectfont\sffamily\bfseries
+     Five clocks run against your keys,\par
+     and the quantum one is the slowest.};
+
+  \fill[accent] ([xshift=0.90in,yshift=8.02in]current page.south west)
+         rectangle ([xshift=2.88in,yshift=8.045in]current page.south west);
+
+  % ---- the blurb -----------------------------------------------------------
+  \node[anchor=north west,inner sep=0,text=ink,align=justify,
+        text width=4.32in] at ([xshift=0.90in,yshift=7.84in]current page.south west)
+    {\fontsize{8.9}{12.2}\selectfont\sffamily
+     A deadline is not a date. It is the moment at which the cost of
+     acting exceeds the cost of not acting --- and for twenty years the
+     answer in cryptography has been the arrival of a quantum computer.
+
+     It is still an answer. It is just no longer the nearest one. In the
+     second half of 2026 the binding clock moved twice, and neither
+     movement involved a quantum computer: a 896-bit RSA challenge number
+     was factored in ten days on spare graphics hardware, with a coding
+     agent doing the porting, and a frontier laboratory published four
+     papers and a Lean 4 formalisation of a quantum algorithm for the
+     module-lattice problems underneath two NIST standards --- an advance
+     its own authors call \emph{galactic}, and not practical at the
+     standardised parameters.
+
+     This book takes the five clocks that run against an organisation's
+     keys and measures them against each other, with the sources rather
+     than with opinions: the lattice papers and their formalisation, read
+     as the authors wrote them; the factorisation write-up with its
+     compute breakdown and sieve parameters; the NIST transition
+     instruction with its own definitions of \emph{deprecated} and
+     \emph{disallowed}; four independent censuses of deployed
+     cryptography, read against each other; and a peer-reviewed model
+     that converts ``how long do we have'' into a number an operator can
+     act on.
+
+     It also says what the evidence does not establish. The quantum threat
+     is not imaginary, and it is not the nearest one.};
+
+  % ---- credits -------------------------------------------------------------
+  \fill[accent] ([xshift=0.90in,yshift=1.20in]current page.south west)
+         rectangle ([xshift=1.48in,yshift=1.225in]current page.south west);
+
+  \node[anchor=south west,inner sep=0,text=ink] at ([xshift=0.90in,yshift=0.86in]current page.south west)
+    {\fontsize{11.6}{13.4}\selectfont\sffamily\bfseries GERALD ENRIQUE NELSON MC KENZIE};
+
+  \node[anchor=south west,inner sep=0,text=inkdim,align=left] at ([xshift=0.90in,yshift=0.42in]current page.south west)
+    {\fontsize{8.2}{11.0}\selectfont\sffamily
+     \bookImprint\enspace\textperiodcentered\enspace \bookEdition\\
+     \bookLicense\enspace\textperiodcentered\enspace DOI \bookDOI};
+\end{tikzpicture}
+\null
+\end{document}
