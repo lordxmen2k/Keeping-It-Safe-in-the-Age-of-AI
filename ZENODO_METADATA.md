@@ -56,11 +56,31 @@ License 2.0.
 
 ## Keywords
 
-post-quantum cryptography; quantum computing; cryptanalysis; AI-assisted
-cryptanalysis; ML-KEM; ML-DSA; SLH-DSA; X25519; hybrid key exchange;
-RFC 10024; FIPS 203; FIPS 204; FIPS 205; NIST IR 8547; harvest now decrypt
-later; certificate transparency; crypto-agility; HQC; RSA factoring record;
-migration planning; exposure model; reference monitor
+### Ten generic search terms
+
+1. post-quantum cryptography
+2. quantum computing
+3. cryptanalysis
+4. network security
+5. cybersecurity
+6. public key infrastructure
+7. data privacy
+8. key management
+9. encryption
+10. artificial intelligence security
+
+### Ten specific to this book
+
+1. ML-KEM
+2. ML-DSA
+3. SLH-DSA
+4. lattice cryptography
+5. hybrid key exchange
+6. RFC 10024
+7. NIST IR 8547
+8. harvest now decrypt later
+9. RSA factoring record
+10. crypto-agility
 
 ## Related identifiers
 
