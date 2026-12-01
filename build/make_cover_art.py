@@ -26,10 +26,10 @@ HERE = pathlib.Path(__file__).resolve().parent
 FIG = HERE.parent / "figures"
 FIG.mkdir(parents=True, exist_ok=True)
 
-PAPER = "#F3EEE4"
-INK = "#16181A"
-INK2 = "#4A4E52"
-ACCENT = "#9C3B2E"
+PAPER = "#0C1016"
+INK = "#8FD6C0"
+INK2 = "#4C7D70"
+ACCENT = "#E0A458"
 
 W_IN, H_IN = 6.0, 9.0
 DPI = 300
@@ -62,9 +62,9 @@ def front():
     fig, ax = sheet()
 
     for i in range(1, 24):
-        rule(ax, i * 0.25, 0, i * 0.25, H_IN, 0.25, "#DCD5C7")
+        rule(ax, i * 0.25, 0, i * 0.25, H_IN, 0.25, "#1A222C")
     for j in range(1, 36):
-        rule(ax, 0, j * 0.25, W_IN, j * 0.25, 0.25, "#DCD5C7")
+        rule(ax, 0, j * 0.25, W_IN, j * 0.25, 0.25, "#1A222C")
 
     cx, cy, r = 4.20, 8.20, 1.10
     for k in range(5):
@@ -143,46 +143,30 @@ def front():
 def back():
     fig, ax = sheet()
     for i in range(1, 24):
-        rule(ax, i * 0.25, 0, i * 0.25, H_IN, 0.25, "#DCD5C7")
+        rule(ax, i * 0.25, 0, i * 0.25, H_IN, 0.25, "#1A222C")
     for j in range(1, 36):
-        rule(ax, 0, j * 0.25, W_IN, j * 0.25, 0.25, "#DCD5C7")
+        rule(ax, 0, j * 0.25, W_IN, j * 0.25, 0.25, "#1A222C")
 
-    # ---- the record ladder -------------------------------------------------
+    # ---- the record ladder, in the lower third ---------------------------
     x0, x1 = 1.15, 5.00
-    ybase, ytop = 0.95, 4.10
+    ybase, ytop = 0.80, 3.30
     rule(ax, x0, ybase, x0, ytop, 1.0, INK)
     rule(ax, x0, ybase, x1, ybase, 1.0, INK)
     marks = [(0.95, "RSA-768   2009"), (1.30, "RSA-250   2020"),
-             (1.60, "RSA-260   3 SEP 2026"), (1.82, "RSA-896   19 SEP 2026"),
-             (1.97, "RSA-270   12 NOV 2026"), (2.60, "RSA-309   UNFACTORED"),
-             (3.70, "RSA-617   UNFACTORED")]
+             (1.58, "RSA-260   3 SEP 2026"), (1.80, "RSA-896   19 SEP 2026"),
+             (1.95, "RSA-270   12 NOV 2026"), (2.55, "RSA-309   UNFACTORED"),
+             (3.10, "RSA-617   UNFACTORED")]
     for y, txt in marks:
         rule(ax, x0, y, x0 + 0.42, y, 0.8, INK)
         label(ax, x0 + 0.52, y, txt, size=5.0, c=INK)
-    for k in range(1, 12):
-        yy = ybase + k * 0.28
+    for k in range(1, 11):
+        yy = ybase + k * 0.26
         rule(ax, x0, yy, x0 + (0.18 if k % 2 else 0.28), yy, 0.4, INK2)
-    ax.plot([x0 + 0.05, x0 + 0.05], [0.95, 1.90], color=ACCENT, linewidth=1.4,
+    ax.plot([x0 + 0.05, x0 + 0.05], [0.80, 1.88], color=ACCENT, linewidth=1.4,
             zorder=4)
-    label(ax, x0 + 0.05, 2.05, "THE RECORD", size=5.0, c=ACCENT, ha="center")
-    label(ax, 3.0, 4.36, "THE COST OF AN ATTACK, NOT ITS MATHEMATICS",
+    label(ax, x0 + 0.05, 2.14, "THE RECORD", size=5.0, c=ACCENT, ha="center")
+    label(ax, 3.0, 3.48, "THE COST OF AN ATTACK, NOT ITS MATHEMATICS",
           size=5.6, c=INK, ha="center", weight="bold")
-
-    # ---- a small ink diagram of the handshake -----------------------------
-    dy = 5.35
-    for k, (x, name) in enumerate(((1.30, "CLIENT"), (4.20, "SERVER"))):
-        rule(ax, x, dy - 0.62, x, dy + 0.30, 0.9, INK)
-        ax.add_patch(Rectangle((x - 0.52, dy + 0.30), 1.04, 0.28,
-                               facecolor="none", edgecolor=INK, linewidth=0.9,
-                               zorder=4))
-        label(ax, x, dy + 0.44, name, size=5.2, c=INK, ha="center",
-              weight="bold")
-    for k, (y, a, b) in enumerate(((0.16, 1.30, 4.20), (-0.10, 4.20, 1.30),
-                                   (-0.36, 4.20, 1.30), (-0.62, 1.30, 4.20))):
-        ax.annotate("", xy=(b, dy + y), xytext=(a, dy + y),
-                    arrowprops=dict(arrowstyle="-|>", color=INK, lw=0.9,
-                                    mutation_scale=8), zorder=4)
-    label(ax, 3.0, 4.92, "RSCP/1", size=5.6, c=INK, ha="center", weight="bold")
 
     for x, sx in ((0.18, 1), (W_IN - 0.18, -1)):
         for y, sy in ((0.18, 1), (H_IN - 0.18, -1)):

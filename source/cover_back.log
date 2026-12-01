@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999994 (TeX Live 2022/Debian) (preloaded format=xelatex 2026.11.27)  1 DEC 2026 09:18
+This is XeTeX, Version 3.141592653-2.6-0.999994 (TeX Live 2022/Debian) (preloaded format=xelatex 2026.11.27)  1 DEC 2026 09:32
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -679,7 +679,7 @@ t=0.20;mapping=tex-text;"
 ] (./cover_back.aux) ) 
 Here is how much of TeX's memory you used:
  16279 strings out of 478760
- 373033 string characters out of 5849866
+ 373025 string characters out of 5849866
  1851991 words of memory out of 5000000
  36040 multiletter control sequences out of 15000+600000
  512495 words of font info for 58 fonts, out of 8000000 for 9000

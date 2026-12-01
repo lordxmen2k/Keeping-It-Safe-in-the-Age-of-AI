@@ -25,13 +25,13 @@
   UprightFont={DejaVu Sans Mono}, BoldFont={DejaVu Sans Mono Bold},
   Ligatures={TeX}]{DejaVu Sans Mono}
 
-\definecolor{ground}{HTML}{F3EEE4}
+\definecolor{ground}{HTML}{0C1016}
 
 % ---- Standing identity, shared with the book and the front cover --------
 \input{identity.tex}
-\definecolor{ink}{HTML}{16181A}
-\definecolor{inkdim}{HTML}{4A4E52}
-\definecolor{accent}{HTML}{9C3B2E}
+\definecolor{ink}{HTML}{E6EBEF}
+\definecolor{inkdim}{HTML}{8B9BA7}
+\definecolor{accent}{HTML}{E0A458}
 
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
@@ -47,10 +47,9 @@
     {\fontsize{7.4}{8.8}\selectfont\sffamily
      \addfontfeatures{LetterSpace=22}KEEPING IT SAFE IN THE AGE OF AI};
 
-  \node[anchor=south west,inner sep=0,text=ink,align=left] at ([xshift=0.90in,yshift=8.38in]current page.south west)
-    {\fontsize{16.6}{20}\selectfont\sffamily\bfseries
-     Five clocks run against your keys,\par
-     and the quantum one is the slowest.};
+  \node[anchor=south west,inner sep=0,text=ink,align=left,text width=4.32in] at ([xshift=0.90in,yshift=8.42in]current page.south west)
+    {\fontsize{16.0}{19.5}\selectfont\sffamily\bfseries
+     Five clocks run against your keys, and the quantum one is the slowest.};
 
   \fill[accent] ([xshift=0.90in,yshift=8.02in]current page.south west)
          rectangle ([xshift=2.88in,yshift=8.045in]current page.south west);
