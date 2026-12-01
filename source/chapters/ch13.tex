@@ -1,0 +1,211 @@
+% =====================================================================
+%  Chapter 13 — Crypto-agility
+% =====================================================================
+\chapter{Crypto-agility}
+\label{ch:agility}
+
+\section{What agility is}
+
+Crypto-agility is the ability to change an algorithm without changing
+everything around it. It sounds like a feature and it is closer to a
+property, in the way that modifiability is a property of a design rather
+than a feature of a product.
+
+The word entered the standards vocabulary through the European Union's
+work on post-quantum readiness, and it has been slightly spoiled ever
+since by the industry use of "crypto-agile" to mean "we support
+TLS~1.3", which is not agility at all but a version number.
+
+What follows is a more demanding definition, and the rest of the chapter
+is about where agility has to live and what it costs.
+
+\section{Three places agility has to live}
+
+An estate is not agile because one layer of it is. There are three layers,
+and an organisation can be completely stuck at any one of them.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{1.5in}X p{1.35in}@{}}
+\toprule
+\textbf{Layer} & \textbf{What agility means here} & \textbf{Stuck looks like} \\
+\midrule
+The protocol & The algorithm is negotiated rather than compiled in, and
+the negotiation is extended by the peers rather than by the protocol's
+authors & The protocol has a fixed algorithm list with no extension
+mechanism, or an extension mechanism that nobody implements \\
+\addlinespace
+The trust anchor & The certificate can carry more than one signature, and
+the policy says what counts & The certificate carries exactly one
+signature, so changing the algorithm means reissuing every certificate
+in the chain \\
+\addlinespace
+The application & The key store, the configuration and the code path
+can be pointed at a different algorithm without a release & The algorithm
+name is a compile-time constant in a library, and changing it means
+shipping a binary \\
+\bottomrule
+\end{tabularx}
+\caption{Where agility has to live, and what being stuck at each one
+looks like.}
+\label{tab:agility}
+\end{table}
+
+The third row is where most estates are, and it is the row nobody
+measures, because it is a property of a codebase rather than of a
+configuration. An application whose key-exchange algorithm is a constant
+in a protocol library does not have a migration; it has a rewrite, and a
+rewrite has a duration, and a duration lands in the $Y$ of the exposure
+model.
+
+\begin{seamnote}{The test}
+An organisation is agile in a given place if it can answer "what would we
+do on the morning we are told to change the algorithm?" with a plan that
+does not include "release a new version of everything".
+
+If the answer includes a release, the algorithm is compiled in, and the
+migration time is the release cycle times the estate size.
+\end{seamnote}
+
+\section{What agility costs}
+
+Agility is not free, and the bill has three lines.
+
+\textbf{Size.} An algorithm list in a handshake, a second signature in
+every certificate, a second algorithm in every trust store. The
+Certificate Transparency and signature-verification code paths have to
+handle two algorithms, and the second one has to be implemented correctly
+rather than merely accepted.
+
+\textbf{Code.} Every consumer of the algorithm has to handle the new one.
+This is the cost that is consistently underestimated, because it falls on
+every downstream system and on every library that wraps the primitive.
+
+\textbf{Process.} Somebody has to be able to decide, and somebody has to
+be able to act. An organisation with a change-advisory board and a
+quarterly release train has not bought agility; it has bought a schedule
+for changing algorithms, and a schedule is exactly what the 30 November
+results say not to rely on.
+
+\section{What the 30 November results do to agility}
+
+This is where the chapter earns its place, and the argument is
+straightforward.
+
+Suppose that the lattice advance of 30 November 2026 had been a break of
+ML-KEM at deployable parameters. What would an organisation have been
+able to do?
+
+\begin{itemize}
+\item In a hybrid deployment: replace the ML-KEM half with something
+else, and keep the traffic flowing. The hybrid was designed for this.
+\item In a composite certificate: present a second signature, and satisfy
+a policy that accepts either. The composite was designed for this.
+\item In an estate whose algorithm is compiled in: ship a new release of
+every dependent system, in the time remaining before the adversary
+arrives, which is measured in the same units as the exposure model in
+Chapter~\ref{ch:cost}.
+\end{itemize}
+
+The third case is the one the results make urgent. And the mitigation is
+not a better algorithm; it is an estate that can change algorithms without
+shipping binaries.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\textwidth]{../figures/fig_agility.pdf}
+\caption{The three layers and the time each takes to change. The protocol
+layer is measured in a configuration push, the trust layer in a renewal
+cycle, and the application layer in whatever it takes to ship a release
+to every dependent system. The exposure model prices the last one.}
+\label{fig:agility}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{1.9in}X@{}}
+\toprule
+\textbf{If the estate is} & \textbf{Then the time to change algorithm is} \\
+\midrule
+Negotiated in the protocol, with a second signature accepted by policy &
+A configuration push and a renewal cycle: weeks \\
+\addlinespace
+Negotiated in the protocol, with the algorithm compiled into the
+application & A release, to every dependent system, validated and
+deployed: months to years \\
+\addlinespace
+Not negotiated at all & A rewrite of the estate, which for a large
+estate is a project with its own project \\
+\bottomrule
+\end{tabularx}
+\caption{What agility buys, expressed as the time to change. These are
+the numbers that go into the migration duration $Y$, and $Y$ is in the
+exposure model.}
+\label{tab:agilitytime}
+\end{table}
+
+\section{How to buy it, in the order that works}
+
+\textbf{Inventory first, because agility is a property of the list and
+not of the technology.} You cannot change an algorithm in a system you
+have not found, and Chapter~\ref{ch:census} is a measurement of how many
+systems nobody has found.
+
+\textbf{Negotiate rather than compile, wherever the protocol allows it.}
+For key establishment this is free: the hybrid groups of RFC 10024 are
+negotiated, and a client that does not support one falls back to a
+classical group. For certificates it is not free, and it is the subject
+of Chapter~\ref{ch:siggap}.
+
+\textbf{Accept more than one signature, and write down the policy.} A
+certificate with two signatures and no rule about which one counts is
+worse than a certificate with one, because every implementation will
+guess differently. RFC 10073 defines the composite; the policy is the
+organisation's.
+
+\textbf{Keep the old algorithm, and keep the old verifier.} Agility is
+not the ability to forget. NIST's \emph{legacy use} category exists
+because a signature made in 2024 has to verify in 2054, and an estate
+that deleted its RSA verifier in 2027 has converted a migration into an
+outage.
+
+\textbf{Demand it of vendors, in writing, before the purchase.} The
+device with a ten-year service life is the one that will be asked to
+verify a signature in 2037. If its supplier cannot say which algorithm
+it will use, the question will be answered by whoever is still
+maintaining it in 2037.
+
+\begin{commonmyths}
+\item \textbf{``TLS 1.3 means we are agile.''} TLS 1.3 is a version
+number. Agility is the ability to add an algorithm to a negotiated list
+that your own code can then use, and many implementations today have a
+TLS~1.3 stack with a single hard-coded key exchange.
+\item \textbf{``A hybrid is agility.''} A hybrid is one specific
+instance of it, and it covers key establishment only. Certificates,
+signing keys, archives and device firmware each need their own version
+of the property.
+\item \textbf{``Agility is too expensive to be worth it.''} The bill is
+bytes and code. The alternative bill is the exposure window in
+Chapter~\ref{ch:cost}, and the two are not comparable units.
+\item \textbf{``Being able to change algorithm means we can wait.''} It
+means the change is cheap. It does not make the change unnecessary, and
+waiting still costs the fraction of the window computed in the model.
+\end{commonmyths}
+
+\begin{keytakeaways}
+\item Agility is a property, and it has to exist in the protocol, in the
+trust anchor and in the application. Being stuck in the third means the
+migration time is a release cycle.
+\item The cost is bytes in the handshake, code in every consumer, and
+process to decide and to act.
+\item The 30 November results are the argument for buying agility before
+you need it: a hybrid and a composite survive a scheme failure; a
+compiled-in algorithm does not.
+\item Keep the old algorithm and the old verifier. Deleting them converts
+a migration into an outage.
+\item Require agility of vendors in writing, because the device with the
+longest life is the one that will be asked to verify a signature in
+2037.
+\end{keytakeaways}

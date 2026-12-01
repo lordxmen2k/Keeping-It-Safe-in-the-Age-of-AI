@@ -4,7 +4,7 @@
 \chapter{The hybrid and the alternatives}
 \label{ch:hybrid}
 
-\section{What a hybrid is, exactly
+\section{What a hybrid is, exactly}
 
 A hybrid combines two key exchanges so that the session key depends on
 both. The construction is not exotic: the two shared secrets are
@@ -34,7 +34,7 @@ group, and gives the reason: SP 800-56C approves HKDF with two distinct
 shared secrets on the condition that the first is computed by a
 FIPS-approved key-establishment scheme.
 
-\section{What the hybrid buys, and what it does not
+\section{What the hybrid buys, and what it does not}
 
 The property is straightforward and worth stating precisely, because the
 popular version of it is wrong.
@@ -80,7 +80,7 @@ with something else survives it. That is the structural point of the
 review group's third recommendation, and it is the reason the field's
 answer to "what if ML-KEM falls" cannot be "ML-DSA-65 plus ML-KEM-768".
 
-\section{The composite, and the same argument in the signature direction
+\section{The composite, and the same argument in the signature direction}
 
 The composite signature is the same idea applied to signatures: one
 certificate carries more than one signature, and the policy says which
@@ -133,7 +133,7 @@ time.}
 \label{tab:combos}
 \end{table}
 
-\section{The cost, honestly
+\section{The cost, honestly}
 
 The hybrid is not free, and a book that recommends it without the cost
 is selling something.
@@ -159,7 +159,7 @@ and that a future quantum adversary cannot compute either, without
 breaking the lattice assumption that the whole post-quantum programme
 rests on.
 
-\section{The alternatives, honestly
+\section{The alternatives, honestly}
 
 Two other responses to the same problem are worth weighing, and both are
 recommended by the review group alongside the hybrid.

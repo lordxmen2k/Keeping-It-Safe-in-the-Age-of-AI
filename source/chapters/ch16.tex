@@ -1,0 +1,194 @@
+% =====================================================================
+%  Chapter 16 — Conclusion: what the deadline is
+% =====================================================================
+\chapter{What the deadline is}
+\label{ch:conclusion}
+
+\section{What the quarter established}
+
+Between 19 September and 30 November 2026, three things happened that
+change the shape of the question, and it is worth putting them side by
+side because none of them is the thing the coverage was about.
+
+On 19 September, an engineer at Anthropic factored a 896-bit RSA
+challenge number in ten days on spare graphics hardware, with a coding
+agent doing the porting and the orchestration. The mathematics did not
+change; the cost of running it did. The author's own conclusion was that
+RSA-2048 is unaffected and that RSA-1024 is now within reach of anyone
+with a datacentre.
+
+On 30 November, the same laboratory published four theoretical papers and
+a Lean 4 formalisation of their theorems, giving quantum algorithms in
+quasi-polynomial time for the module-lattice problems underneath ML-KEM
+and ML-DSA. The papers describe the result as \emph{galactic}: a genuine
+asymptotic advance that is not practical at the standardised parameter
+sets. Twenty-one cryptographers who had held the results for a fortnight
+published an assessment the same evening, and their first recommendation
+was to carry on migrating.
+
+And throughout, the census kept returning the same picture: key
+establishment is half-migrated, certificates have not started, and almost
+nobody has an inventory.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig_deadline2.pdf}
+\caption{The deadline map. The horizontal axis is the year; each band is
+a class of data, and the shaded region is the interval in which a
+confidentiality window is partly exposed if the migration has not
+finished. The quantum clock sets the right-hand edge. The deployment
+clock sets whether the left-hand edge can be moved at all.}
+\label{fig:deadline2}
+\end{figure}
+
+\section{What the deadline is}
+
+The deadline is not the quantum one, and it is worth being exact about
+what it is instead.
+
+It is the point at which the cost of changing the algorithm exceeds the
+cost of being wrong. That point is set by four things, and only one of
+them is a date on a calendar:
+
+\begin{enumerate}
+\item \textbf{What you know.} The inventory. Without it there is no
+plan, no prioritisation, no exposure estimate, and no evidence.
+\item \textbf{What you can change.} The agility. Whether the algorithm
+is negotiated or compiled in is the difference between a configuration
+push and a rewrite.
+\item \textbf{How long the data lives.} The confidentiality lifetime.
+It is what the exposure model is about, and it is the only input that
+sorts the estate into something actionable.
+\item \textbf{When the quantum computer arrives.} The one input nobody
+controls, and the one that has moved least.
+\end{enumerate}
+
+\begin{seamnote}{The finding, in one paragraph}
+The quantum clock is real and it is the slowest of the five. A cryptanalytic
+clock moved twice in one quarter, and what moved it was the cost of
+engineering an attack rather than the mathematics of one. A deployment
+clock shows that the migration has barely begun anywhere, including in
+the container images that the whole internet is built from. A standards
+clock gives dates that will not move. And a cost clock prices the
+difference between starting now and starting in 2030 at seventeen
+percentage points of a ten-year confidentiality window.
+
+An organisation that has planned only for the first of these has planned
+for the least urgent of them.
+\end{seamnote}
+
+\section{What to do in 2027}
+
+The order, again, because the order is the content of this book.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{0.45in}p{1.85in}X@{}}
+\toprule
+\textbf{When} & \textbf{What} & \textbf{Why this one, and not another} \\
+\midrule
+This quarter & Take the inventory, with the five fields, and get the
+confidentiality classes from the people who own the data & Everything
+else depends on it, and it is the only step whose output is a
+prerequisite for the others \\
+\addlinespace
+This quarter & Put the hybrid in front of the public edge, where the
+data at rest is already AES-256 and the exposure is the wrapper &
+Largest risk reduction per unit of work, and it needs no permission from
+anybody \\
+\addlinespace
+This half & Issue composite certificates from the private PKI, and
+decide the root's algorithm on the basis of its lifetime rather than its
+convenience & The private domain is the one place where the certificate
+gap does not apply \\
+\addlinespace
+This half & Sort the estate by confidentiality lifetime, and write down
+which exposures you are accepting & The model in Chapter~\ref{ch:cost}
+cannot rank anything without it, and it is a governance act with a
+deadline of its own \\
+\addlinespace
+This year & Require agility of every supplier with a service life
+beyond 2032, in writing, before the purchase & The device with the
+longest life is the one that will be asked to verify a signature in
+2037, and it is ordered longest before the migration begins \\
+\addlinespace
+This year & Ask, in writing, what happens to your long-lived data if the
+lattice assumption fails, and get an answer & Chapter~\ref{ch:nextfamily}
+is about a decade long. The instruments that exist are re-encryption, a
+retained verifier, or a decision in writing \\
+\bottomrule
+\end{tabularx}
+\caption{Six things, in order. The first two are free and can start this
+quarter; the last is the one with the longest lead time and the one that
+is easiest to postpone and hardest to recover.}
+\label{tab:plan2027}
+\end{table}
+
+\section{What to stop doing}
+
+Three habits are worth breaking, and all three are defensible from the
+sources in this book.
+
+\textbf{Stop planning against the quantum date.} The estimate has moved
+twice by an order of magnitude in five years, and both times the movement
+was in the accounting. It will move again. A plan with a quantum
+milestone is a plan with a milestone that is not the binding one.
+
+\textbf{Stop treating the certificate problem as somebody else's.} The
+web's certificate problem is a standards negotiation between browser
+vendors and certificate authorities, and it will be solved without you.
+Your internal estate's is not, and it is larger.
+
+\textbf{Stop reading the public web's numbers as your own.} The censuses
+measure what presents itself. Your estate is the part that does not.
+
+\section{And one last thing}
+
+It is worth saying what this book is not, because the subject is one
+where overclaiming is easy and where the overclaim has been made
+repeatedly in the last quarter.
+
+Nothing in the last three months broke any deployed cryptography. The
+factorisation did not touch the algorithm; the lattice results are
+explicitly not practical at the standardised parameters; and the
+twenty-one cryptographers who read the results in draft said, in their
+first recommendation, that the transition should continue and that
+delaying it would be worse.
+
+What changed is not the state of the cryptography. What changed is the
+cost of finding out what the state of it is, and that cost is the thing
+that sets deadlines.
+
+\begin{commonmyths}
+\item \textbf{``Nothing happened, so there is no deadline.''} Something
+happened: the engineering cost of a 896-bit factorisation fell by an
+order of magnitude in a decade, and the cost of discovering a lattice
+result fell further. Deadlines are set by costs.
+\item \textbf{``Everything happened, so there is no time left.''} Nothing
+that matters to a deployed system was broken. The 30 November results are
+about a family over a twenty-year horizon, and the review group's advice
+is to migrate faster, not to panic.
+\item \textbf{``The quantum computer is the deadline.''} It is one input
+to a five-variable model, and it is the one nobody controls and the one
+that has moved least.
+\item \textbf{``Once the inventory is done, the plan writes itself.''}
+The inventory gives you the fourth and fifth fields. The third --- how long
+the data has to stay secret --- belongs to somebody else, and that
+conversation is the plan.
+\end{commonmyths}
+
+\begin{keytakeaways}
+\item Three events in one quarter: a factoring record set by AI-assisted
+engineering, a lattice advance that is galactic rather than practical, and
+a census that keeps returning the same unfinished migration.
+\item The deadline is the point at which the cost of acting exceeds the
+cost of being wrong, and it is set by knowledge, agility and data
+lifetime far more than by a date.
+\item Six things, in order, and the first two can start this quarter.
+\item Stop planning against the quantum date, stop treating the
+certificate problem as somebody else's, and stop reading the public
+web's numbers as your own.
+\item Nothing that matters to a deployed system was broken in 2026. What
+changed is the cost of finding out, and that is what sets deadlines.
+\end{keytakeaways}

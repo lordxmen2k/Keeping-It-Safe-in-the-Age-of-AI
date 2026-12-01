@@ -1,0 +1,225 @@
+% =====================================================================
+%  Chapter 14 — The next family
+% =====================================================================
+\chapter{The next family}
+\label{ch:nextfamily}
+
+\section{The recommendation with the longest lead time}
+
+The Cryptography Incident Review Group's fourth recommendation is the one
+an organisation cannot act on, and it is the one that should worry it most:
+
+\begin{quote}
+``To provide a wider choice of alternatives, we strongly recommend that
+NIST and other bodies prioritize standardizing additional public-key
+cryptosystems based on diverse designs, even at some cost in
+efficiency.''
+\end{quote}
+
+The reasoning is in the preceding recommendation. If structured lattices
+may have weaknesses found in the future --- and the laboratory's own
+statement says so --- then a portfolio in which the live key establishment
+is a lattice and the live signature is a lattice is thin. The portfolio
+needs a second family that fails differently.
+
+\section{The portfolio as it stands}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{1.25in}p{1.15in}X p{1.1in}@{}}
+\toprule
+\textbf{Scheme} & \textbf{Family} & \textbf{What it is for} & \textbf{Status} \\
+\midrule
+ML-KEM & Lattice & Key establishment. The default & FIPS 203, 13 August
+2024 \\
+\addlinespace
+HQC & Code & Key establishment. The backup, on different mathematics &
+Selected 11 March 2025; draft expected 2026, final 2027 \\
+\addlinespace
+ML-DSA & Lattice & Signatures. The default & FIPS 204, 13 August 2024 \\
+\addlinespace
+SLH-DSA & Hash & Signatures. The conservative choice, on different
+mathematics & FIPS 205, 13 August 2024 \\
+\addlinespace
+FN-DSA (Falcon) & Lattice & Signatures. Compact, for constrained
+networks & Selected 2022; FIPS 206 in preparation, not yet published \\
+\bottomrule
+\end{tabularx}
+\caption{The approved and selected post-quantum portfolio at the end of
+2026. Four schemes are standardised or selected, and two of the four
+families are lattices.}
+\label{tab:portfolio}
+\end{table}
+
+NIST's own transition report states the position more bluntly than any
+commentary: "At this time, ML-KEM is the only approved post-quantum
+key-establishment scheme based on public-key cryptography", it
+recommends ML-KEM-768 as the default parameter set, and it records that
+"HQC was selected for standardization. After publication, HQC will also be
+an approved post-quantum key-establishment scheme. \emph{NIST has no
+current plans to select any additional KEMs for standardization},
+although that could change in the future."
+
+That last sentence is the one to sit with. On the key-establishment side,
+the diversity the review group asks for is one standard away, and that
+standard is the only new one NIST intends to select. On the signature side
+the diversity already exists --- SLH-DSA is hash-based and shares nothing
+with ML-DSA --- and a further round is running: nine candidates advanced in
+May 2026, competing for a place as additional options rather than as
+replacements.
+
+\section{What 2022 taught the field}
+
+Two families died in a single year, classically, without a quantum
+computer.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{1.15in}p{1.15in}X@{}}
+\toprule
+\textbf{Scheme} & \textbf{Family} & \textbf{What happened} \\
+\midrule
+SIKE & Isogeny & Wouter Castryck and Thomas Decru published a classical
+key-recovery attack in July 2022 that breaks the lowest parameter set in
+about an hour on a single processor core. It had reached the fourth round
+of the NIST process weeks earlier. It was withdrawn immediately, and no
+isogeny-based key-establishment scheme is currently viable \\
+\addlinespace
+Rainbow & Multivariate & Ward Beullens published a practical attack in
+2022 that recovered the secret key of Rainbow Ia in a weekend on a single
+laptop. It had been a third-round finalist \\
+\bottomrule
+\end{tabularx}
+\caption{The two post-quantum families that died classically in 2022. Both
+had tiny keys, which was their advertised advantage.}
+\label{tab:dead}
+\end{table}
+
+The pattern is worth extracting, because it is the reason the review
+group's wording is so specific.
+
+Both schemes were admired for their \emph{size}. Isogenies and multivariate
+systems promised keys far smaller than lattices, and the standardisation
+process rewarded them for it. Both then died to mathematics that a
+specialist found in an afternoon --- the first in about an hour of
+computation, the second in a weekend.
+
+The lesson is not that small keys are bad. It is that a portfolio of two is
+not a portfolio if both members share an assumption, and that a scheme
+selected on the strength of a novelty nobody has attacked for twenty years
+is a novelty somebody will attack.
+
+Which is why the review group asked for hybrids over \emph{different
+mathematical foundations} rather than for hybrids as such. A hybrid of
+ML-KEM and X25519 has two foundations that a quantum computer breaks
+together, as Chapter~\ref{ch:hybrid} set out. A hybrid of ML-KEM and HQC
+does not.
+
+\section{What diversity costs, and what it buys}
+
+The review group accepted the cost in the same sentence: "even at some
+cost in efficiency".
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{1.5in}r r X@{}}
+\toprule
+\textbf{Scheme} & \textbf{Public key} & \textbf{Shared secret} & \textbf{What the size costs} \\
+\midrule
+ML-KEM-768 & 1,184 B & 32 B & The default. Reasonable everywhere \\
+\addlinespace
+HQC-128 & about 1.5 kB & 32 B & A modest premium over ML-KEM \\
+\addlinespace
+BIKE & smaller transmitted data than HQC & & Lost to HQC on performance
+despite the smaller ciphertext \\
+\addlinespace
+Classic McEliece & 348,864 B & & The other code-based candidate.
+Public keys in the hundreds of kilobytes \\
+\bottomrule
+\end{tabularx}
+\caption{The cost of the diversity the review group asks for. NIST ran a
+fourth round of the key-establishment competition specifically to find a
+non-lattice option, and three code-based candidates went forward.}
+\label{tab:diversitycost}
+\end{table}
+
+The fourth round of the NIST competition is itself an answer to the 30
+November result, and it was run before it. NIST's stated reasoning for
+running a fourth round was to find a key-establishment mechanism built on
+different mathematics from ML-KEM, and the three candidates that came out
+of it were code-based.
+
+\section{What an operator can actually do}
+
+The honest answer to "what do I do about the next family" is: very little,
+directly, and something important indirectly.
+
+\textbf{Directly: nothing about the standardisation.} A new public-key
+standard is a decade-long project run by standards bodies, and no
+organisation's procurement can accelerate it. A new signature candidate
+took from submission to publication in the best case a decade; the
+signature on-ramp advanced nine candidates in May 2026 and will take
+years.
+
+\textbf{Directly: use what already exists.} For long-lived signatures,
+SLH-DSA is the only approved option that does not rest on a lattice
+conjecture, and it is approved today. For key establishment, ML-KEM-768
+is the default and HQC is coming.
+
+\textbf{Indirectly, and this is the part that matters: insist that the
+option remains open.} Ask suppliers, in writing, which algorithms their
+products will support in 2035 and how a change would be delivered. Ask
+your certificate authority what its reissue path looks like if the
+signature algorithm changes. Ask your own engineers, by trying it: change
+the algorithm on one non-critical service and see what happens.
+
+\begin{seamnote}{The asymmetry in the recommendation}
+Review recommendation 4 is addressed to NIST and to the standards bodies,
+and it will be acted on in years. Recommendation 3 --- hybrids over
+different foundations --- is addressed to deployers, and it can be acted on
+in a quarter for the key establishment and in a year for the certificates.
+
+The gap between those two timeframes is the field's real exposure. A
+portfolio that is one standard away from diversity is a portfolio whose
+diversity arrives in 2027, in a deployment whose own plans run to 2030.
+Organisations that need the second family to exist before they can rely
+on it have to plan for it as a dependency, not as a future.
+\end{seamnote}
+
+\begin{commonmyths}
+\item \textbf{``We are covered, because the portfolio has four
+schemes.''} Two of the four are lattices. A lattice advance takes the
+ML-KEM half and the ML-DSA half together, and the review group's advice
+about hybrids over different foundations is precisely advice against
+that.
+\item \textbf{``SIKE and Rainbow show that lattice schemes are safer
+because they survived.''} Lattices survived those attacks; they were not
+the target. The lesson is about the age of a scheme, not about its
+family.
+\item \textbf{``We should wait for HQC before doing anything with key
+establishment.''} HQC is a backup, and NIST's own guidance is that
+ML-KEM-768 is the default. Waiting for the backup to catch up with the
+primary is not a strategy.
+\item \textbf{``The second family is the standards bodies' problem.''} It
+is, and it has a decade. The operator's problem is what to do for ten
+years, and the answer is the hybrid over different foundations, where one
+exists, and the hash-based signature where it does not.
+\end{commonmyths}
+
+\begin{keytakeaways}
+\item The portfolio has one approved key-establishment scheme and one
+selected backup; NIST has no current plans for more KEMs.
+\item Two families died classically in 2022, both admired for their key
+sizes, both broken by specialists in a weekend or an hour.
+\item The review group's request for diversity over different
+mathematical foundations is a request for a second family, not for
+another lattice.
+\item HQC is the answer for key establishment and it is nearly here;
+FN-DSA and the 2026 signature on-ramp are the answers for signatures and
+they are not.
+\item The operator's part is to keep the option open --- with suppliers, in
+writing, and by trying it once on a service nobody depends on.
+\end{keytakeaways}

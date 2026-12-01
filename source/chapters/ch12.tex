@@ -1,0 +1,268 @@
+% =====================================================================
+%  Chapter 12 — The plan
+% =====================================================================
+\chapter{The plan}
+\label{ch:plan}
+
+\section{Why the order matters more than the content}
+
+Everything in the preceding eleven chapters reduces to one uncomfortable
+conclusion: for most estates, the binding constraint on the post-quantum
+migration is not the cryptography and not the quantum computer. It is that
+nobody knows what is installed.
+
+The measurement in Chapter~\ref{ch:census} says it. In container images
+alone, 4,211,380 public-key assets, all of them quantum-vulnerable, none
+of them post-quantum --- and 43 per cent of the certificates outside
+trust-store paths signed with SHA-1 or MD5. In the enterprise survey,
+62 per cent of organisations hold a complete inventory of their
+\emph{public} certificates and 38 per cent have assessed their quantum
+exposure, which covers the private keys, the SSH hosts, the VPNs, the
+archives and everything inside a vendor's product.
+
+An organisation that does not know what it has cannot plan its migration,
+cannot sort its data by confidentiality lifetime, cannot estimate its
+exposure, and cannot prove to anybody that it has done what it said. The
+inventory is not the first step because it is the easiest. It is the
+first step because everything after it depends on it.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig_plan.pdf}
+\caption{The order of operations. Each step is cheap relative to the one
+after it, and each produces the evidence the next step needs. The
+sequence is arranged so that the two steps with the longest lead times
+--- the second family and the agility --- are started while the
+measurement steps are still running.}
+\label{fig:plan}
+\end{figure}
+
+\section{Step one: the inventory}
+
+The inventory is a list of every place a public-key algorithm is used,
+and for each one, six fields that the plan needs and nobody usually
+writes down.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{1.6in}X@{}}
+\toprule
+\textbf{Field} & \textbf{Why it is in the list} \\
+\midrule
+Algorithm and parameter set & The exposure is a function of the size of
+the key, not of the algorithm family alone. A 1024-bit RSA key and a
+2048-bit one are different problems \\
+\addlinespace
+Location & Where it lives: edge, internal, stored, in a vendor's
+product, in a partner's system \\
+\addlinespace
+Cryptographic function & Key establishment, signature, or both. The
+migration cost and the schedule differ by an order of magnitude \\
+\addlinespace
+Confidentiality class & How long the data it protects has to stay
+secret. This is the field that sorts the estate, and it is the field
+organisations do not have \\
+\addlinespace
+Owner & A name. An asset with no owner is an asset that will not be
+migrated \\
+\addlinespace
+Dependencies & What breaks if this changes: a client, a partner, a
+protocol, a device with a ten-year life \\
+\bottomrule
+\end{tabularx}
+\caption{The inventory's six fields. The first two are easy, the third is
+work, the fourth is the argument, and the last two are the difference
+between a list and a plan.}
+\label{tab:inventory}
+\end{table}
+
+The census chapter's measurements are a standing argument for doing this
+before anything else: 37,077 private keys and SSH host keys outside
+trust-store paths in a sample of container images, 36 of which recur
+across distinct images in operational paths. Nobody chose to put the same
+key in the same path twice. It happened because nobody had a list.
+
+\begin{seamnote}{The part of the inventory that will be resisted}
+Every organisation already has some of this, and the reason it is not
+complete is that the fifth field --- the confidentiality class --- is not
+a property of the system. It is a property of the data, and it belongs
+to somebody else: the records manager, the data-protection officer, the
+partner who set the retention period.
+
+The inventory therefore cannot be completed by the security team alone,
+and a plan that assigns it to them will produce a list of algorithms with
+no lifetimes attached, which is exactly the list that cannot be sorted.
+\end{seamnote}
+
+\section{Step two: sort by lifetime, not by system}
+
+This is where the cost model earns its place. The exposed fraction is a
+function of the confidentiality window, so the estate has to be sorted by
+the length of that window before anything is migrated.
+
+The arithmetic from Chapter~\ref{ch:cost} says the sorting cannot save
+everything: confidentiality-safety is often infeasible for long-lived
+data, and the exposure at $X = 20$ is 59 per cent even with a 2026 start.
+Which means the organisation has to decide, explicitly, which data it is
+accepting exposure on --- and that decision is a governance decision, not
+an engineering one.
+
+Three rough bands, and they are bands because the model's sensitivity
+table is the evidence:
+
+\begin{itemize}
+\item \textbf{Short-lived data, $X$ of a few years.} Its exposure is
+small under every scenario, because the window is short and the data has
+usually been re-encrypted since. This is the easy part, and it is also
+the part that teaches the organisation how to do the hard part.
+\item \textbf{Medium-lived data, $X$ of about ten years.} This is the bulk
+of most estates and the band where the model's numbers are most
+sensitive to the start date. It is where the hybrid deployment belongs.
+\item \textbf{Long-lived data, $X$ of twenty years or more.} Archives,
+medical records, audit trails, anything with a retention requirement.
+Confidentiality-safety is infeasible here, and the only instruments that
+work are re-encrypting with a scheme that does not depend on the
+conjecture, keeping the old verifier alive, and deciding in advance which
+of the two exposure the organisation is accepting.
+\end{itemize}
+
+\section{Step three: move the perimeter, not the estate}
+
+The migration that produces the most risk reduction per unit of work is
+the one that changes the fewest systems.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{1.5in}X X@{}}
+\toprule
+\textbf{Target} & \textbf{Why it is first} & \textbf{What it does not fix} \\
+\midrule
+VPN concentrators, API gateways, ingress points & The data at rest behind
+them is usually already AES-256, and therefore already quantum-safe.
+The exposure is the wrapper, and the wrapper is one configuration change
+& The data inside the boundary, and the identity of the endpoints \\
+\addlinespace
+Service-to-service mutual TLS & The traffic is short-lived, the
+certificate is the long-lived part, and a composite certificate solves
+both at once & Anything that archives the traffic \\
+\addlinespace
+Internal PKI & Under the organisation's control, with no public trust
+store to negotiate with, and the certificate can carry a composite
+signature immediately & The public web, and the partner integrations \\
+\bottomrule
+\end{tabularx}
+\caption{Why the perimeter goes first: the wrapper is exposed, the
+payload usually is not, and the perimeter is the part with the fewest
+dependencies.}
+\label{tab:perimeter}
+\end{table}
+
+This is the advice the NIST transition instruction points at when it
+separates the 2030 key-establishment date from the 2031 signature date,
+and it is the advice that survives the 30 November results, because it
+depends on no particular algorithm being right.
+
+\section{Step four: move the private PKI}
+
+The private PKI is the part of the estate where the certificate gap of
+Chapter~\ref{ch:siggap} does not apply, and it is usually the largest
+block of keys by count.
+
+RFC 10073 exists as of November 2026, so a composite certificate is now
+a specification rather than a proposal. An organisation with a private
+certificate authority can issue ML-DSA-65 with Ed25519 composites to its
+own services without asking anyone's permission, and can start doing it
+this quarter.
+
+Two things to get right, and both are in the inventory:
+
+\begin{itemize}
+\item The root. If the private root is signed with a composite, it will
+be verifiable by classical-only software for the transition period and
+by post-quantum software thereafter. If the root's lifetime is longer
+than the transition period --- and in a private domain it often is ---
+then the root wants a hash-based signature, and that is a different
+conversation with the same deadline.
+\item The issuance pipeline. Issuing a composite certificate is not the
+same operation as issuing a classical one, and a manual process will not
+survive the renewal cadence the new sizes imply.
+\end{itemize}
+
+\section{Step five: treat the long tail separately}
+
+Long-lived data cannot be saved by a plan. It can only be decided about.
+
+Three instruments, and they are mutually compatible:
+
+\textbf{Re-encrypt with a scheme that does not depend on the
+conjecture.} For bulk data at rest, this means a data key wrapped under a
+hash-based or under a scheme from a second mathematical family. It is
+expensive, it is a project, and it is the only thing that changes the
+answer for $X = 20$.
+
+\textbf{Keep the old verifier.} A signature made in 2024 with an RSA key
+has to stay verifiable in 2054. That means keeping the key, the
+algorithm and the trust path, and it is the reason IR 8547 has a
+\emph{legacy use} category with no exit. A plan that treats legacy
+verification as a decommissioning task is a plan that will fail.
+
+\textbf{Decide, in writing, what you are accepting.} For data you cannot
+re-encrypt and whose verifier you cannot keep, somebody has to write down
+that the exposure has been accepted, by whom, and on what basis. This is
+the decision the model in Chapter~\ref{ch:cost} is for, and it is the
+only one of the six steps that needs a signature rather than a project
+plan.
+
+\section{Step six: require agility, and publish the anchor}
+
+Agility is Chapter~\ref{ch:agility}, and the anchor is
+Chapter~\ref{ch:audit} of the sibling literature, which is not this
+book's subject; the short version is that an anchor you keep in the same
+place as the thing it anchors is not an anchor.
+
+The vendor requirement is worth stating here rather than later, because
+it is the step with the longest lead time and the one an organisation
+delegates. A device with a ten-year service life bought in 2027 will be
+asked to verify a signature in 2037, and if it cannot be told which
+algorithm to use, no amount of work on the rest of the estate will
+matter. Require the ability to change algorithm, in writing, before the
+purchase.
+
+\begin{commonmyths}
+\item \textbf{``We will start with the most important systems.''} The
+most important systems are usually the most interconnected, and the
+measurement work on them is the largest. Start with the perimeter, where
+the data is already safe and the dependency count is lowest.
+\item \textbf{``The inventory is step one, so let us get a scanner.''} A
+scanner gives you assets. It does not give you confidentiality classes,
+owners or dependencies, and those three fields are the ones the plan
+turns on.
+\item \textbf{``We will migrate everything at once when the standard is
+ready.''} The standard is ready for key establishment and has been
+since August 2026. The certificate standards are ready as of November
+2026. Waiting for the rest of the ecosystem is a choice, and
+Chapter~\ref{ch:cost} prices it.
+\item \textbf{``Long-lived data can wait for the quantum computer.''} The
+quantum computer is not what is waiting for it. A datacentre with 2,048
+GPUs is what is waiting for it, and the factorisation in
+Chapter~\ref{ch:rsa896} is the cost curve that makes that worth taking
+seriously now.
+\end{commonmyths}
+
+\begin{keytakeaways}
+\item The inventory comes first because every later step depends on it,
+and because two thirds of it is a question for the people who own the
+data rather than for the security team.
+\item Sort by confidentiality lifetime, because the exposure model is a
+function of it, and because the sensitivity table shows that long-lived
+data cannot be saved by a faster migration.
+\item Move the perimeter first: the wrapper is exposed, the payload
+usually is not, and the dependency count is lowest.
+\item The private PKI is where the certificate gap does not apply and the
+migration can start this quarter.
+\item Long-lived data gets three instruments --- re-encrypt, keep the
+verifier, or decide in writing --- and the third is a governance act, not
+an engineering one.
+\end{keytakeaways}
