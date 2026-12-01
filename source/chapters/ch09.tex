@@ -1,0 +1,244 @@
+% =====================================================================
+%  Chapter 9 — The signature gap
+% =====================================================================
+\chapter{The signature gap}
+\label{ch:siggap}
+
+\section{Why the two halves of TLS are not in the same place}
+
+The measurement in Chapter~\ref{ch:census} contains a single sentence
+that a migration plan cannot ignore: 49.3 per cent of 32,011 domains
+negotiate a hybrid post-quantum key exchange, and 0 per cent serve a
+post-quantum certificate.
+
+The two numbers are about the same handshake. One of them has moved and
+the other has not, and the reason is not that certificates are harder. It
+is that a certificate is not a signature.
+
+\section{What a certificate is
+
+A certificate is a signature over an identity statement, with four other
+things attached to it, and the other four are why it has not moved.
+
+\textbf{It is a statement about a name.} The certificate says that this
+public key belongs to this host. A post-quantum signature changes the
+arithmetic of the proof, not the semantics of the statement, and every
+client that validates a certificate has to accept the new algorithm
+identifier.
+
+\textbf{It is a claim about a chain.} The certificate is signed by an
+issuer, which is signed by another issuer, and the root is compiled into
+a trust store that is distributed by a browser or an operating system.
+A post-quantum signature at the leaf level is useless unless the whole
+chain --- or at least the root --- is post-quantum, and the root is the
+part with a ten-year life and a cross-vendor compatibility requirement.
+
+\textbf{It has a validity period and a revocation path.} A certificate
+that cannot be revoked is a certificate that has to be short-lived, and
+short-lived certificates are an operational commitment: renewal has to be
+automated, and every automated renewal is a continuously-available
+signing key.
+
+\textbf{It is verified by every client, every time.} A server presents
+its certificate on every connection. A larger signature is a larger
+handshake, multiplied by every connection the server handles.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig_siggap.pdf}
+\caption{The two halves of the handshake and their position. The key
+exchange is negotiated per connection by the client and the server, and
+nothing outside the connection depends on the choice. The certificate is
+bound by the trust store, the compatibility requirements of every client
+that has ever connected, and a validity period that a change of algorithm
+cannot shorten.}
+\label{fig:siggap}
+\end{figure}
+
+\section{How far behind the certificate is
+
+The gap is not a failure of engineering. It is a sequence of dates, and
+reading them in order explains the measurement.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{1.5in}X@{}}
+\toprule
+\textbf{When} & \textbf{What happened} \\
+\midrule
+13 August 2024 & FIPS 204 finalises ML-DSA. There is no way to put it in
+an X.509 certificate, because there are no algorithm identifiers for it \\
+\addlinespace
+August 2026 & RFC 10024 standardises hybrid key agreement for TLS~1.3.
+Key exchange can be deployed now, and is \\
+\addlinespace
+October 2025 & RFC 9881 defines the ML-DSA algorithm identifiers for
+Internet X.509. The certificate problem becomes solvable \\
+\addlinespace
+November 2026 & RFC 10073 defines composite ML-DSA for Internet X.509,
+so that a certificate can carry both a lattice and a classical signature
+under a policy that requires both \\
+\addlinespace
+21 May 2026 & The Certification Authorities' Forum minutes record Chrome
+150 shipping ML-DSA private trust anchors, and an ML-DSA X.509 pilot at
+Microsoft \\
+\addlinespace
+22 October 2026 & The Certification Authorities' Forum moves the
+"Allow ML-DSA" ballot out of its tracking list --- that is, the work is
+no longer a question mark for the working group \\
+\bottomrule
+\end{tabularx}
+\caption{Why the certificate lags the key exchange. A lattice signature
+could not go into a certificate for fourteen months after the standard
+existed, because the identifiers to put it there did not.}
+\label{tab:certlag}
+\end{table}
+
+The fourteen-month gap between the standard and the identifiers is the
+whole explanation, and it is not an indictment of anybody. It is what
+happens when a cryptographic algorithm has to be made to fit inside a
+format designed for a different one, with compatibility constraints
+that nobody in the world can waive.
+
+\begin{seamnote}{Why the identifiers take so long}
+A certificate is a fixed structure with a signature algorithm identifier
+in it, and that identifier is an object identifier that the IANA registry
+must carry. Adding one is easy. Adding one that every existing
+validator will accept, on every existing chain, with a policy that
+defines what "accepted" means when there are two signatures and either
+could be the one that counts --- that is a specification problem, and
+specification problems with compatibility constraints take about a year.
+
+The composite is the part that took the longest, and it is the part that
+matters, because a certificate with two signatures and no rule about
+which one to check is a certificate every client implements differently.
+\end{seamnote}
+
+\section{The size of the problem, in bytes}
+
+A composite certificate is larger, and the size lands on the critical
+path.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{2.1in}r r r@{}}
+\toprule
+\textbf{Component} & \textbf{Bytes} & \textbf{Compared} & \textbf{Where it lands} \\
+\midrule
+ML-DSA-65 public key & 1,952 & vs 64 for Ed25519 & In every certificate and
+every handshake \\
+\addlinespace
+ML-DSA-65 signature & 3,309 & vs 64 for Ed25519 & In every certificate and
+every handshake \\
+\addlinespace
+Ed25519 public key & 32 & & \\
+\addlinespace
+Ed25519 signature & 64 & & \\
+\addlinespace
+SLH-DSA-SHA2-128s signature & 7,856 & & Only where the lifetime
+outlives the migration \\
+\addlinespace
+ML-KEM-768 ciphertext & 1,088 & & Once per handshake \\
+\bottomrule
+\end{tabularx}
+\caption{The size consequences, from FIPS 203 and 204. A composite
+certificate with a two-signature chain is measured in kilobytes rather
+than hundreds of bytes, and it is presented on every connection.}
+\label{tab:sizes}
+\end{table}
+
+This is why the Certification Authorities' Forum's decision to shorten
+public TLS certificate validity periods cuts both ways. Short lifetimes
+make a large certificate less costly to rotate --- a 3,309-byte signature
+is fine if you re-issue every few weeks --- and they make it harder to
+run, because renewal has to be automated and the signing key has to be
+continuously available.
+
+The Certigo survey is the evidence for the second half: 61 per cent of
+those surveyed were very or extremely concerned about short certificate
+lifespans, which is a reasonable response to being handed a 47-day
+renewal obligation.
+
+\section{Where the gap is actually closable
+
+There is one part of the estate where the certificate problem is much
+easier than it is on the public web, and it is the part that matters
+most to the organisations this book is for.
+
+\textbf{A private PKI has no compatibility constraint.} There is no
+browser trust store to update, no public root programme, no requirement
+that a certificate conform to a public baseline. An organisation that
+issues its own certificates to its own services can put a composite
+signature on them in 2027 and there is nobody to ask for permission.
+
+This is the asymmetry that should shape a plan. The public web's
+certificate problem is a multi-year, multi-party standards negotiation
+that an organisation does not control. A private trust domain's
+certificate problem is an afternoon with RFC 10073 and a key store.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{1.5in}X X@{}}
+\toprule
+\textbf{Part of the estate} & \textbf{What the certificate gap means there} &
+\textbf{What to do} \\
+\midrule
+Public web, customer-facing & Controlled by the CA/Browser Forum process.
+A 2027 plan is a plan to be ready when the browser is & Plan the
+composite; do not expect to be first \\
+\addlinespace
+Partner integrations, supplier links & Each partner is a separate
+negotiation, and the certificate is usually the blocker & Ask, with the
+composite in hand, early \\
+\addlinespace
+Internal services, service mesh, private CA & Entirely under your control,
+and the certificate can carry a composite signature immediately & Move
+this first; it is the cheapest migration in the estate \\
+\addlinespace
+Code signing, firmware, containers & Different problem, different
+standard, and the same 30 November news applies & Inventory separately;
+the "certificate" gap does not describe it \\
+\bottomrule
+\end{tabularx}
+\caption{The certificate gap, disaggregated. The row in the middle is the
+one an organisation can act on by itself, and it is usually the largest
+by key count.}
+\label{tab:certgap}
+\end{table}
+
+\begin{commonmyths}
+\item \textbf{``Certificates are harder than key exchange, so they are
+further behind.''} They are behind for a specific reason: there was no
+way to put a lattice signature in an X.509 certificate until October 2025.
+The gap is a specification gap, and specification gaps close.
+\item \textbf{``The public web will never have post-quantum
+certificates.''} Chrome 150 shipped ML-DSA private trust anchors in
+2026 and the Certification Authorities' Forum has moved the ML-DSA
+question out of its tracking list. The question is when, not whether.
+\item \textbf{``Short certificate lifetimes solve the size problem.''}
+They help, and they create a renewal obligation that many organisations
+cannot meet with the key custody they currently have.
+\item \textbf{``A private CA can ignore the certificate problem.''} It
+cannot ignore it; it can solve it early. The gap there is the
+organisation's own inertia, not somebody else's standards process.
+\end{commonmyths}
+
+\begin{keytakeaways}
+\item A certificate is a signature plus four other things --- a name, a
+chain to a trust anchor, a validity period with a revocation path, and a
+client-side verification requirement --- and the other four are what
+have held it back.
+\item A lattice signature could not go into an X.509 certificate until
+RFC 9881 in October 2025, and the composite form needed RFC 10073 in
+November 2026.
+\item The composite is measured in kilobytes and is presented on every
+connection, so short lifetimes help and renewal automation is required.
+\item The public web is a multi-party standards negotiation. The private
+trust domain is not, and that is where the earliest migration is
+available.
+\item The measure to take now is not "when will browsers do it" but "what
+in my estate can I do this quarter, without asking anyone".
+\end{keytakeaways}

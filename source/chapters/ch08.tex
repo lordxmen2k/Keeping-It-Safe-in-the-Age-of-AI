@@ -1,0 +1,248 @@
+% =====================================================================
+%  Chapter 8 — The census of vulnerable systems
+% =====================================================================
+\chapter{The census of vulnerable systems}
+\label{ch:census}
+
+\section{Four measurements of four different things}
+
+The single most useful thing published in 2026 about the state of the
+migration was not a standard and not a schedule. It was a set of
+measurements of what is actually running.
+
+Four of them matter, and the discipline this book imposes on them is to
+keep them apart, because they measure four different universes and their
+headline numbers are not comparable with one another.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{1.35in}p{1.2in}X@{}}
+\toprule
+\textbf{Source} & \textbf{Universe} & \textbf{What it measures} \\
+\midrule
+CryptoCensus, SBSeg 2026 & Container images on Docker Hub & 11,962 images
+pulled from a crawl of 12,716,568 repositories, with 4,211,380
+certificates and key files extracted and classified \\
+\addlinespace
+Measurement study of PQ readiness, arXiv 2606.16473 & Domains on the
+public web & 32,011 domains across banking, government, defence and
+cloud, with the negotiated TLS parameters and the certificates analysed \\
+\addlinespace
+Forescout and Vedere Labs, June 2026 & Internet-wide and enterprise
+devices & Over 160 million SSH hosts scanned, plus enterprise network
+telemetry across IT, IoT, IoMT and operational technology \\
+\addlinespace
+Sectigo, October 2026 & Organisations & 500 senior IT and cybersecurity
+leaders, surveyed by Censuswide between 2 and 21 July 2026 \\
+\bottomrule
+\end{tabularx}
+\caption{The four censuses, and what each one is a sample of. Two are
+measurements of deployed systems, one is a measurement of published
+artefacts, and one is a survey of people.}
+\label{tab:census}
+\end{table}
+
+\section{CryptoCensus: four million assets, none of them post-quantum}
+
+Kapelinski and Kreutz's study, presented at the Brazilian Symposium on
+Cybersecurity in 2026, is the most complete census of cryptographic
+posture ever taken, and its central number is unambiguous.
+
+From a crawl of 12,716,568 repositories, with every repository given
+the same chance of selection, they pulled 11,962 images and catalogued
+4,211,380 certificates and key files.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{2.6in}X@{}}
+\toprule
+\textbf{Measure} & \textbf{Value} \\
+\midrule
+Public-key assets extracted & 4,211,380 \\
+Quantum-vulnerable & 100 per cent \\
+Post-quantum & 0 \\
+Images containing a library that supports post-quantum algorithms & 801
+of 11,962, or 6.7 per cent (95 per cent CI 6.3--7.2) \\
+Images containing a post-quantum key or certificate & 0 \\
+Non-trust-store certificates & 518,668 \\
+Non-trust-store key files & 178,455 \\
+Of which private keys or SSH host keys & 37,077 \\
+Non-trust-store certificates signed with SHA-1 or MD5 & 43 per cent \\
+Non-trust-store RSA keys under 2048 bits & 40,720 \\
+Private keys recurring across distinct images in operational paths & 36 \\
+\bottomrule
+\end{tabularx}
+\caption{CryptoCensus, SBSeg 2026. Every figure is from the paper's own
+abstract and results tables.}
+\label{tab:cryptocensus}
+\end{table}
+
+Two lines in that table deserve the reader's attention.
+
+The first is the third and fifth rows together. 801 images --- about one
+in fifteen --- ship a library that knows how to do post-quantum
+cryptography, and not one of them contains a post-quantum key or
+certificate. The support is installed and the capability is unused. That
+is what a transition looks like before it starts: the libraries are in
+the dependency graph, and nothing else is.
+
+The second is the sixth and seventh rows, which are a different subject
+entirely and are frequently missed in the summaries of this work. The
+classical cryptography in these images is not merely pre-quantum; it is
+also weak. 43 per cent of the certificates outside trust-store paths are
+signed with SHA-1 or MD5, and 40,720 RSA keys are under 2048 bits.
+Thirty-six private keys recur across distinct images in operational paths,
+which means the same key is in the same path in more than one place, and
+an adversary who finds it once finds it several times.
+
+\section{The web: half-migrated key exchange, unmigrated certificates}
+
+The 32,011-domain measurement, published as arXiv 2606.16473, is the
+closest thing to a census of the deployed public web, and its shape is
+the same as CryptoCensus's.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{2.6in}X@{}}
+\toprule
+\textbf{Measure} & \textbf{Value} \\
+\midrule
+Domains measured & 32,011 \\
+Still on TLS 1.2 & 15.70 per cent, concentrated in banking and government \\
+Negotiating a hybrid post-quantum key exchange & 49.3 per cent \\
+Still entirely classical key exchange & 50.7 per cent \\
+Serving a hybrid or post-quantum certificate & 0 per cent \\
+Certificates signed with RSA & 56.9 per cent \\
+Certificates signed with ECDSA & 43.1 per cent \\
+\bottomrule
+\end{tabularx}
+\caption{The 2026 internet-wide post-quantum readiness measurement,
+arXiv 2606.16473. The last three rows are the ones that matter for a
+migration plan.}
+\label{tab:domains}
+\end{table}
+
+The second-to-last row is the finding that reorganises a plan: at the
+time of measurement, no domain on that sample served a post-quantum
+certificate, and every one of them was signed with a classical algorithm.
+The key exchange --- the part that protects the session --- is half
+migrated. The certificate --- the part that establishes who you are
+talking to --- had not started.
+
+\section{SSH, and the devices nobody measures}
+
+Forescout's Vedere Labs team scanned more than 160 million SSH hosts and
+combined the result with enterprise network telemetry, and the numbers
+are in the same shape.
+
+PQC-capable SSH servers grew 72 per cent year on year, from 11.5 million
+to over 19 million, and are 11.8 per cent of all SSH servers on the
+internet. Nearly 90 per cent have no post-quantum key exchange at all.
+The most widely deployed PQC key exchange is SNTRUP761X25519, the default
+in OpenSSH 9.0 through 9.9, on about 13.7 million hosts, or 8.53 per
+cent. The eleven most popular key exchange algorithms across those 160
+million hosts are all classical Diffie--Hellman or elliptic-curve
+variants.
+
+On the TLS side, TLS 1.3 --- the only version positioned to carry
+post-quantum key exchange --- grew from 19 per cent to 30 per cent of
+identified servers, overtaking TLS 1.1 to become the second most popular
+version, while TLS 1.2 held at 43 per cent.
+
+The enterprise numbers are worse than the internet ones, and the
+breakdown by device class is the part that should worry an industrial
+operator: PQC-capable TLS is 8 per cent of IT devices, 5.6 per cent of
+IoT and IoMT devices, and 0.8 per cent of operational technology. Two
+thirds of operational-technology devices carry a critical risk score and
+no post-quantum capability on TLS at the same time.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{1.7in}r r@{}}
+\toprule
+\textbf{Where} & \textbf{PQC-capable SSH} & \textbf{PQC-capable TLS} \\
+\midrule
+Internet, SSH servers & 11.8 per cent & --- \\
+Internet, TLS servers & --- & 30 per cent (TLS 1.3) \\
+Enterprise IT devices & --- & 8 per cent \\
+Enterprise IoT and IoMT & --- & 5.6 per cent \\
+Enterprise operational technology & --- & 0.8 per cent \\
+\bottomrule
+\end{tabularx}
+\caption{Forescout and Vedere Labs, June 2026. The operational-technology
+row is the one with a physical consequence: these are devices that act on
+the world, and they are the least ready.}
+\label{tab:forescout}
+\end{table}
+
+\section{Organisations, not estates}
+
+The Sectigo survey is the fourth measurement and the only one of people
+rather than systems, and it should be read with the caution that applies
+to every survey.
+
+Of 500 senior IT and cybersecurity decision-makers, surveyed by
+Censuswide between 2 and 21 July 2026: 38 per cent had fully assessed
+their systems for quantum vulnerability, up from 14 per cent in the 2025
+edition; 62 per cent had a complete, up-to-date inventory of their public
+SSL/TLS certificates, more than double 2025's 28 per cent; 78 per cent
+said today's public key infrastructure would need major structural changes
+to support post-quantum cryptography; and 61 per cent were very or
+extremely concerned about short certificate lifespans.
+
+The gap between 62 per cent holding a certificate inventory and 38 per
+cent having assessed quantum exposure is the shape of the problem in one
+number: the certificate inventory is the public part, and the quantum
+assessment is the part that covers the private keys, the SSH keys, the
+VPNs, the signed software, the stored data and everything inside a
+vendor's product.
+
+\section{What the four agree on
+
+Read together, the four censuses say the same thing four times, and it is
+worth stating because it is the fact the migration plan is built on.
+
+\begin{quote}
+The key establishment in most deployed systems has begun to be replaced,
+and the certificates have not. And a large fraction of the estate has
+never been looked at.
+\end{quote}
+
+\begin{commonmyths}
+\item \textbf{``Half the web is post-quantum, so we are halfway
+there.''} Half the web does hybrid key exchange. Zero per cent of the
+sample serves a post-quantum certificate. Those are different halves of
+different systems, and the second one is the one that establishes
+identity.
+\item \textbf{``Container images are not representative of the
+enterprise.''} Correct, and the enterprise measurement is worse: 0.8 per
+cent of operational-technology devices.
+\item \textbf{``Thirty-eight per cent of organisations have assessed
+their quantum exposure, so the census is a minority problem.''} Thirty-
+eight per cent is a survey of what people say they have done. The
+measurements in this chapter are of what exists. Both are worth having,
+and they are not the same kind of evidence.
+\item \textbf{``The census is bad news.''} It is bad news about the past
+and good news about the present. The reason an organisation can plan
+this at all is that the exposure is measurable, and nobody had measured
+it until 2026.
+\end{commonmyths}
+
+\begin{keytakeaways}
+\item Four independent censuses, four different universes, one shape:
+key establishment is migrating and certificates are not.
+\item CryptoCensus: 4,211,380 public-key assets in container images,
+100 per cent quantum-vulnerable and none post-quantum, with 801 images
+carrying a post-quantum library and no post-quantum key.
+\item The web measurement: 49.3 per cent of 32,011 domains negotiate
+hybrid key exchange and none serve a post-quantum certificate.
+\item SSH and operational technology are further behind than the web, and
+operational technology is the part with physical consequences.
+\item The survey and the measurements disagree in an informative way:
+the certificate inventory is the public half, and the quantum assessment
+is the half that covers everything else.
+\end{keytakeaways}
