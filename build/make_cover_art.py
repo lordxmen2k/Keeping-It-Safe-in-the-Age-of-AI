@@ -61,16 +61,14 @@ def label(ax, x, y, text, size=5.4, c=INK, ha="left", va="center",
 def front():
     fig, ax = sheet()
 
-    # ---- construction grid, very faint -----------------------------------
     for i in range(1, 24):
         rule(ax, i * 0.25, 0, i * 0.25, H_IN, 0.25, "#DCD5C7")
     for j in range(1, 36):
         rule(ax, 0, j * 0.25, W_IN, j * 0.25, 0.25, "#DCD5C7")
 
-    # ---- the dial: five clocks ------------------------------------------
-    cx, cy, r = 4.05, 7.45, 1.55
+    cx, cy, r = 4.20, 8.20, 1.10
     for k in range(5):
-        rr = r - k * 0.24
+        rr = r - k * 0.17
         ax.add_patch(Circle((cx, cy), rr, facecolor="none", edgecolor=INK,
                             linewidth=0.9 if k == 0 else 0.6, zorder=3))
     for k in range(144):
@@ -80,54 +78,43 @@ def front():
         rule(ax, cx + r0 * math.cos(a), cy + r0 * math.sin(a),
              cx + r1 * math.cos(a), cy + r1 * math.sin(a),
              0.7 if k % 12 == 0 else 0.45)
-    # the sweep
     a = math.radians(118)
     rule(ax, cx, cy, cx + (r - 0.08) * math.cos(a), cy + (r - 0.08) * math.sin(a),
          1.1, ACCENT)
-    ax.add_patch(Circle((cx, cy), 0.055, facecolor=INK, edgecolor="none",
+    ax.add_patch(Circle((cx, cy), 0.05, facecolor=INK, edgecolor="none",
                         zorder=5))
     for k, txt in enumerate(("CRYPTOANALYTIC", "DEPLOYMENT", "COST",
                              "STANDARDS", "QUANTUM")):
         aa = math.radians(90 + k * 72)
-        label(ax, cx + (r + 0.34) * math.cos(aa),
-              cy + (r + 0.34) * math.sin(aa), txt, size=4.9, c=INK2,
+        label(ax, cx + (r + 0.36) * math.cos(aa),
+              cy + (r + 0.36) * math.sin(aa), txt, size=4.8, c=INK2,
               ha="center")
-    label(ax, cx, cy - r - 0.30, "FIVE CLOCKS", size=5.4, c=INK2,
-          ha="center")
 
-    # ---- the deadline map ------------------------------------------------
-    x0, x1 = 0.70, 5.30
-    bands = (("LONG-LIVED DATA", 2.42), ("MEDIUM-LIVED DATA", 2.14),
-             ("SHORT-LIVED DATA", 1.86))
-    for name, y in bands:
-        rule(ax, x0, y, x1, y, 1.0, INK)
-        rule(ax, x0, y - 0.18, x1, y - 0.18, 0.5, INK2)
-        for i in range(46):
-            xx = x0 + i * (x1 - x0) / 45
-            rule(ax, xx, y - 0.18, xx + 0.075, y, 0.35, INK2)
-        label(ax, x0 - 0.06, y + 0.07, name, size=4.9, c=INK, ha="right")
-    rule(ax, 1.55, 1.62, 1.55, 2.80, 1.2, ACCENT)
-    label(ax, 1.55, 2.92, "MIGRATION STARTS", size=4.9, c=ACCENT, ha="center")
-    rule(ax, 4.45, 1.62, 4.45, 2.80, 1.0, INK2)
-    label(ax, 4.45, 2.92, "THE QUANTUM CLOCK", size=4.9, c=INK2, ha="center")
+    bx, by, bw, bh = 3.05, 0.42, 2.60, 1.12
+    ax.add_patch(Rectangle((bx, by), bw, bh, facecolor="none",
+                           edgecolor=INK, linewidth=1.0, zorder=4))
+    rule(ax, bx, by + bh * 0.66, bx + bw, by + bh * 0.66, 0.6, INK)
+    rule(ax, bx, by + bh * 0.33, bx + bw, by + bh * 0.33, 0.6, INK)
+    rule(ax, bx + bw * 0.40, by, bx + bw * 0.40, by + bh, 0.6, INK)
+    label(ax, bx + 0.07, by + bh * 0.83, "DRAWING", size=4.4, c=INK2)
+    label(ax, bx + 0.07, by + bh * 0.50, "SUBJECT", size=4.4, c=INK2)
+    label(ax, bx + 0.07, by + bh * 0.17, "SCALE", size=4.4, c=INK2)
+    label(ax, bx + bw * 0.40 + 0.07, by + bh * 0.83, "DEADLINE", size=4.9, c=INK)
+    label(ax, bx + bw * 0.40 + 0.07, by + bh * 0.50, "FIVE CLOCKS", size=4.9,
+          c=INK)
+    label(ax, bx + bw * 0.40 + 0.07, by + bh * 0.17, "NTS", size=4.9, c=INK)
 
-    # ---- the census field -------------------------------------------------
-    label(ax, 0.70, 1.36, "CENSUS, 2026", size=5.6, c=INK, weight="bold")
-    for row in range(5):
-        for col in range(17):
-            xx = 0.72 + col * 0.168
-            yy = 1.12 - row * 0.105
-            if col % 5 == 0 and row < 3:
-                ax.add_patch(Circle((xx, yy), 0.022, facecolor=ACCENT,
-                                    edgecolor="none", zorder=4))
-            else:
-                ax.add_patch(Circle((xx, yy), 0.018, facecolor="none",
-                                    edgecolor=INK2, linewidth=0.45,
-                                    zorder=4))
-    label(ax, 0.72, 0.46, "EVERY MARK VULNERABLE   /   NONE POST-QUANTUM",
-          size=4.9, c=INK2)
+    for x, sx in ((0.18, 1), (W_IN - 0.18, -1)):
+        for y, sy in ((0.18, 1), (H_IN - 0.18, -1)):
+            rule(ax, x, y, x + sx * 0.22, y, 0.6, INK2)
+            rule(ax, x, y, x, y + sy * 0.22, 0.6, INK2)
 
-    # ---- drawing title block ----------------------------------------------
+    fig.savefig(FIG / "cover_front_art.png", dpi=DPI, facecolor=PAPER)
+    plt.close(fig)
+    print("wrote cover_front_art.png")
+
+
+# ---- drawing title block ----------------------------------------------
     bx, by, bw, bh = 3.05, 0.40, 2.60, 1.06
     ax.add_patch(Rectangle((bx, by), bw, bh, facecolor="none",
                            edgecolor=INK, linewidth=1.0, zorder=4))
