@@ -3,7 +3,7 @@
 **Title:** *Keeping It Safe in the Age of AI: Cryptography After the 2026 Records Field*
 **Author:** Gerald Enrique Nelson Mc Kenzie · Tico Internet LLC
 **Edition:** 2026 First Edition · Apache License 2.0
-**DOI:** `10.5281/zenodo.24688919` — **unresolved; a placeholder is printed**
+**DOI:** `10.5281/zenodo.24712179`
 **Facts current as of:** 30 November 2026, 23:55 UTC
 
 ## 1. Extent
@@ -65,12 +65,13 @@ Both draws are recorded in `research/cover_draw.json`.
 
 ## 6. Items for the owner
 
-1. **The DOI.** `10.5281/zenodo.24688919` is a placeholder; the house
-   fallback is already published as the Quantum Sensing record and cannot be
-   reused. One variable, in `source/identity.tex`.
+1. **The Zenodo record.** `10.5281/zenodo.24712179` is the owner's
+   reservation and must be published before the book is released: the
+   number is on the cover, the copyright page and the colophon.
 2. **The title.** *Keeping It Safe in the Age of AI: Cryptography After the
    2026 Records Field*, from the owner's wording. The working title was
-   *The Quantum Deadline*; both are recorded here.
+   *The Quantum Deadline*; both are recorded here. The repository was
+   renamed to match.
 3. The ISBN placeholder.
 4. **The Zenodo record** must be published before release.
 
@@ -83,5 +84,11 @@ both covers. `source/preamble.tex`, `source/frontmatter.tex`,
 `build/make_figures.py`, `build/make_cover_art.py`, `build/mark_index.py`,
 `build/geometry_sweep.py`, `build/make_covers.sh`, `build.sh`.
 `research/PLAN.md`, `research/SOURCE_LEDGER.md`, `research/cover_draw.json`,
-`research/sources/` — the primary documents, including the Anthropic papers,
-the CIRG assessment, the Weis write-up and a clone of the Lean formalisation.
+`research/sources/` — the primary documents themselves, with the text
+extractions: the three NIST FIPS, NIST IR 8547, SP 800-57 and SP 800-131A,
+the fourteen RFCs, the four Anthropic papers, the repository README, the CIRG
+assessment, the Weis write-up, CryptoCensus, the internet measurement, the
+exposure model and the four record papers. The Lean formalisation is
+cloned locally at `research/lean-formal-math/` and is **not** redistributed
+here: it is a third-party work under its own licence, and the book cites it
+by its repository and commit.

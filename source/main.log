@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999994 (TeX Live 2022/Debian) (preloaded format=xelatex 2026.11.27)  1 DEC 2026 06:11
+This is XeTeX, Version 3.141592653-2.6-0.999994 (TeX Live 2022/Debian) (preloaded format=xelatex 2026.11.27)  1 DEC 2026 09:22
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1658,14 +1658,9 @@ rposes,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 80--82
-[]\TU/Outfit(0)/m/n/10.95 Source code. The sources of this book, the build scri
-pts,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 80--82
-\TU/Outfit(0)/m/n/10.95 the research ledger and the figures are published at
+Underfull \hbox (badness 10000) in paragraph at lines 85--85
+\TU/DejaVuSansMono(0)/m/n/10.95 github.com/lordxmen2k/Keeping-It-Safe-in-the-Ag
+e-
  []
 
 [3
@@ -1829,7 +1824,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 27--27
 \openout9 = `main.lot'.
 
  [19]
-Underfull \hbox (badness 1286) in paragraph at lines 232--241
+Underfull \hbox (badness 1286) in paragraph at lines 235--244
 \TU/Outfit(0)/m/n/10.95 instruction with its own definitions of \TU/Outfit(0)/m
 /it/10.95 deprecated \TU/Outfit(0)/m/n/10.95 and \TU/Outfit(0)/m/it/10.95 disal
 lowed\TU/Outfit(0)/m/n/10.95 ;
@@ -1839,7 +1834,7 @@ lowed\TU/Outfit(0)/m/n/10.95 ;
 
 
 ]
-Underfull \hbox (badness 2401) in paragraph at lines 251--256
+Underfull \hbox (badness 2401) in paragraph at lines 254--259
 \TU/Outfit(0)/m/n/10.95 ment is that the physical-qubit estimate for breaking R
 SA-2048
  []
@@ -3788,13 +3783,7 @@ Underfull \hbox (badness 3601) in paragraph at lines 87--91
 ] [120] [121
 
 
-]
-Underfull \hbox (badness 10000) in paragraph at lines 660--660
-\TU/Outfit(0)/b/n/10 Source repository \TU/DejaVuSansMono(0)/m/n/10 github.com/
-lordxmen2k/The-Quantum-
- []
-
-[122
+] [122
 
 ]) [123]
 File: ../figures/cover_back.pdf Graphic file (type pdf)

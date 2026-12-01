@@ -3,7 +3,7 @@
 **Cryptography After the 2026 Records Field**
 
 Gerald Enrique Nelson Mc Kenzie · Tico Internet LLC · 2026 First Edition ·
-Apache License 2.0 · DOI `10.5281/zenodo.24688919` *(placeholder)*
+Apache License 2.0 · DOI `10.5281/zenodo.24712179`
 
 Five clocks run against an organisation's keys. The quantum clock is the
 slowest of them. This book measures the five against each other, with the
@@ -31,7 +31,8 @@ sources rather than with opinions, and ends with a plan.
 
 ## Sources
 
-The primary documents are in `research/sources/`: FIPS 203, 204 and 205;
+The primary documents are in `research/sources/`, with the ledger in
+`research/SOURCE_LEDGER.md`: FIPS 203, 204 and 205;
 NIST IR 8547 and SP 800-57; the RFCs; the four Anthropic papers and a clone
 of the Lean formalisation; the Cryptography Incident Review Group's
 assessment; Stephen Weis's factorisation write-up; the four censuses; and
@@ -52,8 +53,7 @@ build fails loudly if it will not settle.
 
 ## Honest accounting
 
-The DOI is a placeholder and must be replaced before release. The lattice
-results this book reports were published on 30 November 2026 at 20:54 UTC,
+The lattice results this book reports were published on 30 November 2026 at 20:54 UTC,
 and the assessment that accompanies them the same evening; the factorisation
 record is from 19 September 2026. Nothing that matters to a deployed system
 was broken in 2026, and the book says so — but the cost of finding out

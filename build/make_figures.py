@@ -48,6 +48,10 @@ plt.rcParams.update({
     "figure.dpi": 200,
     "pdf.fonttype": 42,
     "legend.frameon": False,
+    "figure.subplot.bottom": 0.17,
+    "figure.subplot.left": 0.15,
+    "figure.subplot.top": 0.93,
+    "figure.subplot.right": 0.97,
 })
 
 W = 4.6
@@ -89,8 +93,13 @@ def box(ax, x, y, w, h, text, fc=PANEL, ec=EDGE, tc=TXT, size=7.0,
             color=tc, fontsize=size, zorder=3, fontweight=weight)
 
 
-def note(ax, x, y, text, color=TXTDIM, size=6.4, ha="left", va="center",
+def note(ax, x, y, text, color=TXTDIM, size=6.4, ha="left", va=None,
          weight="normal"):
+    # A note anchored near the foot of the sheet grows upward. Centred, a
+    # two-line note at y = 0.03 puts half of it below the canvas, and the
+    # save clips it.
+    if va is None:
+        va = "bottom" if y < 0.12 else "center"
     ax.text(x, y, text, color=color, fontsize=size, ha=ha, va=va,
             fontweight=weight, zorder=5)
 
@@ -204,21 +213,21 @@ def fig_nist():
 def fig_rsa_ladder():
     fig, ax = plt.subplots(figsize=(W, 2.45))
     ground(fig)
-    pts = [("RSA-768\n2009", 768, ACCENTDIM),
-           ("RSA-250\n2020", 829, ACCENTDIM),
-           ("RSA-260\nSEP 2026", 862, AMBER),
-           ("RSA-896\nSEP 2026", 896, AMBER),
-           ("RSA-270\nNOV 2026", 895, AMBER),
-           ("RSA-309\nunfactored", 1024, EDGE),
-           ("RSA-617\nunfactored", 2048, EDGE)]
+    pts = [("RSA-768\n'09", 768, ACCENTDIM),
+           ("RSA-250\n'20", 829, ACCENTDIM),
+           ("RSA-260\nSEP '26", 862, AMBER),
+           ("RSA-896\nSEP '26", 896, AMBER),
+           ("RSA-270\nNOV '26", 895, AMBER),
+           ("RSA-309\nopen", 1024, EDGE),
+           ("RSA-617\nopen", 2048, EDGE)]
     n = len(pts)
     for i, (lab, bits, col) in enumerate(pts):
         x = i
         ax.plot(x, 0.5, marker="o", markersize=6, color=col, zorder=4)
         ax.annotate(lab, (x, 0.5), textcoords="offset points",
-                    xytext=(0, 13), ha="center", color=col, fontsize=6.0)
+                    xytext=(0, 13), ha="center", color=col, fontsize=5.4)
         ax.annotate("%d bits" % bits, (x, 0.5), textcoords="offset points",
-                    xytext=(0, -34), ha="center", color=TXTDIM, fontsize=5.8)
+                    xytext=(0, -34), ha="center", color=TXTDIM, fontsize=5.2)
     ax.plot([0, 4.2], [0.5, 0.5], color=ACCENT, lw=1.2, zorder=2)
     ax.plot([4.2, n - 1], [0.5, 0.5], color=EDGE, lw=1.2, ls="--", zorder=2)
     ax.set_ylim(0.14, 0.85)
@@ -368,9 +377,9 @@ def fig_hybrid2():
     arrow(ax, 0.37, 0.69, 0.46, 0.53, color=ACCENTDIM)
     arrow(ax, 0.37, 0.33, 0.46, 0.49, color=ACCENTDIM)
     arrow(ax, 0.66, 0.51, 0.74, 0.51, color=AMBER)
-    note(ax, 0.50, 0.09,
-         "Both halves are required. A quantum computer breaks both, so the "
-         "quantum resistance is the lattice half alone.",
+    note(ax, 0.50, 0.05,
+         "Both halves are required. A quantum computer breaks both,\n"
+         "so the quantum resistance is the lattice half alone.",
          color=TXTDIM, size=6.2, ha="center")
     save(fig, "fig_hybrid2")
 
@@ -469,7 +478,7 @@ def fig_deadline2():
     note(ax, 2031.6, 0.055,
          "the shaded span is the exposed part of each window",
          color=TXTDIM, size=6.2, ha="center")
-    ax.set_xlim(2026.2, 2037.4)
+    ax.set_xlim(2025.9, 2037.1)
     ax.set_ylim(0.02, 0.72)
     ax.axis("off")
     save(fig, "fig_deadline2")
