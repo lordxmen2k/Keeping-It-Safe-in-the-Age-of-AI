@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999994 (TeX Live 2022/Debian) (preloaded format=xelatex 2026.11.27)  1 DEC 2026 09:22
+This is XeTeX, Version 3.141592653-2.6-0.999994 (TeX Live 2022/Debian) (preloaded format=xelatex 2026.11.27)  1 DEC 2026 09:28
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1657,12 +1657,6 @@ Underfull \hbox (badness 7099) in paragraph at lines 68--72
 rposes,
  []
 
-
-Underfull \hbox (badness 10000) in paragraph at lines 85--85
-\TU/DejaVuSansMono(0)/m/n/10.95 github.com/lordxmen2k/Keeping-It-Safe-in-the-Ag
-e-
- []
-
 [3
 
 
@@ -2377,53 +2371,53 @@ Chapter 8.
 [41
 
 ] [42] [43]
-Underfull \hbox (badness 1681) in paragraph at lines 204--204
-[]|\TU/Outfit(1)/m/n/10 No lattice scheme
+Underfull \hbox (badness 10000) in paragraph at lines 204--204
+[]|\TU/Outfit(1)/m/n/10 No lattice scheme was
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 204--204
-[]|\TU/Outfit(1)/m/n/10 Ajtai’s reduction
- []
-
-
-Underfull \hbox (badness 2653) in paragraph at lines 204--204
-[]|\TU/Outfit(1)/m/n/10 Made the assumption a theo-
- []
-
-
-Underfull \hbox (badness 2103) in paragraph at lines 204--204
-[]|\TU/Outfit(1)/m/n/10 SIKE[] broken clas-
+[]|\TU/Outfit(1)/m/n/10 Ajtai’s reduction from
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 204--204
-\TU/Outfit(1)/m/n/10 sically in about
+\TU/Outfit(1)/m/n/10 worst case to average
  []
 
 
-Underfull \hbox (badness 1275) in paragraph at lines 204--204
-\TU/Outfit(1)/m/n/10 an hour; Rainbow
+Underfull \hbox (badness 2318) in paragraph at lines 204--204
+\TU/Outfit(1)/m/n/10 about an hour; Rainbow
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 204--204
+Underfull \hbox (badness 2809) in paragraph at lines 204--204
 []|\TU/Outfit(1)/m/n/10 Two candidate families died,
  []
 
 
-Underfull \hbox (badness 1571) in paragraph at lines 204--204
-[]|\TU/Outfit(1)/m/n/10 Three standards, one of them
+Underfull \hbox (badness 10000) in paragraph at lines 204--204
+\TU/Outfit(1)/m/n/10 both admired for their key
  []
 
 
-Underfull \hbox (badness 1648) in paragraph at lines 204--204
-\TU/Outfit(1)/m/n/10 (SLH-DSA[]) on foundations en-
+Underfull \hbox (badness 1281) in paragraph at lines 204--204
+\TU/Outfit(1)/m/n/10 sizes. The lesson was about
  []
 
 
-Underfull \hbox (badness 2401) in paragraph at lines 204--204
-[]|\TU/Outfit(1)/m/n/10 An asymptotic advance in the
+Underfull \hbox (badness 1057) in paragraph at lines 204--204
+\TU/Outfit(1)/m/n/10 the age of a scheme, not its
+ []
+
+
+Underfull \hbox (badness 1448) in paragraph at lines 204--204
+\TU/Outfit(1)/m/n/10 regime the standards do not
+ []
+
+
+Underfull \hbox (badness 1642) in paragraph at lines 204--204
+\TU/Outfit(1)/m/n/10 use, and a formalised state-
  []
 
 
@@ -2510,27 +2504,52 @@ Underfull \hbox (badness 2435) in paragraph at lines 254--254
 Chapter 9.
 
 Underfull \hbox (badness 10000) in paragraph at lines 43--43
-[]|\TU/Outfit(1)/m/n/10 Container images
- []
-
-
-Underfull \hbox (badness 1466) in paragraph at lines 43--43
-\TU/Outfit(1)/m/n/10 crawl of 12,716,568 reposi-
+[]|\TU/Outfit(1)/m/n/10 CryptoCensus,
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 43--43
-[]|\TU/Outfit(1)/m/n/10 Measurement study
+[]|\TU/Outfit(1)/m/n/10 Container images on
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 43--43
-\TU/Outfit(1)/m/n/10 of PQ readiness,
+\TU/Outfit(1)/m/n/10 a crawl of 12,716,568
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 43--43
-[]|\TU/Outfit(1)/m/n/10 Domains on the
+\TU/Outfit(1)/m/n/10 repositories, with
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 43--43
+\TU/Outfit(1)/m/n/10 4,211,380 certificates
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 43--43
+\TU/Outfit(1)/m/n/10 and key files extracted
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 43--43
+[]|\TU/Outfit(1)/m/n/10 Measurement
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 43--43
+\TU/Outfit(1)/m/n/10 study of PQ
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 43--43
+\TU/Outfit(1)/m/n/10 readiness, arXiv
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 43--43
+[]|\TU/Outfit(1)/m/n/10 Domains on the public
  []
 
 
@@ -2539,42 +2558,42 @@ Underfull \hbox (badness 10000) in paragraph at lines 43--43
  []
 
 
-Underfull \hbox (badness 4673) in paragraph at lines 43--43
-\TU/Outfit(1)/m/n/10 banking, government, de-
+Underfull \hbox (badness 4132) in paragraph at lines 43--43
+\TU/Outfit(1)/m/n/10 negotiated TLS parame-
  []
 
 
-Underfull \hbox (badness 3271) in paragraph at lines 43--43
-\TU/Outfit(1)/m/n/10 fence and cloud, with the
- []
-
-
-Underfull \hbox (badness 6808) in paragraph at lines 43--43
-\TU/Outfit(1)/m/n/10 and the certificates anal-
+Underfull \hbox (badness 6268) in paragraph at lines 43--43
+\TU/Outfit(1)/m/n/10 ters and the certificates
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 43--43
-[]|\TU/Outfit(1)/m/n/10 Internet-wide and
+[]|\TU/Outfit(1)/m/n/10 Forescout and
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 43--43
+\TU/Outfit(1)/m/n/10 Vedere Labs,
+ []
+
+
+Underfull \hbox (badness 8056) in paragraph at lines 43--43
 \TU/Outfit(1)/m/n/10 scanned, plus enterprise
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 43--43
+Underfull \hbox (badness 1092) in paragraph at lines 43--43
 \TU/Outfit(1)/m/n/10 network telemetry across
  []
 
 
-Underfull \hbox (badness 7116) in paragraph at lines 43--43
+Underfull \hbox (badness 1394) in paragraph at lines 43--43
 \TU/Outfit(1)/m/n/10 IT, IoT, IoMT and opera-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 43--43
+Underfull \hbox (badness 4108) in paragraph at lines 43--43
 []|\TU/Outfit(1)/m/n/10 Sectigo, October
  []
 
@@ -2936,83 +2955,63 @@ Underfull \hbox (badness 10000) in paragraph at lines 113--113
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 113--113
-\TU/Outfit(1)/m/n/10 ML-KEM[], ML-DSA,
+Underfull \hbox (badness 6575) in paragraph at lines 113--113
+[]|\TU/Outfit(1)/m/n/10 Reported support for ML-
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 113--113
-\TU/Outfit(1)/m/n/10 Classic McEliece,
- []
-
-
-Underfull \hbox (badness 7133) in paragraph at lines 113--113
-\TU/Outfit(1)/m/n/10 liboqs, OpenSSL 4.1,
+\TU/Outfit(1)/m/n/10 KEM[], ML-DSA, SLH-DSA[],
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 113--113
-\TU/Outfit(1)/m/n/10 BoringSSL, Bouncy-
+\TU/Outfit(1)/m/n/10 OpenSSL 4.1, BoringSSL,
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 113--113
-\TU/Outfit(1)/m/n/10 Castle, CIRCL and
+\TU/Outfit(1)/m/n/10 BouncyCastle, CIRCL and
  []
 
 
-Underfull \hbox (badness 2035) in paragraph at lines 113--113
-[]|\TU/Outfit(1)/m/n/10 The primitives can be
+Underfull \hbox (badness 4805) in paragraph at lines 113--113
+\TU/Outfit(1)/m/n/10 RFC 10024; post-quantum
  []
 
 
-Underfull \hbox (badness 1810) in paragraph at lines 113--113
-\TU/Outfit(1)/m/n/10 1.3 since RFC 10024;
+Underfull \hbox (badness 5519) in paragraph at lines 113--113
+\TU/Outfit(1)/m/n/10 key exchange in OpenSSH
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 113--113
-\TU/Outfit(1)/m/n/10 post-quantum key
- []
-
-
-Underfull \hbox (badness 1215) in paragraph at lines 113--113
-[]|\TU/Outfit(1)/m/n/10 Two protocols carry a
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 113--113
+Underfull \hbox (badness 6252) in paragraph at lines 113--113
 \TU/Outfit(1)/m/n/10 hybrid key exchange
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 113--113
-[]|\TU/Outfit(1)/m/n/10 Algorithm identifiers
+Underfull \hbox (badness 1824) in paragraph at lines 113--113
+\TU/Outfit(1)/m/n/10 composite form, since RFC
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 113--113
-\TU/Outfit(1)/m/n/10 and the composite
+[]|\TU/Outfit(1)/m/n/10 ML-DSA private trust an-
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 113--113
-\TU/Outfit(1)/m/n/10 anchors in Chrome
+\TU/Outfit(1)/m/n/10 chors in Chrome 150; no
  []
 
 
-Underfull \hbox (badness 1472) in paragraph at lines 113--113
-\TU/Outfit(1)/m/n/10 150; no broad public
+Underfull \hbox (badness 10000) in paragraph at lines 113--113
+\TU/Outfit(1)/m/n/10 a lattice certificate
  []
 
 
-Underfull \hbox (badness 2197) in paragraph at lines 113--113
-\TU/Outfit(1)/m/n/10 trust store as of the
- []
-
-
-Underfull \hbox (badness 2726) in paragraph at lines 113--113
-\TU/Outfit(1)/m/n/10 about, and only from
+Underfull \hbox (badness 3646) in paragraph at lines 113--113
+\TU/Outfit(1)/m/n/10 told about, and only
  []
 
 [62
@@ -3025,42 +3024,52 @@ File: ../figures/fig_hybrid2.pdf Graphic file (type pdf)
 
 ] [68]
 Underfull \hbox (badness 10000) in paragraph at lines 129--129
-[]|\TU/Outfit(1)/m/n/10 The live channel.
+\TU/Outfit(1)/m/n/10 tum resistance comes
+ []
+
+
+Underfull \hbox (badness 1163) in paragraph at lines 129--129
+\TU/Outfit(1)/m/n/10 from the ML-KEM half
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 129--129
-\TU/Outfit(1)/m/n/10 Quantum resistance
+[]|\TU/Outfit(1)/m/n/10 ML-DSA-65 +
  []
 
 
-Underfull \hbox (badness 2809) in paragraph at lines 129--129
-\TU/Outfit(1)/m/n/10 comes from the ML-
+Underfull \hbox (badness 7030) in paragraph at lines 129--129
+[]|\TU/Outfit(1)/m/n/10 Long-lived certificates:
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 129--129
-[]|\TU/Outfit(1)/m/n/10 Long-lived certifi-
+Underfull \hbox (badness 1348) in paragraph at lines 129--129
+\TU/Outfit(1)/m/n/10 the root, and anything
  []
 
 
-Underfull \hbox (badness 2368) in paragraph at lines 129--129
-\TU/Outfit(1)/m/n/10 cates: the root, and
- []
-
-
-Underfull \hbox (badness 7685) in paragraph at lines 129--129
-\TU/Outfit(1)/m/n/10 on a different mathe-
- []
-
-
-Underfull \hbox (badness 7397) in paragraph at lines 129--129
-[]|\TU/Outfit(1)/m/n/10 The thing that does
+Underfull \hbox (badness 2073) in paragraph at lines 129--129
+\TU/Outfit(1)/m/n/10 outlive the lattice con-
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 129--129
-\TU/Outfit(1)/m/n/10 review group’s third
+[]|\TU/Outfit(1)/m/n/10 ML-DSA-65 + a
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 129--129
+\TU/Outfit(1)/m/n/10 ent mathematical
+ []
+
+
+Underfull \hbox (badness 4303) in paragraph at lines 129--129
+\TU/Outfit(1)/m/n/10 exist yet, and the re-
+ []
+
+
+Underfull \hbox (badness 1946) in paragraph at lines 129--129
+\TU/Outfit(1)/m/n/10 view group’s third rec-
  []
 
 [69] [70]
@@ -3073,17 +3082,17 @@ it(1)/m/n/10 It protects
 Chapter 13.
 
 Underfull \hbox (badness 10000) in paragraph at lines 45--45
-[]|\TU/Outfit(1)/m/n/10 Confidentiality
+[]|\TU/Outfit(1)/m/n/10 Confidentiality life-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 45--45
-[]|\TU/Outfit(1)/m/n/10 Migration dura-
+Underfull \hbox (badness 1968) in paragraph at lines 45--45
+[]|\TU/Outfit(1)/m/n/10 The year a cryptographically rel-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 45--45
-[]|\TU/Outfit(1)/m/n/10 Migration com-
+Underfull \hbox (badness 2435) in paragraph at lines 45--45
+\TU/Outfit(1)/m/n/10 evant quantum computer[][] arrives.
  []
 
 [72
@@ -3214,38 +3223,13 @@ Underfull \hbox (badness 10000) in paragraph at lines 155--155
 [81] [82] [83]) (./chapters/ch15.tex [84]
 Chapter 15.
 
-Underfull \hbox (badness 10000) in paragraph at lines 53--53
-[]|\TU/Outfit(0)/b/n/10 What agility means
+Underfull \hbox (badness 5217) in paragraph at lines 53--53
+[]|\TU/Outfit(1)/m/n/10 The algorithm is nego-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 53--53
-[]|\TU/Outfit(1)/m/n/10 The algorithm is ne-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 53--53
-\TU/Outfit(1)/m/n/10 gotiated rather than
- []
-
-
-Underfull \hbox (badness 6575) in paragraph at lines 53--53
-\TU/Outfit(1)/m/n/10 compiled in, and the
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 53--53
-\TU/Outfit(1)/m/n/10 negotiation is ex-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 53--53
-\TU/Outfit(1)/m/n/10 tended by the peers
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 53--53
-\TU/Outfit(1)/m/n/10 rather than by the
+Underfull \hbox (badness 1077) in paragraph at lines 53--53
+\TU/Outfit(1)/m/n/10 tiated rather than com-
  []
 
 
@@ -3269,7 +3253,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 53--53
  []
 
 
-Underfull \hbox (badness 1895) in paragraph at lines 53--53
+Underfull \hbox (badness 5970) in paragraph at lines 53--53
 \TU/Outfit(1)/m/n/10 extension mechanism
  []
 
@@ -3279,33 +3263,18 @@ Underfull \hbox (badness 10000) in paragraph at lines 53--53
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 53--53
-[]|\TU/Outfit(1)/m/n/10 The certificate can
- []
-
-
-Underfull \hbox (badness 5847) in paragraph at lines 53--53
-\TU/Outfit(1)/m/n/10 carry more than one
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 53--53
-\TU/Outfit(1)/m/n/10 signature, and the
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 53--53
-\TU/Outfit(1)/m/n/10 a different algorithm
- []
-
-
-Underfull \hbox (badness 4981) in paragraph at lines 53--53
+Underfull \hbox (badness 7944) in paragraph at lines 53--53
 []|\TU/Outfit(1)/m/n/10 The algorithm name
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 53--53
-\TU/Outfit(1)/m/n/10 changing it means
+\TU/Outfit(1)/m/n/10 is a compile-time
+ []
+
+
+Underfull \hbox (badness 2653) in paragraph at lines 53--53
+\TU/Outfit(1)/m/n/10 constant in a library,
  []
 
 [85
@@ -3321,18 +3290,23 @@ Underfull \hbox (badness 2126) in paragraph at lines 146--146
 [87] [88] [89]) (./chapters/ch16.tex [90]
 Chapter 16.
 
-Underfull \hbox (badness 10000) in paragraph at lines 48--48
-[]|\TU/Outfit(1)/m/n/10 Key establishment.
+Underfull \hbox (badness 2818) in paragraph at lines 48--48
+[]|\TU/Outfit(1)/m/n/10 Key establishment. The
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 48--48
+Underfull \hbox (badness 4739) in paragraph at lines 48--48
 []|\TU/Outfit(1)/m/n/10 FIPS 203[], 13
  []
 
 
+Underfull \hbox (badness 2818) in paragraph at lines 48--48
+[]|\TU/Outfit(1)/m/n/10 Key establishment. The
+ []
+
+
 Underfull \hbox (badness 10000) in paragraph at lines 48--48
-[]|\TU/Outfit(1)/m/n/10 Key establishment.
+\TU/Outfit(1)/m/n/10 backup, on different
  []
 
 
@@ -3346,63 +3320,43 @@ Underfull \hbox (badness 10000) in paragraph at lines 48--48
  []
 
 
-Underfull \hbox (badness 1817) in paragraph at lines 48--48
-\TU/Outfit(1)/m/n/10 draft expected
+Underfull \hbox (badness 10000) in paragraph at lines 48--48
+\TU/Outfit(1)/m/n/10 draft ex-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 48--48
-\TU/Outfit(1)/m/n/10 2026, final
+Underfull \hbox (badness 2119) in paragraph at lines 48--48
+\TU/Outfit(1)/m/n/10 pected 2026,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 48--48
+Underfull \hbox (badness 3803) in paragraph at lines 48--48
 []|\TU/Outfit(1)/m/n/10 FIPS 204[], 13
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 48--48
-[]|\TU/Outfit(1)/m/n/10 Signatures. The
+Underfull \hbox (badness 1331) in paragraph at lines 48--48
+[]|\TU/Outfit(1)/m/n/10 Signatures. The conser-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 48--48
+Underfull \hbox (badness 4686) in paragraph at lines 48--48
 []|\TU/Outfit(1)/m/n/10 FIPS 205[], 13
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 48--48
-[]|\TU/Outfit(1)/m/n/10 FN-DSA (Fal-
- []
-
-
-Underfull \hbox (badness 5771) in paragraph at lines 48--48
-[]|\TU/Outfit(1)/m/n/10 Signatures. Com-
+[]|\TU/Outfit(1)/m/n/10 Selected
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 48--48
-\TU/Outfit(1)/m/n/10 pact, for con-
- []
-
-
-Underfull \hbox (badness 2790) in paragraph at lines 48--48
-[]|\TU/Outfit(1)/m/n/10 Selected 2022;
+\TU/Outfit(1)/m/n/10 2022; FIPS
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 48--48
-\TU/Outfit(1)/m/n/10 FIPS 206 in
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 48--48
-\TU/Outfit(1)/m/n/10 preparation,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 48--48
-\TU/Outfit(1)/m/n/10 not yet pub-
+\TU/Outfit(1)/m/n/10 ration, not
  []
 
 
@@ -3555,23 +3509,18 @@ Underfull \hbox (badness 10000) in paragraph at lines 121--121
  []
 
 
-Underfull \hbox (badness 2495) in paragraph at lines 121--121
-[]|\TU/Outfit(1)/m/n/10 Take the inventory, with the
+Underfull \hbox (badness 2762) in paragraph at lines 121--121
+[]|\TU/Outfit(1)/m/n/10 Take the inventory, with the five
  []
 
 
-Underfull \hbox (badness 1776) in paragraph at lines 121--121
-\TU/Outfit(1)/m/n/10 five fields, and get the con-
+Underfull \hbox (badness 1688) in paragraph at lines 121--121
+\TU/Outfit(1)/m/n/10 fields, and get the confidentiality
  []
 
 
-Underfull \hbox (badness 6592) in paragraph at lines 121--121
-\TU/Outfit(1)/m/n/10 fidentiality classes from the
- []
-
-
-Underfull \hbox (badness 2073) in paragraph at lines 121--121
-[]|\TU/Outfit(1)/m/n/10 Everything else depends on it,
+Underfull \hbox (badness 3758) in paragraph at lines 121--121
+\TU/Outfit(1)/m/n/10 it, and it is the only step
  []
 
 
@@ -3585,8 +3534,8 @@ Underfull \hbox (badness 10000) in paragraph at lines 121--121
  []
 
 
-Underfull \hbox (badness 1577) in paragraph at lines 121--121
-\TU/Outfit(1)/m/n/10 public edge, where the data
+Underfull \hbox (badness 4205) in paragraph at lines 121--121
+[]|\TU/Outfit(1)/m/n/10 Largest risk reduction per
  []
 
 
@@ -3595,33 +3544,18 @@ Underfull \hbox (badness 10000) in paragraph at lines 121--121
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 121--121
-[]|\TU/Outfit(1)/m/n/10 Issue composite[] certificates
+Underfull \hbox (badness 3449) in paragraph at lines 121--121
+[]|\TU/Outfit(1)/m/n/10 Issue composite[] certificates from
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 121--121
-\TU/Outfit(1)/m/n/10 from the private PKI, and
+Underfull \hbox (badness 5548) in paragraph at lines 121--121
+\TU/Outfit(1)/m/n/10 the private PKI, and decide the
  []
 
 
-Underfull \hbox (badness 1205) in paragraph at lines 121--121
-[]|\TU/Outfit(1)/m/n/10 The private domain is the one
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 121--121
-[]|\TU/Outfit(1)/m/n/10 This
- []
-
-
-Underfull \hbox (badness 1616) in paragraph at lines 121--121
-[]|\TU/Outfit(1)/m/n/10 Sort the estate by confiden-
- []
-
-
-Underfull \hbox (badness 1127) in paragraph at lines 121--121
-\TU/Outfit(1)/m/n/10 which exposures you are ac-
+Underfull \hbox (badness 2680) in paragraph at lines 121--121
+[]|\TU/Outfit(1)/m/n/10 The private domain is the
  []
 
 
@@ -3630,13 +3564,13 @@ Underfull \hbox (badness 10000) in paragraph at lines 121--121
  []
 
 
-Underfull \hbox (badness 1502) in paragraph at lines 121--121
-[]|\TU/Outfit(1)/m/n/10 Require agility of every sup-
+Underfull \hbox (badness 2310) in paragraph at lines 121--121
+[]|\TU/Outfit(1)/m/n/10 Sort the estate by confidentiality
  []
 
 
-Underfull \hbox (badness 2846) in paragraph at lines 121--121
-\TU/Outfit(1)/m/n/10 2032, in writing, before the
+Underfull \hbox (badness 7595) in paragraph at lines 121--121
+[]|\TU/Outfit(1)/m/n/10 The model in Chapter [][]13[][]
  []
 
 
@@ -3645,13 +3579,63 @@ Underfull \hbox (badness 10000) in paragraph at lines 121--121
  []
 
 
-Underfull \hbox (badness 4001) in paragraph at lines 121--121
-\TU/Outfit(1)/m/n/10 lattice assumption fails, and
+Underfull \hbox (badness 6675) in paragraph at lines 121--121
+[]|\TU/Outfit(1)/m/n/10 Require agility of every supplier
  []
 
 
-Underfull \hbox (badness 2088) in paragraph at lines 121--121
-[]|\TU/Outfit(1)/m/n/10 Chapter [][]16[][] is about a decade
+Underfull \hbox (badness 1910) in paragraph at lines 121--121
+\TU/Outfit(1)/m/n/10 life is the one that will be
+ []
+
+
+Underfull \hbox (badness 2644) in paragraph at lines 121--121
+\TU/Outfit(1)/m/n/10 in 2037, and it is ordered
+ []
+
+
+Underfull \hbox (badness 3724) in paragraph at lines 121--121
+\TU/Outfit(1)/m/n/10 longest before the migra-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 121--121
+[]|\TU/Outfit(1)/m/n/10 This
+ []
+
+
+Underfull \hbox (badness 1824) in paragraph at lines 121--121
+[]|\TU/Outfit(1)/m/n/10 Ask, in writing, what happens to
+ []
+
+
+Underfull \hbox (badness 1253) in paragraph at lines 121--121
+\TU/Outfit(1)/m/n/10 your long-lived data if the lattice
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 121--121
+[]|\TU/Outfit(1)/m/n/10 Chapter [][]16[][] is about a
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 121--121
+\TU/Outfit(1)/m/n/10 decade long. The in-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 121--121
+\TU/Outfit(1)/m/n/10 struments that exist are
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 121--121
+\TU/Outfit(1)/m/n/10 re-encryption, a retained
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 121--121
+\TU/Outfit(1)/m/n/10 verifier[], or a decision in
  []
 
 [101] [102] [103])) (./backmatter.tex [104] [105
